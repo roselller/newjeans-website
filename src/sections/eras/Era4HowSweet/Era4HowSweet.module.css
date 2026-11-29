@@ -1,0 +1,829 @@
+.era {
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-ui);
+}
+
+/* 4.1 Hero — Authentic newjeans.kr v4: Pitch black + edge-to-edge rainbow bubble wall + centered mockup.png */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  padding: clamp(22px, 2.8vw, 38px) 0 clamp(44px, 5vw, 72px);
+}
+
+.rainbowWall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(54px, 5.5vw, 80px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  padding: 0 12px;
+}
+
+.rainbowArtImg {
+  width: min(1480px, 98vw);
+  height: auto;
+  display: block;
+}
+
+.cornerPoster {
+  position: absolute;
+  bottom: 34px;
+  width: 196px;
+  z-index: 2;
+}
+
+.cornerLeft {
+  left: clamp(18px, 3vw, 48px);
+}
+
+.cornerRight {
+  right: clamp(18px, 3vw, 48px);
+}
+
+.heroCenter {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.monoKicker {
+  display: inline-block;
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1.5px solid #ff4fa3;
+  color: #f7ec55;
+}
+
+.monoKickerPink {
+  display: inline-block;
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #ff4fa3;
+}
+
+/* Real titanium mockup.png (783x1600) overlapping center of rainbow NEWJEANS */
+.v4PhoneWrap {
+  position: relative;
+  width: min(334px, 88vw);
+  aspect-ratio: 783 / 1600;
+  margin-top: clamp(18px, 3vw, 44px);
+  filter: drop-shadow(0 32px 72px rgba(0, 0, 0, 0.85));
+}
+
+.v4Screen {
+  position: absolute;
+  top: 2.3%;
+  bottom: 2.3%;
+  left: 4.8%;
+  right: 4.8%;
+  border-radius: 42px;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.v4PhoneShell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.v4StatusBar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 24px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* White pill music player bar inside v4 phone */
+.v4MusicPill {
+  margin: 4px 14px 8px;
+  padding: 7px 10px 7px 8px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #060606;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v4PillCover {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+
+.v4PillText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.v4PillText strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v4PillText span {
+  font-size: 11.5px;
+  color: #6b6b73;
+}
+
+.v4PillCtrls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v4ImgBtn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v4ImgBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* White rounded editorial release card */
+.v4CardCarousel {
+  position: relative;
+  margin: 0 14px;
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+.v4AlbumCard {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0a0a0d;
+  display: flex;
+  flex-direction: column;
+}
+
+.v4CardPhoto {
+  width: 100%;
+  height: 172px;
+  object-fit: cover;
+}
+
+.v4CardBody {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v4CardEyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #777780;
+}
+
+.v4CardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0a0a0d;
+}
+
+.v4CardDesc {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #36363e;
+}
+
+.v4SwipeBtn {
+  position: absolute;
+  top: 90px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.v4SwipePrev { left: 6px; }
+.v4SwipeNext { right: 6px; }
+
+/* 3-icon centered app dock with real Go! badge */
+.v4IconDock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px 12px;
+}
+
+.v4DockIcon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.v4DockOn {
+  border-color: #f7ec55;
+}
+
+.v4DockIcon img:first-child {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.v4GoBadge {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  width: 34px !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+}
+
+.v4AppBottom {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4.2 Spring 2024 "365" Yellow Season's Greetings */
+.springSec {
+  background: #f6d448;
+  color: #16120b;
+  padding: clamp(68px, 8vw, 114px) 0;
+}
+
+.springHead {
+  max-width: 720px;
+  margin-bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.markerTag {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 22px;
+  color: #9e1b5c;
+}
+
+.markerTagPink {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 24px;
+  color: #ff4fa3;
+}
+
+.springHeading {
+  margin: 0;
+  font-family: 'Rubik Bubbles', sans-serif;
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: 1.02;
+  font-weight: 400;
+  color: #16120b;
+}
+
+.springSub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #2c2414;
+}
+
+.sgGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sgCard {
+  border: 3px solid #16120b;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #16120b;
+}
+
+.sgCard img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.miigoBand {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px dashed rgba(22, 18, 11, 0.25);
+}
+
+.miigoSticker {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+/* 4.3 Runway Phone */
+.runwaySec {
+  background: #0b0b0f;
+  padding: clamp(72px, 8vw, 120px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.runwayGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+}
+
+.runwayCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.runwayHeading {
+  margin: 0;
+  font-family: 'Rubik Bubbles', sans-serif;
+  font-size: clamp(40px, 5.4vw, 68px);
+  line-height: 1;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.runwayLead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #d0d3e2;
+  max-width: 540px;
+}
+
+.controlBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctrlLabel {
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 11px;
+  color: #a8d65a;
+}
+
+.ctrlRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ctrlPill {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ctrlPillHot {
+  background: #ff4fa3;
+  border-color: #ff4fa3;
+  color: #ffffff;
+}
+
+.ctrlPillYellow {
+  background: #f7ec55;
+  border-color: #f7ec55;
+  color: #060606;
+}
+
+.runwayPhoneWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.runwayPhone {
+  width: min(350px, 100%);
+  border-radius: 40px;
+  padding: 14px;
+  background: linear-gradient(155deg, #2d2d36 0%, #101014 100%);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), 0 0 40px rgba(255, 79, 163, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.runwayStatus {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px 0;
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 10px;
+  color: #f7ec55;
+}
+
+.runwayScreen {
+  border-radius: 26px;
+  overflow: hidden;
+  background: #000000;
+  aspect-ratio: 9 / 14;
+}
+
+.runwayVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playerDeck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #1a1a22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.deckCover {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: none;
+}
+
+.deckInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.deckInfo strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deckInfo span {
+  font-size: 11px;
+  color: #a9aec4;
+}
+
+.deckBtns {
+  display: flex;
+  gap: 4px;
+}
+
+.deckBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.deckBtnPlay {
+  background: #ff4fa3;
+  color: #ffffff;
+}
+
+/* 4.4 Record Shop Brick Wall */
+.brickSec {
+  background-color: #161113;
+  background-image:
+    linear-gradient(335deg, rgba(255, 255, 255, 0.04) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.04) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(255, 255, 255, 0.03) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.03) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
+  padding: clamp(72px, 8vw, 120px) 0;
+}
+
+.brickHead {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.brickHeading {
+  margin: 0;
+  font-family: 'Rubik Bubbles', sans-serif;
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.02;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.keyringRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.keyringBtn {
+  position: relative;
+  border-radius: 22px;
+  border: 2px solid var(--tag-color, #ff4fa3);
+  background: rgba(12, 12, 16, 0.88);
+  padding: 22px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+.keyringActive {
+  background: var(--tag-color, #ff4fa3);
+  color: #060606;
+}
+
+.keyringHole {
+  position: absolute;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #060606;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.keyringImg {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.keyringName {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 22px;
+}
+
+.keyringStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 10px;
+}
+
+.brickCollage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.brickPoster,
+.markerPrint {
+  background: #ffffff;
+  border: 0;
+  padding: 7px 7px 14px;
+  cursor: pointer;
+  transform: rotate(var(--rot, 0deg));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.brickPoster:hover,
+.markerPrint:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.brickPoster img,
+.markerPrint img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.markerDate {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 17px;
+  color: #0b0b0e;
+  text-align: center;
+}
+
+/* 4.5 Wallpaper grid */
+.wallpaperSec {
+  background: #060606;
+  padding: clamp(64px, 7vw, 108px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wallHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.wallHint {
+  margin: 0;
+  font-size: 15px;
+  color: #b7bccf;
+}
+
+.tileBanner {
+  height: 220px;
+  border-radius: 22px;
+  background-repeat: repeat;
+  background-size: 240px auto;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.tileLabel {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  font-family: 'Rubik Mono One', sans-serif;
+  font-size: 11px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(6, 6, 6, 0.85);
+  color: #f7ec55;
+}
+
+.patternGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.patternSwatch {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  background: #14141a;
+}
+
+.patternActive {
+  border-color: #ff4fa3;
+  box-shadow: 0 0 0 3px rgba(255, 79, 163, 0.35);
+}
+
+.patternSwatch img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.miigoScrapRow {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.miigoClip {
+  width: min(340px, 86vw);
+}
+
+.brickFlyerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.brickFlyer {
+  width: min(230px, 44vw);
+}
+
+.puffySticker {
+  width: min(210px, 54vw);
+}
+
+@media (max-width: 1024px) {
+  .cornerPoster {
+    display: none;
+  }
+
+  .runwayGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sgGrid,
+  .brickCollage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keyringRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .patternGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .rainbowWall {
+    top: 86px;
+  }
+
+  .v4PhoneWrap {
+    margin-top: 52px;
+  }
+
+  .keyringRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patternGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .v4CardPhoto {
+    height: 158px;
+  }
+}

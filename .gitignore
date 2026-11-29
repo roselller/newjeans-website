@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test & local tooling artifacts
+playwright-report/
+test-results/
+.claude/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Raw multi-GB source archives (compiled static bundle lives in public/media)
+@newjeansfonts/
+newjeans_twt/
+newjeans_ador/

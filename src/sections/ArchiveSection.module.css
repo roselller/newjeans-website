@@ -1,0 +1,385 @@
+.section {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-family: var(--font-ui);
+  padding: clamp(80px, 9vw, 134px) 0 clamp(64px, 7vw, 100px);
+}
+
+.header {
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kicker {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f4fe0;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #1d1d1f;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.48;
+  color: #515156;
+}
+
+.block {
+  margin-top: clamp(48px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.blockBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.subHeading {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.feedHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.feedHeading {
+  margin: 4px 0 0;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.caption {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #515156;
+}
+
+.carouselCtrls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter {
+  font-size: 14px;
+  color: #515156;
+  font-variant-numeric: tabular-nums;
+}
+
+.circleBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d2d2d7;
+  background: #ffffff;
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.circleBtn:hover {
+  background: #e8e8ed;
+}
+
+.bannerFrame {
+  width: 100%;
+  padding: 0;
+  border: 1px solid #e0e0e6;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.bannerFrame img {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}
+
+.avatarRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 8px;
+}
+
+.avatarTile {
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #dedee4;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.avatarTile img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Filter chips */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip,
+.chipSm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d2d2d7;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chipSm {
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.chip small {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.chip:hover,
+.chipSm:hover {
+  background: #ececf0;
+}
+
+.chipOn {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.chipOn:hover {
+  background: #2f2f33;
+}
+
+/* Asset grid */
+.assetGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e2e8;
+  border-radius: 22px;
+  padding: 14px;
+  max-height: 760px;
+  overflow-y: auto;
+}
+
+.assetTile {
+  border: 1px solid #ececf2;
+  border-radius: 10px;
+  padding: 4px;
+  background: #fafafc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.assetTile:hover {
+  border-color: #1f4fe0;
+  transform: scale(1.03);
+}
+
+.assetTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.audioCell,
+.fontCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #1f4fe0;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Feed grid */
+.feedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e2e8;
+  border-radius: 22px;
+  padding: 14px;
+}
+
+.feedTile {
+  position: relative;
+  border: 1px solid #ececf2;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  background: #f0f0f5;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.feedThumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-repeat: no-repeat;
+  display: block;
+}
+
+.videoBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(16, 17, 24, 0.84);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedDate {
+  padding: 4px 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #515156;
+  background: #ffffff;
+  text-align: center;
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.loadMoreBtn {
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  background: #1f4fe0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loadMoreBtn:hover {
+  background: #173fb5;
+}
+
+/* Credits */
+.creditsBlock {
+  margin-top: clamp(64px, 8vw, 96px);
+  padding-top: 44px;
+  border-top: 1px solid #d2d2d7;
+}
+
+.creditsList {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creditRow {
+  padding: 14px 0;
+  border-top: 1px solid #d2d2d7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.creditSource {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.creditRole {
+  font-size: 15px;
+  color: #515156;
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid #d2d2d7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 13px;
+  color: #515156;
+  max-width: 720px;
+}
+
+.topLink {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f4fe0;
+  text-decoration: none;
+}
+
+.topLink:hover {
+  text-decoration: underline;
+}

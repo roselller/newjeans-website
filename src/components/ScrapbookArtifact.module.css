@@ -1,0 +1,119 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transform: rotate(var(--sb-rot, 0deg));
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* White photo-paper polaroid */
+.polaroid {
+  background: #ffffff;
+  padding: 7px 7px 14px;
+  border-radius: 2px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  color: #1c1d24;
+}
+
+.polaroid .img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+/* Studio design sheet / magazine clipping taped onto the wall */
+.clipping {
+  background: #fbfaf5;
+  padding: 8px 8px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(20, 22, 34, 0.14);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+  color: #1c1d24;
+}
+
+.clipping .img {
+  border-radius: 1px;
+}
+
+/* Die-cut vinyl sticker with crisp white perimeter halo */
+.sticker {
+  filter:
+    drop-shadow(1.5px 0 0 rgba(255, 255, 255, 0.94))
+    drop-shadow(-1.5px 0 0 rgba(255, 255, 255, 0.94))
+    drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.94))
+    drop-shadow(0 -1.5px 0 rgba(255, 255, 255, 0.94))
+    drop-shadow(0 12px 20px rgba(0, 0, 0, 0.32));
+}
+
+/* Raw transparent character / wordmark cutout */
+.cutout {
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.32));
+}
+
+/* Translucent washi / masking tape strip */
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  z-index: 3;
+}
+
+.tape_cream {
+  background: rgba(252, 244, 218, 0.78);
+}
+
+.tape_pink {
+  background: rgba(255, 142, 198, 0.72);
+}
+
+.tape_blue {
+  background: rgba(124, 174, 255, 0.72);
+}
+
+.tape_lime {
+  background: rgba(196, 245, 108, 0.76);
+}
+
+.tape_gold {
+  background: rgba(246, 206, 74, 0.76);
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 2px;
+}
+
+.handNote {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #1f2445;
+}
+
+.dateStamp {
+  font-family: var(--font-osd);
+  font-size: 14px;
+  line-height: 1;
+  color: #dc3f14;
+  white-space: nowrap;
+}

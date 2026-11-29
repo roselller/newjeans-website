@@ -1,0 +1,680 @@
+.era {
+  background: #0b1030;
+  color: #e8eef8;
+  font-family: 'Zen Maru Gothic', var(--font-ui);
+}
+
+/* 5.1 CRT TV Wall Hero */
+.crtSec {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1a2466 0%, #0b1030 62%, #06091e 100%);
+  padding: clamp(72px, 8vw, 122px) 0;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crtInner {
+  position: relative;
+  z-index: 3;
+}
+
+.crtHeader {
+  max-width: 780px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dotKicker {
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #a9c5ff;
+}
+
+.dotKickerGreen {
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #6ce38a;
+}
+
+.dotKickerDark {
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #0b1030;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.rainbowHeading {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(46px, 8vw, 112px);
+  line-height: 0.96;
+  background: linear-gradient(90deg, #ff7dbe 0%, #ffd25a 26%, #6ce38a 52%, #6ec8ff 76%, #b594ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+}
+
+.rainbowHeadingSm {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(36px, 5.8vw, 76px);
+  line-height: 1;
+  background: linear-gradient(90deg, #ff7dbe 0%, #ffd25a 30%, #6ce38a 60%, #6ec8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chromeHeading {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(38px, 5.5vw, 72px);
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 42%, #6e7a96 62%, #e8eef8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chromeHeadingSm {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.08;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 45%, #8a97b5 70%, #e8eef8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jpSub {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.55;
+  color: #d6def5;
+}
+
+.heroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tvWall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.crtSet {
+  padding: 8px 8px 6px;
+  border-radius: 14px;
+  border: 2px solid #e8eef8;
+  background: linear-gradient(155deg, #ffffff 0%, #c9d3e6 35%, #6e7a96 72%, #e8eef8 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crtGlass {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2.5px solid #0b1030;
+  background: #040614;
+  display: block;
+}
+
+.crtGlass img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.crtOsd {
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 11px;
+  color: #6ce38a;
+  background: rgba(6, 9, 30, 0.72);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.crtChin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 10px;
+  color: #0b1030;
+  font-weight: 700;
+}
+
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #46e878;
+  box-shadow: 0 0 6px #46e878;
+}
+
+/* VHS Tracklist Rack */
+.vhsRack {
+  background: #0d143d;
+  border: 2px solid rgba(201, 211, 230, 0.45);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vhsTop,
+.vhsFoot {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  color: #a9c5ff;
+}
+
+.vhsTape {
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(135deg, #172262 0%, #0d143d 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vhsLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vhsSide {
+  font-family: 'DotGothic16', monospace;
+  font-size: 12px;
+  color: #6ce38a;
+}
+
+.vhsLabel strong {
+  font-family: 'Bungee', sans-serif;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.vhsLabel small {
+  font-size: 13px;
+  color: #c9d3e6;
+}
+
+.vhsPlay {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid #e8eef8;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 100%);
+  color: #0b1030;
+  font-family: 'DotGothic16', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 5.2 Murakami World */
+.murakamiSec {
+  background-size: 380px auto;
+  background-repeat: repeat;
+  padding: clamp(72px, 8vw, 118px) 0;
+  border-top: 2px solid rgba(201, 211, 230, 0.25);
+  border-bottom: 2px solid rgba(201, 211, 230, 0.25);
+}
+
+.muraHead {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.muraTvs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.muraTv {
+  border-radius: 18px;
+  padding: 10px;
+  border: 2px solid #e8eef8;
+  background: linear-gradient(155deg, #ffffff 0%, #c9d3e6 38%, #6e7a96 72%, #e8eef8 100%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #0b1030;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.muraTv img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #0b1030;
+}
+
+.muraStickers {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.muraSticker {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+
+/* 5.3 Tokyo Dome */
+.domeSec {
+  background: radial-gradient(ellipse at 50% 10%, #1d2870 0%, #0b1030 60%, #070a20 100%);
+  padding: clamp(72px, 8vw, 122px) 0;
+}
+
+.domeHead {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.jumbotron {
+  border-radius: 24px;
+  padding: 16px;
+  background: linear-gradient(155deg, #27347c 0%, #0d143d 100%);
+  border: 2px solid rgba(201, 211, 230, 0.45);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+}
+
+.jumboTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 14px;
+  color: #6ce38a;
+  margin-bottom: 12px;
+}
+
+.jumboGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.jumboMain {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #e8eef8;
+  background: #040614;
+}
+
+.jumboVideo {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.jumboSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticketStub {
+  background: linear-gradient(135deg, #fffdf4 0%, #e8eef8 100%);
+  color: #0b1030;
+  border-radius: 14px;
+  padding: 14px;
+  border: 2px dashed #2b3bd6;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ticketAdmit {
+  font-family: 'DotGothic16', monospace;
+  font-size: 12px;
+  color: #b3261e;
+}
+
+.ticketStub strong {
+  font-family: 'Bungee', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.ticketStub span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ticketBarcode {
+  letter-spacing: 0.12em;
+  font-size: 18px !important;
+  color: #0b1030;
+}
+
+.bannerPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+.bannerThumb {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  background: #0b1030;
+}
+
+.bannerThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wowowRow {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wowowCard {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(201, 211, 230, 0.35);
+  cursor: pointer;
+  background: #040614;
+}
+
+.wowowCard img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.pivoteScrapRow {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.pivoteSheet {
+  width: min(300px, 84vw);
+}
+
+.jpScrapRow {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 32px;
+}
+
+.jpScrapPrint {
+  width: min(260px, 78vw);
+}
+
+.jpClubSticker {
+  width: min(140px, 38vw);
+}
+
+.vhsStripWrap {
+  margin-top: 44px;
+}
+
+.vhsStripLabel {
+  margin: 0 0 12px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 14px;
+  color: #a9c5ff;
+}
+
+.vhsTrack {
+  gap: 14px;
+}
+
+.vhsFrameCard {
+  width: 190px;
+  flex: none;
+  border-radius: 10px;
+  border: 2px solid rgba(201, 211, 230, 0.4);
+  background: #06091e;
+  padding: 6px;
+  cursor: pointer;
+  color: #6ce38a;
+  text-align: left;
+}
+
+.vhsHeadBar {
+  display: block;
+  font-family: 'DotGothic16', monospace;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.vhsFrameCard img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.annivWrap {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(201, 211, 230, 0.25);
+}
+
+.annivCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.annivTv {
+  position: relative;
+  border-radius: 20px;
+  padding: 12px;
+  border: 2px solid #e8eef8;
+  background: linear-gradient(155deg, #ffffff 0%, #c9d3e6 40%, #6e7a96 76%, #e8eef8 100%);
+  cursor: pointer;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.annivVid {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #0b1030;
+}
+
+.annivBadge {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 16, 48, 0.88);
+  color: #6ce38a;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+}
+
+/* 5.4 newjeans.jp bunini tile + fanned portraits */
+.jpSec {
+  position: relative;
+  background-repeat: repeat;
+  background-size: 260px auto;
+  padding: clamp(72px, 8vw, 118px) 0;
+}
+
+.jpVeil {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 247, 255, 0.55);
+  pointer-events: none;
+}
+
+.jpInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.jpHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.jpLogo {
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 4px 10px rgba(11, 16, 48, 0.25));
+}
+
+.jpFan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 20px);
+  width: 100%;
+}
+
+.jpCard {
+  background: #ffffff;
+  padding: 8px 8px 14px;
+  border-radius: 12px;
+  border: 2px solid #0b1030;
+  box-shadow: 0 18px 38px rgba(11, 16, 48, 0.28);
+  cursor: pointer;
+  transform: rotate(var(--fan, 0deg));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #0b1030;
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.jpCard img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+  .heroSplit,
+  .jumboGrid,
+  .annivWrap {
+    grid-template-columns: 1fr;
+  }
+
+  .tvWall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .muraTvs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wowowRow,
+  .jpFan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .muraTvs {
+    grid-template-columns: 1fr;
+  }
+
+  .wowowRow,
+  .jpFan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

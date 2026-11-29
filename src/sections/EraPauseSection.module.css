@@ -1,0 +1,268 @@
+.section {
+  background: #070a1a;
+  color: #e8eaf2;
+  font-family: var(--font-ui);
+  padding: clamp(84px, 10vw, 148px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.timelineGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: start;
+}
+
+.stickyCol {
+  position: sticky;
+  top: calc(var(--nav-height) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.osdPause {
+  font-size: 20px;
+  color: #9ba2bd;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(42px, 5.8vw, 72px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: #c2c7da;
+  max-width: 440px;
+}
+
+.monoRow {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.monoImg {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  filter: grayscale(100%) contrast(1.04);
+  opacity: 0.85;
+}
+
+.monoCap {
+  margin: 0;
+  font-size: 13px;
+  color: #8f96b0;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.timelineItem {
+  position: relative;
+  padding: 0 0 34px 28px;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8f96b0;
+  border: 2px solid #070a1a;
+}
+
+.timeLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #a9b2d1;
+  margin-bottom: 6px;
+}
+
+.eventText {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.52;
+  color: #f0f2fa;
+}
+
+.block {
+  margin-top: clamp(72px, 9vw, 118px);
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.subHeading {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.subCopy {
+  margin: 8px 0 26px;
+  font-size: 16px;
+  color: #a4abc4;
+  max-width: 620px;
+}
+
+.contactSheet {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sheetCell {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: #0d1229;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #9ba2bd;
+  transition: border-color 0.2s ease;
+}
+
+.sheetCell img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+  filter: grayscale(85%) brightness(0.86);
+  transition: filter 0.25s ease;
+}
+
+.sheetCell:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.sheetCell:hover img {
+  filter: grayscale(15%) brightness(1);
+}
+
+.sheetCell span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.verticalClips {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.clipCard {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d1229;
+  padding: 0;
+  cursor: pointer;
+}
+
+.clipVid {
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  object-fit: cover;
+  filter: saturate(0.75);
+}
+
+.clipBar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 10, 26, 0.85);
+  color: #e8eaf2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.adorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adorCard {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d1229;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adorVid {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.adorCap {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #b4bad1;
+}
+
+@media (max-width: 960px) {
+  .timelineGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stickyCol {
+    position: relative;
+    top: 0;
+  }
+
+  .contactSheet {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .adorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .verticalClips {
+    grid-template-columns: 1fr;
+  }
+
+  .contactSheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,200 @@
+.band {
+  position: relative;
+  height: 1700px;
+  background: #09090f;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: min(880px, 100svh);
+  overflow: hidden;
+  background: #09090f;
+}
+
+.muralWrap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: clamp(360px, 60svh, 520px);
+  width: max-content;
+  pointer-events: none;
+}
+
+.muralImg {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  user-select: none;
+  filter: saturate(1.06) contrast(1.03);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #09090f 0%,
+    rgba(9, 9, 15, 0.32) 20%,
+    rgba(9, 9, 15, 0) 36%,
+    rgba(9, 9, 15, 0) 64%,
+    rgba(9, 9, 15, 0.34) 80%,
+    #09090f 100%
+  );
+  pointer-events: none;
+}
+
+.fgTrack {
+  position: absolute;
+  inset: 0;
+  width: 215vw;
+  min-width: 2350px;
+  pointer-events: none;
+}
+
+.fgItem {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.fgItem:hover {
+  z-index: 12;
+}
+
+.spriteBtn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.spriteBtn:hover {
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.72));
+}
+
+.itemImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+}
+
+.fgItem:global(.taped-print) .itemImg {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.fgStatic {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 0 24px;
+  height: 100%;
+}
+
+.osdTopLeft {
+  position: absolute;
+  left: clamp(16px, 2.5vw, 28px);
+  top: calc(var(--nav-height) + 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.osdTape {
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.osdSpan {
+  font-size: clamp(17px, 1.8vw, 22px);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.osdRec {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 28px);
+  top: calc(var(--nav-height) + 14px);
+  font-size: clamp(19px, 2vw, 24px);
+  color: #ff5b5b;
+  text-shadow: 0 0 10px rgba(255, 91, 91, 0.55), 0 2px 6px rgba(0, 0, 0, 0.85);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.osdCredit {
+  position: absolute;
+  left: clamp(16px, 2.5vw, 28px);
+  bottom: 22px;
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: #c1c7de;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  z-index: 15;
+  max-width: 56%;
+}
+
+.osdNext {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 28px);
+  bottom: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(9, 9, 15, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(19px, 2vw, 24px);
+  color: #ffffff;
+  text-decoration: none;
+  z-index: 15;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.osdNext:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateX(3px);
+}
+
+@media (max-width: 720px) {
+  .band {
+    height: 1280px;
+  }
+
+  .fgTrack {
+    width: 310vw;
+    min-width: 1380px;
+  }
+
+  .fgItem {
+    transform-origin: center;
+    scale: 0.76;
+  }
+
+  .osdCredit {
+    bottom: 64px;
+    max-width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    height: auto;
+  }
+
+  .sticky {
+    position: relative;
+    height: 540px;
+  }
+}

@@ -1,0 +1,1182 @@
+.era {
+  color: #2a2350;
+  font-family: 'Fredoka', var(--font-ui);
+}
+
+/* 3.1 Hero — Authentic airbrushed starry cloud field + centered iphone-mockup.png */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #dbeeff;
+  background-size: cover;
+  background-position: center;
+  padding: clamp(22px, 2.8vw, 38px) 0 clamp(38px, 4.5vw, 62px);
+}
+
+.floatDeco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: clamp(68px, 7.5vw, 112px);
+  filter: drop-shadow(0 12px 22px rgba(42, 35, 80, 0.16));
+}
+
+.fd1 { left: 2%; top: 9%; --rot: -10deg; --dur: 6s; }
+.fd2 { left: 4%; bottom: 14%; --rot: 12deg; --dur: 7.4s; }
+.fd3 { left: 26%; top: 5%; --rot: -6deg; --dur: 8s; }
+.fd4 { right: 3%; top: 10%; --rot: 10deg; --dur: 6.8s; }
+.fd5 { right: 4%; bottom: 14%; --rot: -12deg; --dur: 7.2s; }
+.fd6 { right: 26%; bottom: 6%; --rot: 7deg; --dur: 6.4s; }
+
+.heroStage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.heroTopHeader {
+  text-align: center;
+}
+
+.pillKicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #2a2350;
+  border: 2px solid #ff7dbe;
+  box-shadow: 0 6px 18px rgba(42, 35, 80, 0.08);
+}
+
+.centeredTriad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+.sideBubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.trackBubble {
+  width: min(210px, 100%);
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(42, 35, 80, 0.22);
+  box-shadow:
+    0 10px 24px rgba(42, 35, 80, 0.14),
+    inset 0 2px 2px rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1px;
+}
+
+.tbNote {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.84;
+  text-transform: uppercase;
+}
+
+.tbTitle {
+  font-size: 18px;
+  line-height: 1.12;
+}
+
+.heroFootnote {
+  margin: 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.48;
+  color: #2a2350;
+}
+
+/* Real iphone-mockup.png (738x1502) sculptural chassis */
+.iphoneCol {
+  display: flex;
+  justify-content: center;
+}
+
+.v3PhoneFrame {
+  position: relative;
+  width: min(334px, 88vw);
+  aspect-ratio: 738 / 1502;
+  filter: drop-shadow(0 24px 52px rgba(42, 35, 80, 0.24));
+}
+
+.v3PhoneScreen {
+  position: absolute;
+  top: 2.3%;
+  bottom: 2.3%;
+  left: 4.9%;
+  right: 4.9%;
+  border-radius: 42px;
+  background-size: cover;
+  background-position: center;
+  background-color: #eaf4ff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.v3PhoneBezel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.iosStatus {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f1b38;
+}
+
+.appTopBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(42, 35, 80, 0.12);
+}
+
+.iosBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 0;
+  background: #2a2350;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.appTopTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2a2350;
+}
+
+.appViewport {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.homeScreen {
+  flex: 1;
+  padding: 12px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v3TitleWrap {
+  width: 84%;
+  display: flex;
+  justify-content: center;
+}
+
+.v3MainTitle {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(102, 165, 240, 0.35));
+}
+
+/* Authentic 2x2 naked tilted 3D sticker buttons (no boxy cards!) */
+.stickerAppGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 6px;
+  padding: 4px 6px;
+}
+
+.stickerAppBtn {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  color: #1f1b38;
+}
+
+.stickerAppIcon {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(42, 35, 80, 0.24));
+}
+
+.stickerAppName {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1c1638;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Authentic glossy pink capsule player bar (bg-control-bar.png) */
+.pinkControlBar {
+  width: 94%;
+  min-height: 68px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 14px;
+}
+
+.pinkBarTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #16112b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 92%;
+}
+
+.pinkBarBtns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pinkBarBtn {
+  width: 32px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #0e0a1c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.safariBarBtn {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #f5f5f7;
+  cursor: pointer;
+  display: block;
+}
+
+.safariBarImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Apps inside iPhone */
+.logoMaker {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logoCanvas {
+  position: relative;
+  width: 236px;
+  height: 236px;
+  border-radius: 28px;
+  background: radial-gradient(circle at center, #3b2f78 0%, #231b4a 100%);
+  border: 2px solid rgba(42, 35, 80, 0.22);
+  box-shadow: 0 12px 28px rgba(42, 35, 80, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heartLayer {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.32));
+}
+
+.newWordLayer {
+  position: relative;
+  z-index: 2;
+  width: 168px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(20, 14, 48, 0.55));
+}
+
+.logoCaption {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2a2350;
+}
+
+.heartPicker {
+  display: flex;
+  gap: 8px;
+}
+
+.heartBtn {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.heartBtnOn {
+  border-color: #2a2350;
+  box-shadow: 0 4px 12px rgba(42, 35, 80, 0.22);
+}
+
+.heartBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rhythmApp {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rhythmNote {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #463d7a;
+}
+
+.rhythmList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rhythmRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(42, 35, 80, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: #2a2350;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rhythmRowActive {
+  background: #2a2350;
+  color: #ffffff;
+  border-color: #2a2350;
+}
+
+.rhythmDot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1340;
+  flex: none;
+}
+
+.rhythmTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rewardsApp {
+  flex: 1;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.rewardCard {
+  width: 210px;
+  height: 210px;
+  padding: 16px;
+  border-radius: 28px;
+  border: 2px solid #2a2350;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(42, 35, 80, 0.18);
+  cursor: pointer;
+}
+
+.rewardCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rewardLabel {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rewardDots {
+  display: flex;
+  gap: 8px;
+}
+
+.rewardDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #2a2350;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rewardDotOn {
+  background: #ff7dbe;
+}
+
+.photosApp {
+  padding: 8px;
+}
+
+.iosPhotoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.iosPhotoBtn {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.iosPhotoBtn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* 3.2 Halftone Pink Comic (Official PPG Art) */
+.comicSec {
+  background-color: #ff9fd0;
+  background-image: radial-gradient(rgba(255, 79, 163, 0.45) 2.2px, transparent 2.2px);
+  background-size: 16px 16px;
+  padding: clamp(68px, 8vw, 114px) 0;
+  border-top: 4px solid #1b1433;
+  border-bottom: 4px solid #1b1433;
+  overflow: hidden;
+}
+
+.comicMasthead {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comicBadge {
+  align-self: flex-start;
+  background: #1b1433;
+  color: #fff37a;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.comicHeading {
+  margin: 0;
+  font-family: 'Leckerli One', cursive;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 1.04;
+  font-weight: 400;
+  color: #1b1433;
+  text-shadow: 3px 3px 0 #ffffff;
+}
+
+.comicGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 330px;
+  padding: 0;
+  border: 4px solid #1b1433;
+  border-radius: 10px;
+  background: #fff7fb;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 7px 7px 0 #1b1433;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 #1b1433;
+}
+
+.panelWide,
+.panelPack {
+  grid-column: span 2;
+}
+
+.panelCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.panelContain {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  object-fit: contain;
+  background: #fdf3f8;
+}
+
+.panelCollab {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 16px 46px;
+}
+
+.collabLockup {
+  width: 92%;
+  max-width: 280px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(27, 20, 51, 0.2));
+}
+
+.collabStickers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  align-items: center;
+}
+
+.collabSticker {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(27, 20, 51, 0.24));
+}
+
+.panelShopScene {
+  background-size: cover;
+  background-position: center;
+}
+
+.shopCharsLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  z-index: 1;
+}
+
+.shopLogoLayer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  width: min(320px, 56%);
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 8px 18px rgba(42, 35, 80, 0.25));
+}
+
+.comicTag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 4;
+  background: #fff37a;
+  color: #1b1433;
+  border: 2.5px solid #1b1433;
+  font-family: 'Silkscreen', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  box-shadow: 3px 3px 0 #1b1433;
+}
+
+.stickerRibbon {
+  margin: 38px -32px;
+  transform: rotate(-1.8deg);
+  background: #1b1433;
+  border-top: 3px solid #fff37a;
+  border-bottom: 3px solid #fff37a;
+  padding: 14px 0;
+}
+
+.ribbonTrack {
+  gap: 18px;
+  align-items: center;
+}
+
+.ribbonSticker {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  flex: none;
+}
+
+.dollRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dollCard {
+  background: #ffffff;
+  border: 3.5px solid #1b1433;
+  border-radius: 18px;
+  padding: 14px 10px 12px;
+  box-shadow: 6px 6px 0 #1b1433;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #1b1433;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dollCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+/* 3.3 Bunnyland Arcade */
+.arcadeSec {
+  position: relative;
+  overflow: hidden;
+  background: #120e29;
+  color: #ffffff;
+  padding: clamp(72px, 8vw, 120px) 0;
+}
+
+.arcadeBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.arcadeVeil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(18, 14, 41, 0.35) 0%, rgba(18, 14, 41, 0.92) 78%);
+  pointer-events: none;
+}
+
+.arcadeInner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.arcadeTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.bunnylandLogo {
+  width: min(320px, 80vw);
+}
+
+.pixelHeading {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(16px, 2.3vw, 24px);
+  line-height: 1.5;
+  color: #8fe8ff;
+  text-shadow: 0 3px 0 #4d2994;
+}
+
+.arcadeSub {
+  margin: 0;
+  font-size: 17px;
+  color: #d9d6f2;
+}
+
+.pixelBtn {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 2px solid #ff9fd0;
+  background: #2e1f6b;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #ff7dbe;
+}
+
+.pixelBtn:hover {
+  background: #3d2a8c;
+}
+
+.cardFan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 20px);
+  width: 100%;
+  perspective: 1100px;
+}
+
+.flipSlot {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transform: rotate(var(--fan-rot, 0deg));
+  transition: transform 0.25s ease;
+}
+
+.flipSlot:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.flipInner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6.3;
+  transform-style: preserve-3d;
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  background: #1d1542;
+}
+
+.flipFront img,
+.flipBack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBackArt {
+  position: absolute;
+  inset: 12px;
+  border-radius: 12px;
+  border: 2px dashed rgba(42, 35, 80, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.cardBackBunny {
+  width: 58% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 6px 12px rgba(42, 35, 80, 0.22));
+}
+
+.cardBackHeart {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain !important;
+}
+
+.cardBackPrompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #2a2350;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.flipBack {
+  transform: rotateY(180deg);
+}
+
+.flipName {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px;
+  background: rgba(18, 14, 41, 0.85);
+  color: #8fe8ff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* 3.4 ASAP / bunini pastel stage */
+.asapSec {
+  background: linear-gradient(180deg, #f6f1ff 0%, #eaf1ff 55%, #f9efff 100%);
+  padding: clamp(72px, 8vw, 118px) 0;
+}
+
+.asapHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.buniniTitle {
+  width: 164px;
+}
+
+.asapHeading {
+  margin: 0;
+  font-family: 'Leckerli One', cursive;
+  font-size: clamp(38px, 5vw, 66px);
+  line-height: 1.04;
+  font-weight: 400;
+  color: #2a2350;
+}
+
+.asapSub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #3d356b;
+}
+
+.plushRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 44px;
+}
+
+.plushCard {
+  width: 100%;
+}
+
+.plushCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.plushCap {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2a2350;
+  text-align: center;
+}
+
+.filmStripWrap {
+  background: #1b1730;
+  border-radius: 16px;
+  padding: 12px 0;
+  margin-bottom: 44px;
+  box-shadow: 0 18px 44px rgba(42, 35, 80, 0.22);
+}
+
+.sprockets {
+  height: 14px;
+  margin: 0 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.85) 0 14px,
+    transparent 14px 30px
+  );
+  opacity: 0.72;
+}
+
+.filmTrack {
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.filmCell {
+  width: 240px;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  flex: none;
+  background: #0d0a1a;
+}
+
+.filmCell img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.appleRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.appleCard {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 10px;
+  border: 1.5px solid rgba(42, 35, 80, 0.14);
+  box-shadow: 0 14px 32px rgba(42, 35, 80, 0.12);
+}
+
+.appleVid {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.appleCap {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2a2350;
+  text-align: center;
+}
+
+.summerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.summerPrint {
+  width: 100%;
+}
+
+.summerPrintImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Bunnyland & ASAP Scrapbook Artifacts */
+.arcadeInner {
+  position: relative;
+}
+
+.arcadeMascot {
+  position: absolute;
+  left: clamp(8px, 2vw, 24px);
+  top: 12px;
+  width: clamp(104px, 12vw, 152px);
+  z-index: 4;
+}
+
+.bunnylandMarks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.bunnylandScript {
+  width: clamp(130px, 18vw, 210px);
+  height: auto;
+  filter: invert(1) drop-shadow(0 6px 14px rgba(102, 232, 198, 0.35));
+}
+
+.asapScrapbook {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.miigoCutout {
+  width: min(390px, 92%);
+  justify-self: center;
+}
+
+.asapScrapRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.jp3Sticker {
+  width: min(290px, 84%);
+}
+
+.capyPair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.capyPolaroid {
+  width: min(176px, 44vw);
+}
+
+@media (max-width: 1024px) {
+  .arcadeMascot {
+    display: none;
+  }
+
+  .asapScrapbook {
+    grid-template-columns: 1fr;
+  }
+  .floatDeco {
+    display: none;
+  }
+
+  .centeredTriad {
+    grid-template-columns: 1fr;
+  }
+
+  .sideBubbles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trackBubble {
+    width: auto;
+    min-width: 140px;
+  }
+
+  .comicGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panelWide,
+  .panelPack {
+    grid-column: span 2;
+  }
+
+  .dollRow,
+  .cardFan,
+  .plushRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .appleRow,
+  .summerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .comicGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .panelWide,
+  .panelPack {
+    grid-column: span 1;
+  }
+
+  .dollRow,
+  .cardFan,
+  .plushRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stickerAppIcon {
+    width: 78px;
+    height: 78px;
+  }
+}

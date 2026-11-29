@@ -1,0 +1,1341 @@
+.era {
+  color: #101a6b;
+  font-family: var(--font-ui);
+}
+
+/* 1.1 Hero — Authentic pure white gallery + centered sculptural pc-phone.png */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  padding: clamp(22px, 2.8vw, 38px) 0 clamp(40px, 4.5vw, 64px);
+}
+
+.heroCenter {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroTopLabel {
+  text-align: center;
+}
+
+.eraKicker,
+.condLabelDark {
+  font-family: 'Antonio', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #101a6b;
+  text-transform: uppercase;
+}
+
+.condLabel {
+  font-family: 'Antonio', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #c8d5ff;
+  text-transform: uppercase;
+}
+
+/* Sculptural real pc-phone.png (798x1600 aspect ratio) sized to fit cleanly inside 1440x900 */
+.v1PhoneWrap {
+  position: relative;
+  width: min(346px, 88vw);
+  aspect-ratio: 798 / 1600;
+  filter: drop-shadow(0 24px 48px rgba(16, 26, 107, 0.2));
+}
+
+.v1ScreenInner {
+  position: absolute;
+  top: 4.1%;
+  bottom: 4.4%;
+  left: 7.3%;
+  right: 7.3%;
+  border-radius: 28px;
+  background-size: 100% 100%;
+  background-position: center;
+  background-color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 46px 14px 20px;
+  z-index: 2;
+}
+
+.v1PhoneShell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.v1HeaderBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.v1LogoTitle {
+  width: 84%;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(16, 26, 107, 0.14));
+}
+
+.v1PromptRow {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v1PromptText {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.38;
+  text-align: center;
+  color: #11152c;
+  font-weight: 600;
+}
+
+.v1PromptText span {
+  font-weight: 500;
+}
+
+.v1SpeakerBtn {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 26, 107, 0.22);
+  background: rgba(255, 255, 255, 0.8);
+  color: #101a6b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.v1ServiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 7px;
+  align-items: end;
+  margin: 2px 0;
+}
+
+.v1ServiceItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.v1SvcImg {
+  width: 92%;
+  aspect-ratio: 246 / 290;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(16, 26, 107, 0.14));
+}
+
+/* Iconic glossy elliptical lime-green Y2K gel pill with hairline black edge */
+.v1GelPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 25px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 11.5px;
+  line-height: 1;
+  color: #0b1904;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f3ffd0 0%, #c6f769 50%, #83d92f 100%);
+  border: 1.2px solid #222914;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.94),
+    0 1.5px 2px rgba(16, 26, 107, 0.2);
+}
+
+.v1SocialStrip {
+  text-align: center;
+  font-family: 'Antonio', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #101a6b;
+  opacity: 0.85;
+  padding-bottom: 4px;
+}
+
+.heroFootnote {
+  margin: 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #364182;
+}
+
+/* Floating hero decorations along outer margins */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decoPolaroid {
+  background: #ffffff;
+  padding: 6px 6px 18px;
+  border: 1px solid rgba(16, 26, 107, 0.12);
+  box-shadow: 0 14px 30px rgba(16, 26, 107, 0.14);
+  width: 132px;
+}
+
+.decoPolaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.decoRaw {
+  width: 136px;
+  filter: drop-shadow(0 10px 18px rgba(16, 26, 107, 0.16));
+}
+
+.decoTL { left: 4%; top: 10%; }
+.decoML { left: 7%; top: 46%; }
+.decoBL { left: 4%; bottom: 10%; }
+.decoTR { right: 4%; top: 10%; }
+.decoMR { right: 6%; top: 45%; }
+.decoBR { right: 4%; bottom: 10%; }
+
+/* 1.2 Debut Day */
+.debutSec {
+  background: radial-gradient(ellipse at 50% 10%, #1d2d94 0%, #0d1552 55%, #060a29 100%);
+  color: #ffffff;
+  padding: clamp(68px, 8vw, 118px) 0;
+}
+
+.sectionHeaderLight {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.serifHeadingLight {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.02;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.serifHeadingLight em {
+  font-style: italic;
+  color: #e9ffb0;
+}
+
+.serifHeadingDark {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 5.5vw, 68px);
+  line-height: 1.02;
+  font-weight: 400;
+  color: #101a6b;
+}
+
+.serifHeadingDark em {
+  font-style: italic;
+  color: #2b3bd6;
+}
+
+.bodyLight {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.5;
+  color: #d6defc;
+}
+
+.bodyDark {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.5;
+  color: #1a2773;
+}
+
+.debutPhones {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+}
+
+.debutPhoneBtn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.debutBezel {
+  position: relative;
+  width: 100%;
+  padding: 9px 7px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #f8faff 0%, #aebae2 45%, #6573a1 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  display: block;
+}
+
+.debutVideo {
+  width: 100%;
+  aspect-ratio: 9 / 13;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #060a29;
+}
+
+.playOverlay {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(16, 26, 107, 0.85);
+  color: #e9ffb0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.debutCap {
+  font-family: 'Antonio', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #dbe3ff;
+}
+
+.debutStrip {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.debutPrint {
+  width: 100%;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.debutPrintImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* 1.3 Club ID Card Kiosk */
+.kioskSec {
+  background: linear-gradient(180deg, #eef2ff 0%, #d4e0ff 100%);
+  padding: clamp(68px, 8vw, 118px) 0;
+}
+
+.kioskLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.kioskControls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.memberPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.memberPill {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.86);
+  color: #101a6b;
+  border: 1.5px solid rgba(16, 26, 107, 0.28);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.memberPillOn {
+  background: #101a6b;
+  color: #ffffff;
+  border-color: #101a6b;
+}
+
+.kioskNavRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.limeBtnSm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #102a04;
+  background: linear-gradient(180deg, #e9ffb0 0%, #b8f25c 46%, #7fd12e 100%);
+  border: 1.5px solid #3c7a12;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 2px 0 #3c7a12;
+}
+
+.cardCounter {
+  font-family: 'Antonio', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #101a6b;
+}
+
+.processMini {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(16, 26, 107, 0.08);
+  border: 1px solid rgba(16, 26, 107, 0.16);
+  max-width: fit-content;
+}
+
+.processVideo {
+  width: 68px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.processCaption {
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #101a6b;
+}
+
+.monitorFrame {
+  border-radius: 26px;
+  padding: 16px;
+  background: linear-gradient(155deg, #f9fbff 0%, #c6d0ee 45%, #8492be 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 24px 60px rgba(16, 26, 107, 0.26);
+}
+
+.monitorTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #101a6b;
+  margin-bottom: 10px;
+}
+
+.printingBadge {
+  height: 22px;
+  width: auto;
+}
+
+.monitorViewport {
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1b2d8a 0%, #0e164d 100%);
+  padding: clamp(14px, 2.5vw, 28px);
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.cardButton {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.idCardImg {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.expandHint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 26, 107, 0.82);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dotRail {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dotBtn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #101a6b;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dotBtnActive {
+  background: #7fd12e;
+}
+
+/* 1.4 Moving Logos */
+.nightSec {
+  background-color: #070b2b;
+  background-size: 460px auto;
+  background-repeat: repeat;
+  color: #ffffff;
+  padding: clamp(68px, 8vw, 118px) 0 40px;
+  overflow: hidden;
+}
+
+.logoScreens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.floatingScreen {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(180, 198, 255, 0.3);
+  border-radius: 16px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.screenChrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #c8d5ff;
+  margin-bottom: 6px;
+}
+
+.screenChrome i {
+  font-style: normal;
+  color: #7fd12e;
+}
+
+.logoLoopImg {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #04061a;
+}
+
+.tiltedBand {
+  margin-top: 52px;
+  transform: rotate(-2.2deg) scale(1.04);
+  background: linear-gradient(90deg, #1a247a, #2b3bd6, #1a247a);
+  border-top: 2px solid #e9ffb0;
+  border-bottom: 2px solid #e9ffb0;
+  padding: 16px 0;
+}
+
+.neonTrack {
+  gap: 14px;
+}
+
+.neonCell {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: #090e38;
+  flex: none;
+}
+
+.neonCell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 1.5 My Album Blueprint Grid */
+.blueprintSec {
+  background-color: #132275;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #ffffff;
+  padding: clamp(72px, 8vw, 120px) 0;
+}
+
+.pilesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pileCard {
+  background: rgba(9, 17, 68, 0.72);
+  border: 1.5px solid rgba(200, 213, 255, 0.32);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pileHead {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #e9ffb0;
+}
+
+.trackBadge {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.pileCount {
+  color: #c8d5ff;
+}
+
+.sleeveStack {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  margin: 8px 6px;
+}
+
+.sleeveBack2,
+.sleeveBack1 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.sleeveBack2 {
+  transform: rotate(-7deg) translate(-5px, 4px);
+  opacity: 0.65;
+}
+
+.sleeveBack1 {
+  transform: rotate(5deg) translate(5px, 2px);
+  opacity: 0.85;
+}
+
+.sleeveTopBtn {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0d164e;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.sleeveTopImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pileFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pileTitle {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.pileRelease {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #c8d5ff;
+}
+
+.pileActions {
+  display: flex;
+  gap: 6px;
+}
+
+.pileMiniBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pileMiniBtn:hover {
+  background: rgba(233, 255, 176, 0.24);
+  color: #e9ffb0;
+}
+
+.zineRow {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.zineCard {
+  position: relative;
+  background: #ffffff;
+  padding: 12px 12px 16px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+}
+
+.zineImg {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.zineLabel {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #101a6b;
+}
+
+.posterWall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pinnedPoster {
+  position: relative;
+  background: #ffffff;
+  padding: 6px;
+  border: 0;
+  cursor: pointer;
+  transform: rotate(var(--rot, 0deg));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s ease;
+}
+
+.pinnedPoster:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.pinnedPoster img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e9ffb0, #3c7a12);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.e1ScrapbookRow {
+  margin-top: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 30px;
+}
+
+.e1ClipSm {
+  width: min(210px, 44vw);
+}
+
+.e1ClipWide {
+  width: min(340px, 82vw);
+}
+
+.e1Sticker {
+  width: min(145px, 34vw);
+}
+
+/* 1.6 Authentic Y2K Phoning Collage + Perspective Blue Dock */
+.phoningSec {
+  background: linear-gradient(180deg, #6fa3ff 0%, #c7dcff 38%, #f3f7ff 78%, #d2e2ff 100%);
+  padding: clamp(68px, 8vw, 116px) 0;
+}
+
+.phoningGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+.phoningY2kPhone {
+  border-radius: 30px;
+  overflow: hidden;
+  border: 3px solid #2b3bd6;
+  background: linear-gradient(180deg, #4b86ff 0%, #c0daff 46%, #ffffff 74%, #6a9bff 100%);
+  box-shadow: 0 26px 64px rgba(16, 26, 107, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+.phoningCollageStage {
+  position: relative;
+  padding: 20px 18px 14px;
+  min-height: 335px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(95, 152, 255, 0.11) 0 4px,
+      transparent 4px 10px
+    ),
+    linear-gradient(180deg, #5c96ff 0%, #c5dfff 36%, #ffffff 74%, #f4f9ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.phoningTopBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blueOvalSticker {
+  padding: 7px 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #3248d8, #1d2ba0);
+  color: #ffffff;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  transform: rotate(-8deg);
+  box-shadow: 0 6px 14px rgba(16, 26, 107, 0.35);
+}
+
+.y2kHeartGem {
+  font-size: 28px;
+  line-height: 1;
+  color: #ff4558;
+  filter: drop-shadow(0 4px 8px rgba(255, 69, 88, 0.45));
+  transform: rotate(10deg);
+}
+
+.updateCaption {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow:
+    -1.5px -1.5px 0 #101a6b,
+    1.5px -1.5px 0 #101a6b,
+    -1.5px 1.5px 0 #101a6b,
+    1.5px 1.5px 0 #101a6b;
+}
+
+.heartCluster {
+  position: relative;
+  width: 280px;
+  height: 204px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoningCollageHero {
+  position: relative;
+  z-index: 2;
+  height: 196px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(16, 26, 107, 0.26));
+}
+
+.cutoutCirc {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 16px rgba(16, 26, 107, 0.24);
+  z-index: 1;
+}
+
+.cc1 { left: 4px; top: 20px; }
+.cc3 { right: 6px; top: 14px; }
+.cc5 { right: 10px; bottom: 8px; width: 58px; height: 58px; }
+
+.phoningPixelLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: #7ee8ff;
+  text-shadow:
+    -2px -2px 0 #101a6b,
+    2px -2px 0 #101a6b,
+    -2px 2px 0 #101a6b,
+    2px 2px 0 #101a6b,
+    0 4px 0 rgba(16, 26, 107, 0.45);
+}
+
+.phoningLogoBunny {
+  color: #ffb8dd;
+}
+
+/* Two-tier glossy blue perspective dock shelves matching real 2022 Phoning */
+.blueDockWrap {
+  background: #ffffff;
+  padding: 6px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dockTier {
+  position: relative;
+  padding: 10px 10px 12px;
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(180deg, #5492ff 0%, #86b6ff 38%, #deecff 78%, #ffffff 100%);
+  border-top: 2px solid #b8d6ff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72);
+}
+
+.dockShelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dockTile {
+  background: #ffffff;
+  border: 1.5px solid #1d2f7a;
+  border-radius: 4px;
+  padding: 8px 4px 6px;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #101a6b;
+  box-shadow: 0 4px 8px rgba(16, 26, 107, 0.22);
+}
+
+.dockTileOn {
+  background: #e9ffb0;
+  border-color: #2b590b;
+  transform: translateY(-2px);
+}
+
+.dockTileArt {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.dockTile strong {
+  font-family: 'DM Serif Display', serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dockShelfSub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dockLinkTile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5ff9e;
+  border: 1.5px solid #1d2f7a;
+  border-radius: 4px;
+  padding: 5px 10px;
+  text-decoration: none;
+  color: #101a6b;
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 8px rgba(16, 26, 107, 0.2);
+}
+
+.dockLinkTile img {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.clickSpeech {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9ffb0, #8de038);
+  border: 1.5px solid #2b590b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+  color: #102a04;
+}
+
+.chatDevice {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 2px solid #101a6b;
+  box-shadow: 0 24px 60px rgba(16, 26, 107, 0.2);
+  overflow: hidden;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #2b3bd6;
+  color: #ffffff;
+}
+
+.chatBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.chatLogoIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.chatLogoWord {
+  font-family: 'Antonio', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.chatOnline {
+  font-family: 'Antonio', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #e9ffb0;
+}
+
+.chatBody {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, #f4f7ff, #e7eeff);
+  min-height: 360px;
+}
+
+.chatRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chatRowAlt {
+  flex-direction: row-reverse;
+}
+
+.bubble {
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid rgba(16, 26, 107, 0.14);
+  border-radius: 18px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 12px rgba(16, 26, 107, 0.08);
+}
+
+.bubbleMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #2b3bd6;
+  margin-bottom: 4px;
+}
+
+.bubble p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #101a6b;
+}
+
+.chatSticker {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  flex: none;
+}
+
+.phoningMiniPhotos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.phoningPhotoBtn {
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+}
+
+.phoningPhotoBtn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.callsPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 24px 12px;
+  flex: 1;
+}
+
+.callsIntro {
+  margin: 0;
+  font-family: 'Antonio', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #2b3bd6;
+}
+
+.callsAvatars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.callAv {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2b3bd6;
+}
+
+.callsSub {
+  margin: 0;
+  max-width: 380px;
+  font-size: 15px;
+  color: #101a6b;
+}
+
+.calList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calList li {
+  background: #ffffff;
+  border: 1.5px solid rgba(16, 26, 107, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #101a6b;
+}
+
+.rollWrap {
+  margin-top: 56px;
+}
+
+.rollLabel {
+  margin: 0 0 16px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #101a6b;
+}
+
+.rollTrack {
+  gap: 16px;
+  padding: 12px 0 18px;
+}
+
+.rollPrint {
+  width: 176px;
+  flex: none;
+}
+
+.rollImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .deco {
+    display: none;
+  }
+
+  .kioskLayout,
+  .zineRow,
+  .phoningGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .debutPhones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .debutStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .logoScreens,
+  .pilesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .debutPhones,
+  .debutStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .v1ScreenInner {
+    padding: 46px 12px 22px;
+  }
+
+  .v1GelPill {
+    font-size: 11px;
+  }
+}
