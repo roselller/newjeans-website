@@ -6,6 +6,38 @@ A fan-made interactive single-page scroll tribute tracing **NewJeans** from thei
 
 ---
 
+## Preview Showcase
+
+![NewJeans — Down Memory Lane Animated Walkthrough](docs/preview/preview-walkthrough.gif)
+
+### Era Gallery
+
+| Intro (Tape 00) & Right-Side Discography Shelf | Memory Lane Tape 01 (Continuous Mural & Polaroids) |
+| :---: | :---: |
+| ![Intro and right-side 16-spine Discography Shelf](docs/preview/01-intro.jpg) | ![Memory Lane Tape 01 with 24 layered polaroids and sprites](docs/preview/02-memory-lane.jpg) |
+
+| Era 1 · New Jeans (`newjeans.kr` v1 Phone) | Era 1 · 2022 Phoning Y2K Collage & Blue Dock |
+| :---: | :---: |
+| ![Era 1 silver 3D flip phone on pure white](docs/preview/03-era1-v1-phone.jpg) | ![Era 1 2022 Phoning collage phone and chat](docs/preview/04-era1-phoning.jpg) |
+
+| Era 2 · Ditto & OMG (`newjeans.kr` v2 Snowy Desktop) | Era 3 · Get Up (`newjeans.kr` v3 Candy iPhone) |
+| :---: | :---: |
+| ![Era 2 snowy cabin desktop with draggable windows and digicam](docs/preview/05-era2-winter-desktop.jpg) | ![Era 3 starry pastel cloud Candy iPhone](docs/preview/06-era3-candy-iphone.jpg) |
+
+| Era 3 · Official Powerpuff Girls Halftone Comic | Era 3 · ASAP / bunini Scrapbook Collage |
+| :---: | :---: |
+| ![Era 3 halftone pink Powerpuff Girls comic](docs/preview/07-era3-ppg-comic.jpg) | ![Era 3 Miigo anime cutout and Capybara polaroids](docs/preview/08-era3-asap-scrapbook.jpg) |
+
+| Era 4 · How Sweet (`newjeans.kr` v4 Rainbow Wall) | Era 5 · Supernatural (Right Now & Studio Pivote) |
+| :---: | :---: |
+| ![Era 4 rainbow bubble wall and titanium iPhone](docs/preview/09-era4-how-sweet.jpg) | ![Era 5 Right Now Murakami world with taped pencil character sheets](docs/preview/10-era5-supernatural.jpg) |
+
+| Summer of NewJeans (2026) | Mobile (`390×844`) Responsive View |
+| :---: | :---: |
+| ![Summer of NewJeans 2026 films and floating bunny clouds](docs/preview/11-summer-2026.jpg) | <img src="docs/preview/12-mobile-responsive.jpg" alt="Mobile responsive intro and sticky top cassette shelf" width="280" /> |
+
+---
+
 ## Features
 
 - **Right-Side Vertical Discography Shelf** (`<= 960px` collapses into a sticky top horizontal strip): Dark frosted-glass collector's shelf stacking all 16 tracks (`Attention` → `Supernatural`) across 5 release groups with era-specific fonts, pull-out hover/active states, scroll-spy highlighting, and global audio controls.
@@ -26,6 +58,7 @@ A fan-made interactive single-page scroll tribute tracing **NewJeans** from thei
 
 ```text
 ├── assets-src/              # Original 4-panel panoramic mural source plates
+├── docs/preview/            # README animated walkthrough GIF & preview screenshots
 ├── public/
 │   ├── data/                # Lazy-loaded archive & feed JSON manifests
 │   └── media/               # Compiled static images, animated WebPs, audio, fonts & H.264 clips
