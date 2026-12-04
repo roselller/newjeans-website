@@ -103,7 +103,7 @@
 }
 
 .handNote {
-  font-family: var(--font-hand, 'Caveat', cursive);
+  font-family: var(--font-hand);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.05;

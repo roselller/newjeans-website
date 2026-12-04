@@ -78,31 +78,64 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
     [],
   );
 
-  // Decorative My Album stickers drifting at their own depth between the mural and the prints
-  const stickers = useMemo(() => {
-    let h = 7;
-    for (const c of lane.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    const ys = [12, 58, 30, 68, 20, 50, 36, 72, 10, 46, 62, 26];
-    return ys.map((y, i) => {
-      const s = STICKERS[(h + i * 7) % STICKERS.length];
-      return { s, x: 2 + i * 8.1 + ((h >> (i + 2)) % 4), y, r: ((h >> i) % 21) - 10, w: 56 + ((h >> (i + 1)) % 5) * 14 };
-    });
-  }, [lane.id]);
-  const stickerNodes = stickers.map((k, i) => (
+  // Decorative My Album stickers ride the same track as the prints, so no scroll position can bring them into contact.
+  // After layout they are dropped into measured gaps: clear of every print and sprite, and of each other.
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [placed, setPlaced] = useState<{ name: string; w: number; h: number; x: number; y: number; r: number }[]>([]);
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || reducedMotion) return;
+    const place = () => {
+      const T = { w: track.offsetWidth, h: track.offsetHeight };
+      if (!T.w || !T.h) return;
+      const boxes: { l: number; t: number; r: number; b: number }[] = [];
+      track.querySelectorAll<HTMLElement>('[data-lane-item]').forEach((el) => {
+        const pad = Math.max(el.offsetWidth, el.offsetHeight) * 0.07 + 8;
+        boxes.push({ l: el.offsetLeft - pad, t: el.offsetTop - pad, r: el.offsetLeft + el.offsetWidth + pad, b: el.offsetTop + el.offsetHeight + pad });
+      });
+      let h = 7;
+      for (const c of lane.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      const out: typeof placed = [];
+      const N = 12;
+      for (let i = 0; i < N; i++) {
+        const piece = STICKERS[(h + i * 7) % STICKERS.length];
+        const w = 48 + ((h >> (i + 1)) % 5) * 10;
+        const ph = (w * piece.h) / piece.w;
+        const side = Math.max(w, ph) * 1.2 + 12;
+        const slot = T.w / N;
+        for (let k = 0; k < 160; k++) {
+          const x = Math.min(T.w - side, Math.max(0, i * slot + ((k * 37 + (h >> 3)) % Math.max(1, Math.round(slot * 1.6))) - slot * 0.3));
+          const m = T.h > 700 ? 100 : 60;
+          const y = m + ((k * 53 + i * 29 + (h >> 5)) % Math.max(1, Math.round(T.h - side - 2 * m)));
+          const box = { l: x - 6, t: y - 6, r: x + side, b: y + side };
+          const hit = (o: typeof box) => box.l < o.r && o.l < box.r && box.t < o.b && o.t < box.b;
+          if (boxes.some(hit) || out.some((o) => hit({ l: o.x - 6, t: o.y - 6, r: o.x + Math.max(o.w, o.h) * 1.2 + 12, b: o.y + Math.max(o.w, o.h) * 1.2 + 12 }))) continue;
+          out.push({ name: piece.name, w, h: ph, x: x + (side - w) / 2 - 6, y: y + (side - ph) / 2 - 6, r: ((h >> i) % 21) - 10 });
+          break;
+        }
+      }
+      setPlaced(out);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(track);
+    track.querySelectorAll('[data-lane-item]').forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [lane.id, reducedMotion, useCssTimeline]);
+  const stickerNodes = placed.map((k, i) => (
     <img
       key={i}
-      src={`/media/album/s/${k.s.name}.webp`}
+      src={`/media/album/s/${k.name}.webp`}
       alt=""
-      width={k.s.w}
-      height={k.s.h}
+      width={Math.round(k.w)}
+      height={Math.round(k.h)}
       loading="lazy"
       decoding="async"
       className={styles.laneSticker}
-      style={{ left: `${k.x}%`, top: `${k.y}%`, width: k.w, rotate: `${k.r}deg` }}
+      data-lane-sticker
+      style={{ left: k.x, top: k.y, width: k.w, rotate: `${k.r}deg` }}
     />
   ));
-  const cssStickerStyle = { '--pan-a': '10vw', '--pan-b': '-30vw', transform: 'translateX(10vw)' } as React.CSSProperties;
-  const stickerX = useTransform(scrollYProgress, [0, 1], ['10vw', '-30vw']);
 
   const staticMuralStyle: React.CSSProperties = {
     transform: `translateX(calc(${((lane.tStart + lane.tEnd) / 2).toFixed(3)} * (100cqi - 100%)))`,
@@ -146,15 +179,6 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
         {/* Soft top/bottom vignette blending into dark frame */}
         <div className={styles.vignette} aria-hidden="true" />
 
-        {/* Decorative sticker layer: never focusable, never announced */}
-        {reducedMotion ? (
-          <div className={styles.stickerTrack} aria-hidden="true">{stickerNodes}</div>
-        ) : useCssTimeline ? (
-          <div className={`${styles.stickerTrack} lane-css-pan`} style={cssStickerStyle} aria-hidden="true">{stickerNodes}</div>
-        ) : (
-          <motion.div className={styles.stickerTrack} style={{ x: stickerX }} aria-hidden="true">{stickerNodes}</motion.div>
-        )}
-
         {/* Faster-drifting foreground memory layer */}
         {reducedMotion ? (
           <div className={`${styles.fgStatic} hide-scrollbar`}>
@@ -174,10 +198,12 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
             ))}
           </div>
         ) : useCssTimeline ? (
-          <div className={`${styles.fgTrack} lane-css-pan`} style={cssFgStyle}>
+          <div ref={trackRef} className={`${styles.fgTrack} lane-css-pan`} style={cssFgStyle}>
+            <div aria-hidden="true" className={styles.stickerLayer}>{stickerNodes}</div>
             {lane.items.map((it, idx) => (
               <button
                 key={it.id}
+                data-lane-item
                 type="button"
                 className={`${styles.fgItem} ${it.kind === 'print' ? 'taped-print' : styles.spriteBtn}`}
                 style={{
@@ -196,10 +222,12 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
             ))}
           </div>
         ) : (
-          <motion.div className={styles.fgTrack} style={{ x: fgX }}>
+          <motion.div ref={trackRef} className={styles.fgTrack} style={{ x: fgX }}>
+            <div aria-hidden="true" className={styles.stickerLayer}>{stickerNodes}</div>
             {lane.items.map((it, idx) => (
               <button
                 key={it.id}
+                data-lane-item
                 type="button"
                 className={`${styles.fgItem} ${it.kind === 'print' ? 'taped-print' : styles.spriteBtn}`}
                 style={{

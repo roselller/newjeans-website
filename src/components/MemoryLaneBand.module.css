@@ -200,11 +200,9 @@
   }
 }
 
-.stickerTrack {
+.stickerLayer {
   position: absolute;
   inset: 0;
-  width: 190vw;
-  min-width: 2100px;
   pointer-events: none;
   z-index: 3;
 }
