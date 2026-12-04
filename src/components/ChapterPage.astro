@@ -19,9 +19,9 @@ const lane = chapter.lane !== null
 
 // Em-width per character of each display face, used to size the h1 from its container so it never clips.
 const EM: Record<string, number> = {
-  village: 0.5, 'pinyon-script-400-normal': 0.5, 'leckerli-one-400-normal': 0.56, 'rubik-bubbles-400-normal': 0.7,
+  village: 0.4, 'pinyon-script-400-normal': 0.5, 'leckerli-one-400-normal': 0.56, 'rubik-bubbles-400-normal': 0.7,
   'bungee-400-normal': 0.8, 'sloop-script': 0.5, 'charter-italic': 0.52, 'im-fell-english-sc-400-normal': 0.66,
-  'rubik-mono-one-400-normal': 0.95,
+  'rubik-mono-one-400-normal': 0.95, 'antonio-400-normal': 0.42,
 };
 const t = chapter.theme;
 const em = (t.faceFile && EM[t.faceFile]) || 0.46;
@@ -33,7 +33,7 @@ if (words.length > 1 && chapter.title.length > 13) {
 }
 const nRel = chapter.releases.length;
 const twoLine = longest < chapter.title.length;
-const fit = `min(var(--t-mega), ${twoLine ? '20svh' : '32svh'}, calc((100cqi - 2 * var(--gutter) - var(--art-w, 0px)) / ${(longest * em).toFixed(2)}))`;
+const fit = `min(var(--t-mega), ${twoLine ? '20svh' : '27svh'}, calc((100cqi - 2 * var(--gutter) - var(--art-w, 0px)) / ${(longest * em).toFixed(2)}))`;
 const wash = Math.round(chapter.wear * 100);
 const light = chapter.wear > 0.6;
 const titleColor = light ? 'var(--c-fg)' : t.ink;
@@ -84,7 +84,7 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
 <style is:global>
   .era-head {
     position: relative; isolation: isolate; container-type: inline-size; overflow-x: clip;
-    min-height: 82svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 4.4);
+    min-height: 82svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 6.6);
     display: grid; align-content: end; gap: calc(var(--u) * 1.4);
     grid-template-columns: minmax(0, 1fr);
   }
@@ -99,7 +99,7 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
     .era-head--n1 { --art-w: calc(var(--s) + 3rem); }
     .era-head--n2 { --art-w: calc(var(--s) * 1.42 + 3rem); }
     .era-head--n3 { --art-w: calc(var(--s) * 1.84 + 3rem); }
-    .era-head { padding-top: calc(var(--gutter) * 5.5); }
+    .era-head { padding-top: calc(var(--gutter) * 4.4); }
     .era-head__title { max-width: calc(100cqi - 2 * var(--gutter) - var(--art-w)); }
     .era-head__art { position: absolute !important; right: calc(var(--gutter) + 1rem); top: clamp(6.4rem, 11vw, 9.4rem); padding-bottom: 0; justify-self: auto; }
   }

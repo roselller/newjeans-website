@@ -14,17 +14,17 @@ const wall = doodle ? DOODLES.find((d) => d.name === doodle) : undefined;
   {wall && <img class="stickers__wall" src={`/media/album/d/${wall.name}.webp`} alt="" width={wall.w} height={wall.h} loading="lazy" decoding="async" />}
   {pieces.map(({ s, slot, i }) => (
     <img class="stickers__piece" src={`/media/album/s/${s!.name}.webp`} alt="" width={s!.w} height={s!.h} loading="lazy" decoding="async"
-      style={`left:${slot.l}%;top:${slot.t}%;--mt:${slot.m ?? slot.t}%;--w:${slot.w}px;--r:${slot.r}deg;--d:${(i * 1.3).toFixed(1)}s`} />
+      style={`left:${slot.l}%;top:${(slot.t * 0.2).toFixed(1)}%;--mt:${slot.m ?? slot.t}%;--w:${slot.w}px;--r:${slot.r}deg;--d:${(i * 1.3).toFixed(1)}s`} />
   ))}
 </div>
 <style is:global>
   .stickers { position: absolute; inset: 0; pointer-events: none; overflow: clip; z-index: 0; }
   .stickers__wall { position: absolute; right: -4%; bottom: -6%; width: min(60vw, 46rem); height: auto; opacity: 0.12; rotate: -6deg; filter: grayscale(1) brightness(2.2); mix-blend-mode: screen; }
   .stickers__piece {
-    position: absolute; width: clamp(64px, calc(var(--w) * 0.6 + 2vw), var(--w)); height: auto; rotate: var(--r);
+    position: absolute; width: auto; height: min(12svh, 120px); max-width: clamp(64px, calc(var(--w) * 0.6 + 2vw), var(--w)); object-fit: contain; rotate: var(--r);
     filter: drop-shadow(0 8px 14px rgb(5 10 24 / 0.35));
   }
   .motion .stickers__piece { animation: sticker-sway 9s ease-in-out infinite; animation-delay: calc(var(--d) * -1); transform-origin: 50% 20%; }
   @keyframes sticker-sway { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-  @media (max-width: 700px) { .stickers__piece:nth-of-type(n+4) { display: none; } .stickers__piece { top: var(--mt); width: auto; height: clamp(50px, 15vw, 76px); max-width: 30vw; object-fit: contain; } .stickers__piece:nth-of-type(1) { left: 8%; } .stickers__piece:nth-of-type(2) { left: 46%; } .stickers__piece:nth-of-type(3) { left: 74%; } }
+  @media (max-width: 700px) { .stickers__piece:nth-of-type(n+4) { display: none; } .stickers__piece { top: var(--mt); width: auto; height: clamp(50px, 15vw, 76px); max-width: 24vw; object-fit: contain; } .stickers__piece:nth-of-type(1) { left: 8%; } .stickers__piece:nth-of-type(2) { left: 46%; } .stickers__piece:nth-of-type(3) { left: 74%; } }
 </style>

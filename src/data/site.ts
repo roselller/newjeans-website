@@ -64,7 +64,7 @@ export const CHAPTERS: Chapter[] = [
     releases: [R.ep1],
     theme: T({ ink: '#95E443', fill: '#0E2E85', accents: ['#28A9E2', '#ED029C', '#4E76FF', '#FFFF00', '#A781F8', '#0AFE2D'],
       face: "'Village', 'Arial Narrow', sans-serif", faceFile: 'village', fx: 'halftone', lead: "'Honey Pocaline', 'Host Grotesk', sans-serif" }),
-    stickers: ['bunny-sticker', 'bunny-sticker-1', 'bunny-sticker-2', '22-sticker', 'dont-be-blue-sticker', 'nj-flower-sticker', 'nwjns-flower-crown-sticker'],
+    stickers: ['bunny-sticker', 'bunny-sticker-1', 'bunny-sticker-2', '22-sticker', 'ador-chocolate-sticker', 'nj-flower-sticker', 'nwjns-flower-crown-sticker'],
     doodle: 'nwjns-doodle',
   },
   {
@@ -134,7 +134,7 @@ export const CHAPTERS: Chapter[] = [
     font: "'Rubik Mono One', sans-serif", color: '#8FE08F', wear: 0.3542, lane: null, key: cover(R.njwmx), kind: 'side', parent: 'get-up',
     releases: [R.njwmx],
     theme: T({ ink: '#8FE08F', fill: '#113F11', accents: ['#F4F1EA'], face: "'Rubik Mono One', sans-serif", faceFile: 'rubik-mono-one-400-normal' }),
-    stickers: ['bunny-sticker', 'hanni-sticker', 'nwjns-flower-crown-sticker', 'skateboarding-bunny-sticker'],
+    stickers: ['hanni-sticker', 'nwjns-flower-crown-sticker', 'sticker-5', 'haerin-sticker-b'],
     doodle: 'njs-doodle',
   },
   {
@@ -144,7 +144,7 @@ export const CHAPTERS: Chapter[] = [
     font: "'Rubik Bubbles', sans-serif", color: '#F8795A', wear: 0.458, lane: 3, key: lanePrint(3), kind: 'era',
     releases: [R.howSweet],
     theme: T({ ink: '#FFA48E', fill: '#265890', accents: ['#E3765A', '#F26C53', '#F8795A'], face: "'Rubik Bubbles', sans-serif", faceFile: 'rubik-bubbles-400-normal' }),
-    stickers: ['dont-be-blue-sticker', 'bunny-sticker-2', 'hyein-sticker', 'sticker-4', 'dannielle-and-hanni'],
+    stickers: ['hyein-sticker', 'sticker-4', 'dannielle-and-hanni', 'flower-sticker'],
     doodle: 'doodle',
   },
   {
@@ -164,7 +164,7 @@ export const CHAPTERS: Chapter[] = [
     font: "'Sloop Script', cursive", color: '#C9CEE0', wear: 0.82, lane: 5, key: lanePrint(5, 1), kind: 'page',
     releases: [],
     theme: T({ ink: '#0F1626', fill: '#F4F1EA', accents: ['#6F8DB8'], face: "'Sloop Script', 'Pinyon Script', cursive", faceFile: 'sloop-script', lead: "'Charter ITC', 'Charis SIL', Georgia, serif" }),
-    stickers: ['dont-be-blue-sticker', 'flower-sticker', 'sticker-b'],
+    stickers: ['flower-sticker', 'sticker-b', 'ador-keys-sticker'],
     doodle: 'doodle-3',
   },
   {
@@ -173,8 +173,8 @@ export const CHAPTERS: Chapter[] = [
     lead: 'A collage from July 2026: film prints, polaroids, a bunny ice-cream cup.',
     font: "'Host Grotesk', sans-serif", color: '#FFC3DF', wear: 1, lane: null, key: lanePrint(5, 3), kind: 'page',
     releases: [],
-    theme: T({ ink: '#0F1626', fill: '#F8D1E3', accents: ['#C9E8FA', '#FFFAC6'], face: "'Antonio', sans-serif" }),
-    stickers: ['bunny-sticker', 'hanni-sticker-1', 'nj-flower-sticker', 'sticker-1'],
+    theme: T({ ink: '#0F1626', fill: '#F8D1E3', accents: ['#C9E8FA', '#FFFAC6'], face: "'Antonio', sans-serif", faceFile: 'antonio-400-normal' }),
+    stickers: ['sticker-b', 'ador-ball-sticker', 'sticker-1', 'haerin-sticker-b'],
     doodle: 'flower-doodle',
   },
   {
@@ -183,7 +183,7 @@ export const CHAPTERS: Chapter[] = [
     lead: 'Every photo and clip from the official feeds, filterable, loaded only when you get here.',
     font: "'Host Grotesk', sans-serif", color: '#A5C4FF', wear: 0.74, lane: null, key: lanePrint(5, 2), kind: 'page',
     releases: [],
-    theme: T({ ink: '#0F1626', fill: '#C9E8FA', accents: ['#6F8DB8'], face: "'Antonio', sans-serif" }),
+    theme: T({ ink: '#0F1626', fill: '#C9E8FA', accents: ['#6F8DB8'], face: "'Antonio', sans-serif", faceFile: 'antonio-400-normal' }),
     stickers: ['sticker-2', 'sticker-4', 'newjeans-sticker'],
     doodle: 'doodle-1',
   },
