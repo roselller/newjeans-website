@@ -19,6 +19,7 @@ export interface Theme {
   faceFile?: string; // woff2 under /fonts to preload for the h1
   fx?: 'halftone';   // title treatment
   lead?: string;     // font-family for the lead paragraph
+  weight?: number;   // title weight (Google Sans titles are set bold)
 }
 
 export interface Chapter {
@@ -63,7 +64,7 @@ export const CHAPTERS: Chapter[] = [
     font: "'Village', sans-serif", color: '#95E443', wear: 0, lane: 0, key: lanePrint(0), kind: 'era',
     releases: [R.ep1],
     theme: T({ ink: '#95E443', fill: '#0E2E85', accents: ['#28A9E2', '#ED029C', '#4E76FF', '#FFFF00', '#A781F8', '#0AFE2D'],
-      face: "'Village', 'Arial Narrow', sans-serif", faceFile: 'village', fx: 'halftone', lead: "'Honey Pocaline', 'Host Grotesk', sans-serif" }),
+      face: "'Village', 'Arial Narrow', sans-serif", faceFile: 'village', fx: 'halftone', lead: "'Honey Pocaline', 'Google Sans', sans-serif" }),
     stickers: ['bunny-sticker', 'bunny-sticker-1', 'bunny-sticker-2', '22-sticker', 'ador-chocolate-sticker', 'nj-flower-sticker', 'nwjns-flower-crown-sticker'],
     doodle: 'nwjns-doodle',
   },
@@ -171,9 +172,9 @@ export const CHAPTERS: Chapter[] = [
     slug: 'summer-2026', href: '/summer-2026/', title: 'Summer 2026', date: '2026.07', span: 'July 2026',
     tracks: 'Ten prints',
     lead: 'A collage from July 2026: film prints, polaroids, a bunny ice-cream cup.',
-    font: "'Host Grotesk', sans-serif", color: '#FFC3DF', wear: 1, lane: null, key: lanePrint(5, 3), kind: 'page',
+    font: "'Google Sans', sans-serif", color: '#FFC3DF', wear: 1, lane: null, key: lanePrint(5, 3), kind: 'page',
     releases: [],
-    theme: T({ ink: '#0F1626', fill: '#F8D1E3', accents: ['#C9E8FA', '#FFFAC6'], face: "'Antonio', sans-serif", faceFile: 'antonio-400-normal' }),
+    theme: T({ ink: '#0F1626', fill: '#F8D1E3', accents: ['#C9E8FA', '#FFFAC6'], face: "'Google Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", faceFile: 'google-sans-400_700-normal', weight: 700 }),
     stickers: ['sticker-b', 'ador-ball-sticker', 'sticker-1', 'haerin-sticker-b'],
     doodle: 'flower-doodle',
   },
@@ -181,9 +182,9 @@ export const CHAPTERS: Chapter[] = [
     slug: 'archive', href: '/archive/', title: 'Archive', date: '2,668 items', span: '2022 to 2026',
     tracks: 'Every photo and clip',
     lead: 'Every photo and clip from the official feeds, filterable, loaded only when you get here.',
-    font: "'Host Grotesk', sans-serif", color: '#A5C4FF', wear: 0.74, lane: null, key: lanePrint(5, 2), kind: 'page',
+    font: "'Google Sans', sans-serif", color: '#A5C4FF', wear: 0.74, lane: null, key: lanePrint(5, 2), kind: 'page',
     releases: [],
-    theme: T({ ink: '#0F1626', fill: '#C9E8FA', accents: ['#6F8DB8'], face: "'Antonio', sans-serif", faceFile: 'antonio-400-normal' }),
+    theme: T({ ink: '#0F1626', fill: '#C9E8FA', accents: ['#6F8DB8'], face: "'Google Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", faceFile: 'google-sans-400_700-normal', weight: 700 }),
     stickers: ['sticker-2', 'sticker-4', 'newjeans-sticker'],
     doodle: 'doodle-1',
   },

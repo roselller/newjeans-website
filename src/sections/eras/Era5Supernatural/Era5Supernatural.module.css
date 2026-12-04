@@ -1,7 +1,7 @@
 .era {
   background: #0b1030;
   color: #e8eef8;
-  font-family: 'Zen Maru Gothic', var(--font-ui);
+  font-family: var(--f-body);
 }
 
 /* 5.1 CRT TV Wall Hero */
@@ -40,21 +40,21 @@
 }
 
 .dotKicker {
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 15px;
   letter-spacing: 0.1em;
   color: #a9c5ff;
 }
 
 .dotKickerGreen {
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 15px;
   letter-spacing: 0.1em;
   color: #6ce38a;
 }
 
 .dotKickerDark {
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 15px;
   letter-spacing: 0.1em;
   color: #0b1030;
@@ -65,7 +65,7 @@
 
 .rainbowHeading {
   margin: 0;
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(34px, 6.4vw, 96px);
   width: fit-content;
   max-width: 100%;
@@ -80,7 +80,7 @@
 
 .rainbowHeadingSm {
   margin: 0;
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(36px, 5.8vw, 76px);
   line-height: 1;
   background: linear-gradient(90deg, #ff7dbe 0%, #ffd25a 30%, #6ce38a 60%, #6ec8ff 100%);
@@ -91,7 +91,7 @@
 
 .chromeHeading {
   margin: 0;
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(38px, 5.5vw, 72px);
   line-height: 1;
   background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 42%, #6e7a96 62%, #e8eef8 100%);
@@ -102,7 +102,7 @@
 
 .chromeHeadingSm {
   margin: 0;
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(26px, 3.4vw, 42px);
   line-height: 1.08;
   background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 45%, #8a97b5 70%, #e8eef8 100%);
@@ -162,7 +162,7 @@
   position: absolute;
   left: 6px;
   top: 5px;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 11px;
   color: #6ce38a;
   background: rgba(6, 9, 30, 0.72);
@@ -175,7 +175,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 4px;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 10px;
   color: #0b1030;
   font-weight: 700;
@@ -205,7 +205,7 @@
 .vhsFoot {
   display: flex;
   justify-content: space-between;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 13px;
   color: #a9c5ff;
 }
@@ -227,13 +227,13 @@
 }
 
 .vhsSide {
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 12px;
   color: #6ce38a;
 }
 
 .vhsLabel strong {
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: 22px;
   color: #ffffff;
 }
@@ -254,7 +254,7 @@
   border: 1.5px solid #e8eef8;
   background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 100%);
   color: #0b1030;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -294,7 +294,7 @@
   flex-direction: column;
   gap: 8px;
   color: #0b1030;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
@@ -350,7 +350,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 14px;
   color: #6ce38a;
   margin-bottom: 12px;
@@ -395,13 +395,13 @@
 }
 
 .ticketAdmit {
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 12px;
   color: #b3261e;
 }
 
 .ticketStub strong {
-  font-family: 'Bungee', sans-serif;
+  font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.15;
 }
@@ -496,7 +496,7 @@
 
 .vhsStripLabel {
   margin: 0 0 12px;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 14px;
   color: #a9c5ff;
 }
@@ -519,7 +519,7 @@
 
 .vhsHeadBar {
   display: block;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 12px;
   margin-bottom: 5px;
 }
@@ -578,7 +578,7 @@
   border-radius: 999px;
   background: rgba(11, 16, 48, 0.88);
   color: #6ce38a;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 13px;
 }
 
@@ -638,7 +638,7 @@
   flex-direction: column;
   gap: 8px;
   color: #0b1030;
-  font-family: 'DotGothic16', monospace;
+  font-family: var(--f-body);
   font-size: 15px;
   font-weight: 700;
   text-align: center;

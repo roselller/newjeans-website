@@ -56,7 +56,7 @@
 
 .monoKicker {
   display: inline-block;
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 11.5px;
   letter-spacing: 0.08em;
   padding: 7px 16px;
@@ -68,7 +68,7 @@
 
 .monoKickerPink {
   display: inline-block;
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 12px;
   letter-spacing: 0.08em;
   color: #ff4fa3;
@@ -315,20 +315,20 @@
 }
 
 .markerTag {
-  font-family: 'Permanent Marker', cursive;
+  font-family: var(--f-body);
   font-size: 22px;
   color: #9e1b5c;
 }
 
 .markerTagPink {
-  font-family: 'Permanent Marker', cursive;
+  font-family: var(--f-body);
   font-size: 24px;
   color: #ff4fa3;
 }
 
 .springHeading {
   margin: 0;
-  font-family: 'Rubik Bubbles', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(38px, 5.2vw, 66px);
   line-height: 1.02;
   font-weight: 400;
@@ -404,7 +404,7 @@
 
 .runwayHeading {
   margin: 0;
-  font-family: 'Rubik Bubbles', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(40px, 5.4vw, 68px);
   line-height: 1;
   font-weight: 400;
@@ -426,7 +426,7 @@
 }
 
 .ctrlLabel {
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 11px;
   color: #a8d65a;
 }
@@ -482,7 +482,7 @@
   display: flex;
   justify-content: space-between;
   padding: 4px 10px 0;
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 10px;
   color: #f7ec55;
 }
@@ -583,7 +583,7 @@
 
 .brickHeading {
   margin: 0;
-  font-family: 'Rubik Bubbles', sans-serif;
+  font-family: var(--f-body);
   font-size: clamp(38px, 5.2vw, 64px);
   line-height: 1.02;
   font-weight: 400;
@@ -634,7 +634,7 @@
 }
 
 .keyringName {
-  font-family: 'Permanent Marker', cursive;
+  font-family: var(--f-body);
   font-size: 22px;
 }
 
@@ -642,7 +642,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 10px;
 }
 
@@ -678,7 +678,7 @@
 .markerDate {
   display: block;
   margin-top: 6px;
-  font-family: 'Permanent Marker', cursive;
+  font-family: var(--f-body);
   font-size: 17px;
   color: #0b0b0e;
   text-align: center;
@@ -720,7 +720,7 @@
   position: absolute;
   left: 16px;
   bottom: 16px;
-  font-family: 'Rubik Mono One', sans-serif;
+  font-family: var(--f-body);
   font-size: 11px;
   padding: 7px 12px;
   border-radius: 999px;

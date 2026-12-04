@@ -26,7 +26,7 @@
 
 .eraKicker,
 .condLabelDark {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -35,7 +35,7 @@
 }
 
 .condLabel {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -183,7 +183,7 @@
 
 .v1SocialStrip {
   text-align: center;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
   color: #0e2e85;
@@ -342,7 +342,7 @@
 }
 
 .debutCap {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 16px;
   letter-spacing: 0.06em;
   color: #dbe3ff;
@@ -395,7 +395,7 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -430,7 +430,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
@@ -441,7 +441,7 @@
 }
 
 .cardCounter {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -468,7 +468,7 @@
 }
 
 .processCaption {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #0e2e85;
@@ -486,7 +486,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #0e2e85;
@@ -609,7 +609,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 13px;
   letter-spacing: 0.06em;
   color: #c8d5ff;
@@ -688,7 +688,7 @@
 .pileHead {
   display: flex;
   justify-content: space-between;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #e9ffb0;
@@ -824,7 +824,7 @@
 .zineLabel {
   display: block;
   margin-top: 10px;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #0e2e85;
@@ -1098,7 +1098,7 @@
   padding: 5px 10px;
   text-decoration: none;
   color: #0e2e85;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   font-weight: 700;
   box-shadow: 0 4px 8px rgba(16, 26, 107, 0.2);
@@ -1151,7 +1151,7 @@
 }
 
 .chatLogoWord {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1159,7 +1159,7 @@
 }
 
 .chatOnline {
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #e9ffb0;
@@ -1249,7 +1249,7 @@
 
 .callsIntro {
   margin: 0;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 18px;
   letter-spacing: 0.08em;
   color: #2b3bd6;
@@ -1301,7 +1301,7 @@
 
 .rollLabel {
   margin: 0 0 16px;
-  font-family: 'Antonio', sans-serif;
+  font-family: 'Village', 'Arial Narrow', sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.1em;

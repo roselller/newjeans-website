@@ -59,7 +59,7 @@
 }
 
 .eraStamp {
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 12.5px;
   letter-spacing: 0.13em;
   color: #fff6e6;
@@ -76,7 +76,7 @@
 }
 
 .dittoScript {
-  font-family: 'Pinyon Script', cursive;
+  font-family: var(--f-body);
   font-size: clamp(50px, 5.2vw, 76px);
   font-weight: 400;
   color: #ffffff;
@@ -84,7 +84,7 @@
 }
 
 .omgAmp {
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: clamp(22px, 2.6vw, 34px);
   font-weight: 400;
   color: #f2c9a0;
@@ -105,7 +105,7 @@
   border: 1.5px solid #f2c9a0;
   background: rgba(179, 38, 30, 0.92);
   color: #fbf6ec;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 14px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(15, 24, 56, 0.35);
@@ -118,7 +118,7 @@
   border: 1px solid rgba(255, 255, 255, 0.45);
   background: rgba(15, 24, 56, 0.52);
   color: #ffffff;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 13.5px;
   cursor: pointer;
 }
@@ -205,7 +205,7 @@
 }
 
 .objectTag {
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 12.5px;
   letter-spacing: 0.1em;
   padding: 4px 12px;
@@ -278,7 +278,7 @@
 .scriptDate {
   display: block;
   margin-top: 5px;
-  font-family: 'Pinyon Script', cursive;
+  font-family: var(--f-body);
   font-size: 20px;
   line-height: 1;
   color: #2f5d3a;
@@ -362,7 +362,7 @@
 .lightGreen { background: #56a85c; }
 
 .winTitle {
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 16px;
   color: #2c2114;
   white-space: nowrap;
@@ -407,7 +407,7 @@
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   background: rgba(15, 24, 56, 0.65);
   color: #ffffff;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 15px;
   cursor: pointer;
 }
@@ -445,7 +445,7 @@
 
 .berryTag {
   display: inline-block;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 12px;
   letter-spacing: 0.1em;
   padding: 3px 9px;
@@ -456,7 +456,7 @@
 
 .pineTag {
   display: inline-block;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 12px;
   letter-spacing: 0.1em;
   padding: 3px 9px;
@@ -467,7 +467,7 @@
 
 .dittoCardTitle {
   margin: 4px 0 0;
-  font-family: 'Pinyon Script', cursive;
+  font-family: var(--f-body);
   font-size: 52px;
   line-height: 0.9;
   font-weight: 400;
@@ -476,7 +476,7 @@
 
 .fellItalic {
   margin: 6px 0 0;
-  font-family: 'IM Fell English', serif;
+  font-family: var(--f-body);
   font-style: italic;
   font-size: 16px;
   line-height: 1.4;
@@ -540,7 +540,7 @@
 }
 
 .posterTile span {
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 13px;
   color: #0f1838;
 }
@@ -790,7 +790,7 @@
 
 .pbLabel {
   display: block;
-  font-family: 'IM Fell English SC', serif;
+  font-family: var(--f-body);
   font-size: 13px;
   letter-spacing: 0.08em;
   color: #5c4a35;

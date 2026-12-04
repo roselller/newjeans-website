@@ -74,7 +74,7 @@ const spin = [-9, 7, -4, 11, -13, 5];
   .side__cover { width: calc(100% - 14px); margin-inline: 7px; max-width: 30rem; height: auto; aspect-ratio: 1; object-fit: cover; border: 10px solid var(--c-tag); border-bottom-width: 36px; box-shadow: 0 30px 70px rgb(5 10 24 / 0.5); rotate: -2deg; transition: rotate 0.8s var(--ease-out); }
   .side__release:nth-child(even) .side__cover { rotate: 2.4deg; }
   .side__cover:hover { rotate: 0deg; }
-  .side__name { font-family: var(--f-label); font-weight: 600; font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); letter-spacing: 0.04em; text-transform: uppercase; line-height: 0.98; overflow-wrap: anywhere; text-wrap: balance; }
+  .side__name { font-family: var(--f-era-label, var(--f-label)); font-weight: 600; font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); letter-spacing: 0.04em; text-transform: uppercase; line-height: 0.98; overflow-wrap: anywhere; text-wrap: balance; }
   .side__date { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); color: var(--c-muted); padding-bottom: 0.8rem; }
   .side__tracks { list-style: none; padding: 0; border-top: 2px dashed var(--ink); }
   .side__tracks li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--c-line); }
@@ -88,7 +88,7 @@ const spin = [-9, 7, -4, 11, -13, 5];
   .side__notes { max-width: 46rem; display: grid; gap: 0.8rem; padding: clamp(1.2rem, 3vw, 2.2rem); background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius); box-shadow: 0 20px 44px rgb(5 10 24 / 0.3); rotate: -0.8deg; position: relative; }
   .side__notes::before { content: ''; position: absolute; inset: 5px; border: 1.5px dashed rgb(20 26 44 / 0.45); pointer-events: none; }
   .side__notes a { color: inherit; }
-  .side__h { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 1.2rem; }
+  .side__h { font-family: var(--f-era-label, var(--f-label)); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 1.2rem; }
   .side__collage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: center; padding-top: 1rem; }
   .side__collage img { width: clamp(70px, 12vw, 150px); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 14px rgb(5 10 24 / 0.35)); }
 </style>

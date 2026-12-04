@@ -1,6 +1,6 @@
 .era {
   color: #2a2350;
-  font-family: 'Fredoka', var(--font-ui);
+  font-family: var(--f-body);
 }
 
 /* 3.1 Hero — Authentic airbrushed starry cloud field + centered iphone-mockup.png */
@@ -536,7 +536,7 @@
   align-self: flex-start;
   background: #1b1433;
   color: #fff37a;
-  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-family: var(--f-body);
   font-size: 12px;
   padding: 8px 14px;
   border-radius: 6px;
@@ -544,7 +544,7 @@
 
 .comicHeading {
   margin: 0;
-  font-family: 'Leckerli One', cursive;
+  font-family: var(--f-body);
   font-size: clamp(38px, 5.4vw, 68px);
   line-height: 1.04;
   font-weight: 400;
@@ -665,7 +665,7 @@
   background: #fff37a;
   color: #1b1433;
   border: 2.5px solid #1b1433;
-  font-family: 'Silkscreen', sans-serif;
+  font-family: var(--f-body);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
@@ -771,7 +771,7 @@
 
 .pixelHeading {
   margin: 0;
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--f-body);
   font-size: clamp(16px, 2.3vw, 24px);
   line-height: 1.5;
   color: #8fe8ff;
@@ -791,7 +791,7 @@
   border: 2px solid #ff9fd0;
   background: #2e1f6b;
   color: #ffffff;
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--f-body);
   font-size: 11px;
   cursor: pointer;
   box-shadow: 0 5px 0 #ff7dbe;
@@ -876,7 +876,7 @@
 }
 
 .cardBackPrompt {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--f-body);
   font-size: 8px;
   color: #2a2350;
   background: rgba(255, 255, 255, 0.72);
@@ -896,7 +896,7 @@
   padding: 8px;
   background: rgba(18, 14, 41, 0.85);
   color: #8fe8ff;
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--f-body);
   font-size: 10px;
   text-align: center;
 }
@@ -921,7 +921,7 @@
 
 .asapHeading {
   margin: 0;
-  font-family: 'Leckerli One', cursive;
+  font-family: var(--f-body);
   font-size: clamp(38px, 5vw, 66px);
   line-height: 1.04;
   font-weight: 400;

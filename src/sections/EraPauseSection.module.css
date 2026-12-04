@@ -1,7 +1,7 @@
 .section {
   background: #070a1a;
   color: #e8eaf2;
-  font-family: var(--font-ui);
+  font-family: 'Charter ITC', 'Charis SIL', Georgia, 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
   padding: clamp(84px, 10vw, 148px) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -266,3 +266,5 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.era :is(h2, h3) { font-family: 'Sloop Script', 'Charter ITC', Georgia, serif; font-weight: 400; }

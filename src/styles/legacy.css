@@ -1,8 +1,7 @@
 :root {
-  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Host Grotesk',
-    'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Helvetica Neue', sans-serif;
-  --font-osd: 'VT323', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-hand: 'Caveat', cursive;
+  --font-ui: 'Google Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-osd: 'Google Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-hand: 'Google Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
   --nav-height: 0px;
   --rail-width: 0px;
   --max-w: 1180px;
