@@ -5,6 +5,9 @@ import { FEED_PICKS } from '@/data/feedPicks';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MEMBERS, SET_MIXED } from '@/data/stickerSets';
 import { CandyIphone } from './CandyIphone';
 import styles from './Era3GetUp.module.css';
 
@@ -20,6 +23,8 @@ const TRACK_BUBBLES_RIGHT = [
   { id: 's-asap', title: 'ASAP', note: '06 · Outro', bg: '#C8B6FF', fg: '#241B4B', rot: 3 },
 ];
 
+const WP_COMIC = byName('shop1', 'NJ-PWR_BKG_DESK_r1.png');
+const WP_ASAP = byName('nayeon', 'asap2_1440');
 const BG_MAIN = byName('v3', 'bg-main.png');
 const JELLIES = [1, 2, 3, 4, 5, 6].map((n) => byName('lfGetUp', `jelly_0${n}.png`));
 const STARS = [1, 2, 3, 4].map((n) => byName('lfGetUp', `raffle_star_0${n}.png`));
@@ -172,6 +177,7 @@ export const Era3GetUp: React.FC = () => {
 
       {/* SCENE 3.2 — HALFTONE PINK POWERPUFF GIRLS COMIC */}
       <section className={styles.comicSec} aria-label="Powerpuff Girls official collaboration comic">
+        <Wallpaper src={WP_COMIC} scrim={0.1} tone="light" tint="#ff9fd0" />
         <div className="container">
           <div className={`${styles.comicMasthead} sd-reveal`}>
             <span className={styles.comicBadge}>OFFICIAL COLLAB · CARTOON NETWORK × ADOR</span>
@@ -288,18 +294,7 @@ export const Era3GetUp: React.FC = () => {
             </button>
           </div>
 
-          {/* Rotated sticker ribbon */}
-          <div className={styles.stickerRibbon}>
-            <div className="marquee-shell">
-              <div className={`marquee-track ${styles.ribbonTrack}`} style={{ '--mq-dur': '36s' } as React.CSSProperties}>
-                {[...PPG_STICKERS_V1, ...PPG_CLOTH, ...PPG_STICKERS_V2, ...PPG_STICKERS_V1].map(
-                  (src, idx) => (
-                    <img decoding="async" key={idx} src={src} alt="" className={styles.ribbonSticker} loading="lazy" />
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
+          <Conveyor pieces={[...SET_MIXED, ...SET_MEMBERS]} variant="dark" tilt={-1.8} dur={52} size={86} />
 
           {/* Official 5-member PPG Doll Row */}
           <div className={styles.dollRow} aria-label="Official Powerpuff Girls plush dolls">
@@ -412,6 +407,7 @@ export const Era3GetUp: React.FC = () => {
 
       {/* SCENE 3.4 — ASAP / BUNINI PASTEL STAGE */}
       <section className={styles.asapSec} aria-label="ASAP and bunini summer 2023 gallery">
+        <Wallpaper src={WP_ASAP} scrim={0.62} tone="light" pos="center 30%" />
         <div className="container">
           <div className={`${styles.asapHead} sd-reveal`}>
             <img loading="lazy" decoding="async"

@@ -7,6 +7,8 @@ import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MIXED } from '@/data/stickerSets';
 import styles from './Era1NewJeans.module.css';
 
 const ID_MEMBERS = [
@@ -332,6 +334,7 @@ export const Era1NewJeans: React.FC = () => {
       </section>
 
       {/* SCENE 1.3 — CLUB ID CARD KIOSK */}
+      <Conveyor pieces={[...SET_BUNNY, ...SET_MIXED]} variant="dark" tilt={-1.4} dur={48} size={80} />
       <section id="idcard" className={styles.kioskSec} aria-label="Club ID card printing kiosk">
         <div className="container">
           <div className={styles.kioskLayout}>

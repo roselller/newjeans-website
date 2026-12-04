@@ -325,6 +325,9 @@
 
 /* 5.3 Tokyo Dome */
 .domeSec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: radial-gradient(ellipse at 50% 10%, #1d2870 0%, #0b1030 60%, #070a20 100%);
   padding: clamp(72px, 8vw, 122px) 0;
 }

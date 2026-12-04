@@ -7,6 +7,10 @@ import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Collage, type CollageItem } from '@/components/Collage';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MEMBERS, SET_ADOR } from '@/data/stickerSets';
 import styles from './Era4HowSweet.module.css';
 
 const RUNWAY_MEMBERS = [
@@ -86,7 +90,11 @@ const HAANBINK_BUBBLEGUM = allUrls('igHaanbink')[0];
 const JP2_PUFFY_LOGO = byName('jp2', 'logo.png');
 const MIIGO_BANNER = byName('lfMiigo', 'story_banner.jpg');
 const MIIGO_SIGNAGE = byName('lfMiigo', '240205_NJ_SignageH.jpg');
-const SG24_PHOTOS = allUrls('orkr24Sg').slice(0, 8);
+// The first three full-bleed photos become the wallpapers of the three sections below; the rest hang as prints.
+const WP_SPRING = byName('orkr24Sg', 'NJ-11.jpg');
+const WP_RUNWAY = byName('orkr24Sg', 'NJ-14.jpg');
+const WP_BRICK = byName('v4', 'e4dee68046354fa854cba97e1eaca3d2');
+const SG24_PHOTOS = ['4a8a2e', '4b7899', 'd9d9c0', 'NJ-02.jpg', 'NJ-12.jpg', 'NJ-13.jpg', 'NJ-10.jpg'].map((n) => byName('orkr24Sg', n));
 const MIIGO_STICKERS = allUrls('lkMiigo').slice(0, 10);
 const JOONOTJO = allUrls('igJoonotjo').slice(0, 6);
 const PATTERNS = allUrls('ministudio', (n) => n.includes('pattern') || n.includes('space')).slice(0, 12);
@@ -288,6 +296,7 @@ export const Era4HowSweet: React.FC = () => {
 
       {/* SCENE 4.2 — SPRING 2024 "365" YELLOW SEASON'S GREETINGS + MIIGO */}
       <section className={styles.springSec} aria-label="Spring 2024 365 Season's Greetings and Miigo">
+        <Wallpaper src={WP_SPRING} scrim={0.1} tone="#f6d448" tint="#fff1a6" pos="center 40%" />
         <div className="container">
           <div className={`${styles.springHead} sd-reveal`}>
             <span className={styles.markerTag}>SPRING 2024 · “365”</span>
@@ -298,38 +307,20 @@ export const Era4HowSweet: React.FC = () => {
             </p>
           </div>
 
-          <div className={styles.sgGrid}>
-            {SG24_PHOTOS.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.sgCard}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `2024 Season's Greetings “365” #${i + 1}`,
-                    source: 'o-r-k-r.kr / Stephen Kim',
-                  })
-                }
- aria-label={`2024 Season's Greetings photo ${i + 1}`}
->
-                <img decoding="async" src={src} alt={`2024 Season's Greetings photo ${i + 1}`} loading="lazy" />
-              </button>
-            ))}
-          </div>
+          <Collage
+            label="2024 Season's Greetings prints"
+            frame="poster"
+            tone="light"
+            items={SG24_PHOTOS.map((src, i): CollageItem => ({
+              src,
+              alt: `2024 Season's Greetings photo ${i + 1}`,
+              onOpen: () => open({ kind: 'image', src, title: `2024 Season's Greetings “365” #${i + 1}`, source: 'o-r-k-r.kr / Stephen Kim' }),
+            }))}
+          />
 
-          <div className={styles.miigoBand}>
-            {MIIGO_STICKERS.map((src, i) => (
-              <img decoding="async"
-                key={src}
-                src={src}
-                alt={`Miigo illustration ${i + 1}`}
-                className={styles.miigoSticker}
-                loading="lazy"
-              />
-            ))}
-          </div>
+        </div>
+        <Conveyor pieces={[...SET_BUNNY, ...SET_ADOR]} variant="bright" tilt={-1.4} dur={44} size={78} />
+        <div className="container">
 
           <div className={styles.miigoScrapRow} aria-label="Miigo Spring 2024 pasted clippings">
             <ScrapbookArtifact
@@ -360,6 +351,7 @@ export const Era4HowSweet: React.FC = () => {
 
       {/* SCENE 4.3 — RUNWAY PHONE (NEWJEANS.KR V4 FULL 6-MOVE CHOREOGRAPHY) */}
       <section id="v4-runway" className={styles.runwaySec} aria-label="NewJeans v4 Runway music player">
+        <Wallpaper src={WP_RUNWAY} scrim={0.74} pos="center 35%" />
         <div className="container">
           <div className={styles.runwayGrid}>
             <div className={`${styles.runwayCopy} sd-reveal`}>
@@ -473,6 +465,7 @@ export const Era4HowSweet: React.FC = () => {
 
       {/* SCENE 4.4 — RECORD SHOP BRICK WALL + VOICE KEY-RINGS */}
       <section className={styles.brickSec} aria-label="Record shop brick wall and voice key-rings">
+        <Wallpaper src={WP_BRICK} scrim={0.55} />
         <div className="container">
           <div className={`${styles.brickHead} sd-reveal`}>
             <span className={styles.markerTagPink}>RECORD SHOP · VOICE KEY-RINGS</span>
@@ -550,60 +543,25 @@ export const Era4HowSweet: React.FC = () => {
             />
           </div>
 
-          <div className={styles.brickCollage}>
-            {V1C3_POSTERS.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.brickPoster}
-                style={{ '--rot': `${i % 2 === 0 ? -2.5 : 2.5}deg` } as React.CSSProperties}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `How Sweet poster #${i + 1}`,
-                    source: 'v1c3v1c3v1c3.gmbh',
-                  })
-                }
- aria-label={`How Sweet street poster ${i + 1}`}
->
-                <img decoding="async" src={src} alt={`How Sweet street poster ${i + 1}`} loading="lazy" />
-              </button>
-            ))}
-
-            {springFeed.slice(3, 11).map((p, i) => (
-              <button
-                key={p.key}
-                type="button"
-                className={styles.markerPrint}
-                style={{ '--rot': `${i % 2 === 0 ? 3 : -3}deg` } as React.CSSProperties}
-                onClick={() => open(springGallery[i + 3], springGallery, i + 3)}
-              >
-                <img decoding="async" src={p.src} alt="" loading="lazy" />
-                <span className={styles.markerDate}>{p.date}</span>
-              </button>
-            ))}
-
-            {JOONOTJO.slice(0, 3).map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.brickPoster}
-                aria-label={`Inspect editorial art ${i + 1} by @joonotjo`}
-                style={{ '--rot': `${i % 2 === 0 ? -3 : 2}deg` } as React.CSSProperties}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `Editorial art #${i + 1}`,
-                    source: '@joonotjo',
-                  })
-                }
-              >
-                <img decoding="async" src={src} alt="" loading="lazy" />
-              </button>
-            ))}
-          </div>
+          <Collage
+            label="How Sweet street posters and marker-dated prints"
+            frame="print"
+            tone="dark"
+            items={[
+              ...V1C3_POSTERS.slice(0, 3).map((src, i): CollageItem => ({
+                src, alt: `How Sweet street poster ${i + 1}`,
+                onOpen: () => open({ kind: 'image', src, title: `How Sweet poster #${i + 1}`, source: 'v1c3v1c3v1c3.gmbh' }),
+              })),
+              ...springFeed.slice(3, 8).map((p, i): CollageItem => ({
+                src: p.src, alt: p.date ? `Feed print dated ${p.date}` : 'Spring 2024 feed print', date: p.date,
+                onOpen: () => open(springGallery[i + 3], springGallery, i + 3),
+              })),
+              ...JOONOTJO.slice(0, 3).map((src, i): CollageItem => ({
+                src, alt: `Editorial art ${i + 1} by @joonotjo`,
+                onOpen: () => open({ kind: 'image', src, title: `Editorial art #${i + 1}`, source: '@joonotjo' }),
+              })),
+            ]}
+          />
         </div>
       </section>
 

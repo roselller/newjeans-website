@@ -7,6 +7,9 @@ import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_MEMBERS, SET_ADOR } from '@/data/stickerSets';
 import styles from './Era5Supernatural.module.css';
 
 const CRT_STILLS = [
@@ -38,6 +41,7 @@ const JP_PORTRAITS = [
 ];
 
 const BUNINI_TILE = byName('buniniCafe', 'bg_ptn.png');
+const WP_DOME = byName('pivote', 'Murakami NewJeans World Design 3');
 const MURAKAMI_WORLD = byName('pivote', 'Murakami NewJeans World Design 1.jpg');
 const PIVOTE_FACE_SHEET = byName('pivote', 'Model Face Design sheet.png');
 const PIVOTE_POSE_SHEET = byName('pivote', 'Model Pose Design sheet.jpg');
@@ -173,6 +177,7 @@ export const Era5Supernatural: React.FC = () => {
       </section>
 
       {/* SCENE 5.2 — RIGHT NOW: MURAKAMI FLOWER-TILE SCENE */}
+      <Conveyor pieces={[...SET_ADOR, ...SET_MEMBERS]} variant="pink" tilt={1.6} dur={50} size={80} reverse />
       <section
         className={styles.murakamiSec}
         style={{ backgroundImage: `linear-gradient(rgba(11,16,48,.76), rgba(11,16,48,.82)), url(${MURAKAMI_WORLD})` }}
@@ -266,6 +271,7 @@ export const Era5Supernatural: React.FC = () => {
 
       {/* SCENE 5.3 — TOKYO DOME: BUNNIES CAMP 2024 + VHS FEED STRIP + 2ND ANNIV CLIP */}
       <section className={styles.domeSec} aria-label="Bunnies Camp 2024 Tokyo Dome">
+        <Wallpaper src={WP_DOME} scrim={0.5} />
         <div className="container">
           <div className={`${styles.domeHead} sd-reveal`}>
             <span className={styles.dotKicker}>2024.06.26 to 2024.06.27 · TOKYO DOME</span>
