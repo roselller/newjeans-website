@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { thumb } from '@/data/thumb';
+import { STICKERS } from '@/data/album';
 import { motion, useScroll, useTransform } from 'motion/react';
 import type { LaneBandData } from '@/data/lanes';
 import { useLightbox } from '@/context/LightboxContext';
@@ -77,6 +78,32 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
     [],
   );
 
+  // Decorative My Album stickers drifting at their own depth between the mural and the prints
+  const stickers = useMemo(() => {
+    let h = 7;
+    for (const c of lane.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const ys = [12, 58, 30, 68, 20, 50, 36, 72, 10, 46, 62, 26];
+    return ys.map((y, i) => {
+      const s = STICKERS[(h + i * 7) % STICKERS.length];
+      return { s, x: 2 + i * 8.1 + ((h >> (i + 2)) % 4), y, r: ((h >> i) % 21) - 10, w: 56 + ((h >> (i + 1)) % 5) * 14 };
+    });
+  }, [lane.id]);
+  const stickerNodes = stickers.map((k, i) => (
+    <img
+      key={i}
+      src={`/media/album/s/${k.s.name}.webp`}
+      alt=""
+      width={k.s.w}
+      height={k.s.h}
+      loading="lazy"
+      decoding="async"
+      className={styles.laneSticker}
+      style={{ left: `${k.x}%`, top: `${k.y}%`, width: k.w, rotate: `${k.r}deg` }}
+    />
+  ));
+  const cssStickerStyle = { '--pan-a': '10vw', '--pan-b': '-30vw', transform: 'translateX(10vw)' } as React.CSSProperties;
+  const stickerX = useTransform(scrollYProgress, [0, 1], ['10vw', '-30vw']);
+
   const staticMuralStyle: React.CSSProperties = {
     transform: `translateX(calc(${((lane.tStart + lane.tEnd) / 2).toFixed(3)} * (100cqi - 100%)))`,
   };
@@ -118,6 +145,15 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
 
         {/* Soft top/bottom vignette blending into dark frame */}
         <div className={styles.vignette} aria-hidden="true" />
+
+        {/* Decorative sticker layer: never focusable, never announced */}
+        {reducedMotion ? (
+          <div className={styles.stickerTrack} aria-hidden="true">{stickerNodes}</div>
+        ) : useCssTimeline ? (
+          <div className={`${styles.stickerTrack} lane-css-pan`} style={cssStickerStyle} aria-hidden="true">{stickerNodes}</div>
+        ) : (
+          <motion.div className={styles.stickerTrack} style={{ x: stickerX }} aria-hidden="true">{stickerNodes}</motion.div>
+        )}
 
         {/* Faster-drifting foreground memory layer */}
         {reducedMotion ? (

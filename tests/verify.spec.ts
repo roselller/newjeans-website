@@ -4,7 +4,12 @@ const ROUTES = [
   { path: '/', h1: /new\s*jeans/i },
   { path: '/era/new-jeans/', h1: /new jeans/i },
   { path: '/era/ditto-omg/', h1: /ditto/i },
+  { path: '/era/zero/', h1: /zero/i },
   { path: '/era/get-up/', h1: /get up/i },
+  { path: '/era/a-time-called-you/', h1: /a time called you/i },
+  { path: '/era/gods/', h1: /gods/i },
+  { path: '/era/my-demon/', h1: /my demon/i },
+  { path: '/era/njwmx/', h1: /njwmx/i },
   { path: '/era/how-sweet/', h1: /how sweet/i },
   { path: '/era/supernatural/', h1: /supernatural/i },
   { path: '/pause/', h1: /pause/i },
@@ -26,12 +31,12 @@ for (const r of ROUTES) {
   });
 }
 
-test('wardrobe menu opens, lists eight chapters and closes with Escape', async ({ page }) => {
+test('wardrobe menu opens, lists every chapter and closes with Escape', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' });
   await page.getByRole('button', { name: /wardrobe/i }).click();
   const dialog = page.locator('dialog#wardrobe');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('ol a')).toHaveCount(8);
+  await expect(dialog.locator('ol a')).toHaveCount(13);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });

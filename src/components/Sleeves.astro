@@ -1,0 +1,28 @@
+---
+// The release cover(s) of a chapter, fanned like records on the hem of the page.
+import { releaseById, shortTitle } from '@/data/releases';
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+const items = ids.map(releaseById);
+---
+{items.length > 0 && (
+  <div class={`sleeves sleeves--${items.length}`} style={`--n:${items.length}`}>
+    {items.map((r, i) => (
+      <figure class="sleeve" style={`--i:${i}`}>
+        <img src={`/media/covers/${r.id}.webp`} width="640" height="640" alt={`${shortTitle(r.title)} cover art`}
+          fetchpriority={i === 0 ? 'high' : 'auto'} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+      </figure>
+    ))}
+  </div>
+)}
+<style is:global>
+  .sleeves { position: relative; width: calc(var(--s) * (1 + 0.42 * (var(--n) - 1))); height: calc(var(--s) * 1.06); z-index: 2; }
+  .sleeve { position: absolute; top: 0; left: calc(var(--i) * var(--s) * 0.42); width: var(--s); aspect-ratio: 1; margin: 0; border: 6px solid var(--c-tag); border-bottom-width: 22px; background: var(--c-tag); box-shadow: 0 24px 50px rgb(5 10 24 / 0.5); transition: translate 0.7s var(--ease-out), rotate 0.7s var(--ease-out); box-sizing: content-box; }
+  .sleeve img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sleeve:nth-child(1) { rotate: -4deg; }
+  .sleeve:nth-child(2) { rotate: 5deg; top: 6px; }
+  .sleeve:nth-child(3) { rotate: -2deg; top: -4px; }
+  .sleeves:hover .sleeve:nth-child(1) { translate: -4% 0; rotate: -7deg; }
+  .sleeves:hover .sleeve:nth-child(2) { translate: 4% 0; rotate: 8deg; }
+  .sleeves:hover .sleeve:nth-child(3) { translate: 8% -2%; rotate: 1deg; }
+</style>

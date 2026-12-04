@@ -17,7 +17,7 @@ A fan-made tribute (not affiliated with ADOR or HYBE). This file records the dec
 - **Idle state:** the wordmark letters sway on slow, offset phases and the shader's worn patches drift (20 fps, paused when hidden, off under reduced motion).
 
 ## Genericness test
-A generic model asked for "a fan site for a K-pop group" lands on a dark gradient hero, a grid of member cards and neon. Changed: ground is woven twill (shader) instead of a gradient, chrome is a leather patch and care tag, navigation is a wardrobe index of eight chapters instead of a rail, and the long scroll is split into chapter pages.
+A generic model asked for "a fan site for a K-pop group" lands on a dark gradient hero, a grid of member cards and neon. Changed: ground is woven twill (shader) instead of a gradient, chrome is a leather patch and care tag, navigation is a wardrobe index of thirteen chapters (eight main, five side pockets) instead of a rail, and the long scroll is split into chapter pages.
 
 ## Palette
 | Role | Value |
@@ -45,7 +45,7 @@ Legibility math: relative luminance of the ground crosses the dead zone (about 0
 - Clock: GSAP ticker drives Lenis, ScrollTrigger, the shader and the chrome. Era components still use `motion/react` springs for their own local interactions; that is a recorded deviation from the one-clock rule.
 
 ## Information architecture
-`/` home (hero wordmark, wardrobe index of 8 chapters, five member patches) · `/era/new-jeans`, `/era/ditto-omg`, `/era/get-up`, `/era/how-sweet`, `/era/supernatural` · `/pause` · `/summer-2026` · `/archive` · designed 404 ("This pocket is empty").
+`/` home (hero wordmark, wardrobe index of 13 chapters, five member patches) · main eras `/era/new-jeans`, `/era/ditto-omg`, `/era/get-up`, `/era/how-sweet`, `/era/supernatural` · side pockets `/era/zero` (Coca-Cola), `/era/a-time-called-you`, `/era/gods`, `/era/my-demon`, `/era/njwmx`, sewn in chronologically between the eras · `/pause` · `/summer-2026` · `/archive` · designed 404 ("This pocket is empty").
 Chrome: leather patch (home), "Wardrobe" menu (full screen dialog), readout chip (date and wash), sound toggle. The chrome steps aside while scrolling down so it never covers content.
 
 ## Composition plan
@@ -69,3 +69,34 @@ CHAPTER
 - Page `<h1>`, lead copy and landmarks live in `.astro` files.
 - Failsafe: if the engine has not booted after 2.2 s (slow phones), `html.no-reveal` hides the loader and skips reveals so the page is never blank.
 - Reduced motion: native scroll, no GL (CSS twill + flat ground), no reveals, no loader theatrics, content fully visible.
+
+## Era theming pass (palette, fonts, covers, stickers)
+Source of truth: the owner's "NJZ FONTS" sheet (hex per era) plus the font files they supplied. Every chapter now carries a `theme` in `src/data/site.ts`.
+
+**Two-colour rule.** A brand hex is split into `ink` (text-safe on that chapter's resting ground, at least 3:1 for display type, asserted by `node scripts/check-contrast.mjs`) and `fill` (sleeve backing, plates, swatches; never text on the ground). Example: Ditto `#981324` is 1.6:1 on the ground, so it is a fill and the title ink is `#F2C9A0`.
+
+| Chapter | Fill (from sheet) | Accents (from sheet) | Title face |
+|---|---|---|---|
+| New Jeans (Debut / NWJNS / Phoning) | `#0E2E85` | `#28A9E2` `#ED029C` `#4E76FF` `#FFFF00` `#A781F8` `#0AFE2D`, ink `#95E443` (Debut) | Village, halftone mask; lead in Honey Pocaline; Amador for serif headings; Alagard for the pixel UI; Fairfax Italic for the small italic line |
+| Ditto & OMG | `#981324` | `#040404` | Pinyon Script |
+| Zero (Coca-Cola) | `#B20A23` | `#C81838`, `#084848` (derived from the cover) | Bungee |
+| Get Up | `#5C448C` | `#68C4EC` `#1C74B3`, ink `#FF94B9` | Leckerli One |
+| A Time Called You | `#843832` (derived from the cover) | `#BDB7AE` `#8E9497` (derived) | ITC Charter |
+| Gods | `#2A3851` (derived from the cover) | `#D2D1D6` `#130A16` (derived), ink `#DF99A1` (derived) | Bungee |
+| My Demon | `#7C5D4C` (derived from the cover) | `#D19F87` `#050807` (derived), ink `#E1BCB0` (derived) | IM Fell English SC |
+| NJWMX | `#113F11` | ink `#8FE08F` (lightened for contrast) | Rubik Mono One |
+| How Sweet | `#265890` | `#E3765A` `#F26C53` `#F8795A`, ink `#FFA48E` | Rubik Bubbles |
+| Supernatural | `#46BCE3` (B. Camp KR) | `#C9E8FA` `#F8D1E3` `#FFFAC6` `#E8EFBB` (bunini cafe), `#FF5B1E` (B. Camp JP), ink `#E7FF79` (B. Camp KR) | Bungee |
+| The Pause | `#F4F1EA` | none | Sloop Script, lead in ITC Charter |
+
+**Assumptions to confirm.** (1) The sheet gave Honey Pocaline, Village and Amador to the 2022 era together, so all three live on the New Jeans chapter. (2) Alagard and Fairfax Italic are the Debut specimen; they style the Y2K phone UI. (3) Sloop Script and ITC Charter come from the 2025 Season's Greetings art, so they style The Pause; Neue Haas Grotesk and Adobe Caslon were not supplied and Host Grotesk stands in. (4) Colours marked "derived" were sampled from the cover art, not taken from the sheet. (5) The B. Camp and bunini cafe hexes appear as the Supernatural palette and in its dye-lot swatches; no copy about those events was written.
+
+**Licences.** Amador, Sloop Script and ITC Charter came from OnlineWebFonts, which sells commercial licences for some of its files. Confirm the licence covers web embedding before deploy. Faces are Latin subsets (2 to 18 KB each); fallbacks are Charis SIL/Georgia (Charter), DM Serif Display (Amador), Press Start 2P (Alagard).
+
+**Covers and tracklists.** `scripts/prepare-theme-assets.mjs` pulls the 14 releases, covers (640 and 1200 px webp) and tracklists from Apple's public iTunes lookup API (Spotify's artist page is JavaScript-rendered and its API needs a key). Track and release links go to Apple Music. Spotify links are search links plus the artist page, because album ids are not available without an API key. Cover art belongs to the rights holders.
+
+**Stickers.** `_My Album_` stickers, doodles and logos are trimmed to alpha webp in `public/media/album`. They are decorative only (`aria-hidden`, `alt=""`, `pointer-events: none`): a collage in each chapter header, a sticker layer drifting between the mural and the prints in every Memory Lane band, and a handful on the home hero.
+
+**Text fitting.** Titles size from their container (`cqi`) using a per-face em-width, subtract the room taken by the cover sleeves, balance across two lines only when the title is longer than 13 characters, and are capped by viewport height. `text-wrap: balance` and `overflow-wrap: anywhere` cover the rest. Checked at 360, 390, 768, 1024 and 1440 px.
+
+**Photo archive.** The fan-run NewJeans Photo Archive is linked from the Archive page and the credits. Nothing is copied from it.

@@ -1,0 +1,94 @@
+---
+// A side pocket: a lighter world than the five main eras. Cover sleeves, linked tracklists, a sticker collage.
+import { releaseById, shortTitle, spotifySearch, duration, ARTIST_SPOTIFY } from '@/data/releases';
+import { STICKERS } from '@/data/album';
+import type { Chapter } from '@/data/site';
+
+interface Props { chapter: Chapter }
+const { chapter } = Astro.props;
+
+const NOTES: Record<string, string[]> = {
+  zero: [
+    'Zero came out on April 3, 2023 as a promotional single for the Coca-Cola campaign in South Korea.',
+    'Be Who You Are (Real Magic) followed on May 31, 2023, with Jon Batiste, J.I.D and Camilo.',
+    'A J.I.D remix of Zero arrived in June 2023.',
+  ],
+  'a-time-called-you': ['Beautiful Restriction was released on September 1, 2023 for the soundtrack of the Netflix series A Time Called You.'],
+  gods: ['Gods was released on October 4, 2023 as the theme song of the 2023 League of Legends World Championship.'],
+  'my-demon': ['This single from November 24, 2023 is part of the soundtrack of the drama My Demon.'],
+  njwmx: ['NJWMX came out on December 19, 2023: twelve remixes of the songs from New Jeans and OMG, made by the producers 250 and FRNK.'],
+};
+const notes = NOTES[chapter.slug] ?? [];
+const releases = chapter.releases.map(releaseById);
+const fmt = (d: string) => d.replace(/-/g, '.');
+const collage = chapter.stickers.map((n) => STICKERS.find((s) => s.name === n)).filter(Boolean);
+const spin = [-9, 7, -4, 11, -13, 5];
+---
+<section class="side" style={`--fill:${chapter.theme.fill};--ink:${chapter.theme.ink};`}>
+  <div class="side__grid">
+    {releases.map((r) => (
+      <article class="side__release">
+        <img class="side__cover" src={`/media/covers/${r.id}-1200.webp`} width="1200" height="1200" alt={`${shortTitle(r.title)} cover art`} loading="lazy" decoding="async" />
+        <div class="side__info">
+          <h2 class="side__name">{shortTitle(r.title)}</h2>
+          <p class="side__date">{fmt(r.date)}</p>
+          <ol class="side__tracks">
+            {r.tracks.map((t) => (
+              <li>
+                <span class="side__n">{String(t.n).padStart(2, '0')}</span>
+                <span class="side__t">{t.name}</span>
+                <span class="side__d">{duration(t.ms)}</span>
+                <span class="side__l">
+                  <a href={t.url} target="_blank" rel="noopener">Apple Music<span class="sr-only">: {t.name} (opens in a new tab)</span></a>
+                  <a href={spotifySearch(t.name)} target="_blank" rel="noopener">Spotify<span class="sr-only"> search: {t.name} (opens in a new tab)</span></a>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p class="side__all"><a href={r.apple} target="_blank" rel="noopener">Open the release on Apple Music<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {notes.length > 0 && (
+    <div class="side__notes">
+      <h2 class="side__h">The short version</h2>
+      {notes.map((n) => <p>{n}</p>)}
+      <p><a href={ARTIST_SPOTIFY} target="_blank" rel="noopener">NewJeans on Spotify<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  )}
+
+  <div class="side__collage" aria-hidden="true">
+    {collage.map((s, i) => (
+      <img src={`/media/album/s/${s!.name}.webp`} alt="" width={s!.w} height={s!.h} loading="lazy" decoding="async" style={`--r:${spin[i % spin.length]}deg`} />
+    ))}
+  </div>
+</section>
+
+<style is:global>
+  .side { position: relative; z-index: var(--z-content); padding: clamp(3rem, 7vw, 7rem) var(--gutter) clamp(4rem, 8vw, 8rem); display: grid; gap: calc(var(--u) * 4); grid-template-columns: minmax(0, 1fr); }
+  .side__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 1fr); }
+  .side__release { display: grid; gap: clamp(1.2rem, 3vw, 3rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) { .side__release { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } .side__release:nth-child(even) .side__cover { order: 2; } }
+  .side__cover { width: calc(100% - 14px); margin-inline: 7px; max-width: 30rem; height: auto; aspect-ratio: 1; object-fit: cover; border: 10px solid var(--c-tag); border-bottom-width: 36px; box-shadow: 0 30px 70px rgb(5 10 24 / 0.5); rotate: -2deg; transition: rotate 0.8s var(--ease-out); }
+  .side__release:nth-child(even) .side__cover { rotate: 2.4deg; }
+  .side__cover:hover { rotate: 0deg; }
+  .side__name { font-family: var(--f-label); font-weight: 600; font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); letter-spacing: 0.04em; text-transform: uppercase; line-height: 0.98; overflow-wrap: anywhere; text-wrap: balance; }
+  .side__date { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); color: var(--c-muted); padding-bottom: 0.8rem; }
+  .side__tracks { list-style: none; padding: 0; border-top: 2px dashed var(--ink); }
+  .side__tracks li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--c-line); }
+  .side__n, .side__d { font-family: var(--f-label); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; font-size: var(--t-s); }
+  .side__t { font-size: var(--t-m); font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
+  .side__l { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-family: var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; }
+  .side__l a, .side__all a, .side__notes a { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.3em; padding-block: 0.55rem; display: inline-block; }
+  .side__l a, .side__all a, .side__notes a { transition: translate 0.5s var(--ease-out), text-decoration-style 0.2s; }
+  .side__l a:hover, .side__all a:hover, .side__notes a:hover, .side__l a:focus-visible { text-decoration-style: solid; translate: 0 -3px; color: var(--c-accent); }
+  .side__all { padding-top: 0.6rem; font-family: var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.9rem; }
+  .side__notes { max-width: 46rem; display: grid; gap: 0.8rem; padding: clamp(1.2rem, 3vw, 2.2rem); background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius); box-shadow: 0 20px 44px rgb(5 10 24 / 0.3); rotate: -0.8deg; position: relative; }
+  .side__notes::before { content: ''; position: absolute; inset: 5px; border: 1.5px dashed rgb(20 26 44 / 0.45); pointer-events: none; }
+  .side__notes a { color: inherit; }
+  .side__h { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 1.2rem; }
+  .side__collage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: center; padding-top: 1rem; }
+  .side__collage img { width: clamp(70px, 12vw, 150px); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 14px rgb(5 10 24 / 0.35)); }
+</style>

@@ -14,7 +14,7 @@ See [DESIGN.md](DESIGN.md) for the concept, palette, type, motion language and t
 
 | Route | What it is |
 |---|---|
-| `/` | Hero wordmark, the wardrobe index of eight chapters, five member patches |
+| `/` | Hero wordmark, the wardrobe index of thirteen chapters (five side pockets sit between the main eras), five member patches |
 | `/era/new-jeans`, `/era/ditto-omg`, `/era/get-up`, `/era/how-sweet`, `/era/supernatural` | One era each: care-tag header, Memory Lane mural pan, the rebuilt era world, next pocket |
 | `/pause` | Nov 2024 to Dec 2025, the palest wash |
 | `/summer-2026` | Ten July 2026 films and prints |
@@ -54,3 +54,6 @@ npm run preview   # Preview the build at http://localhost:4321
 npm run build
 npx playwright test --reporter=list
 ```
+
+## Theme assets
+`node scripts/prepare-theme-assets.mjs` rebuilds the sticker/doodle/logo webp, the Latin font subsets (needs the source files in `~/Downloads`) and the release covers and tracklists (public iTunes lookup API). `node scripts/check-contrast.mjs` asserts every chapter's title ink reads on its ground. See DESIGN.md, "Era theming pass", for the palette table, font mapping, assumptions and licence flags.

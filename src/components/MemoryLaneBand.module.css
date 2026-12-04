@@ -199,3 +199,20 @@
     height: 540px;
   }
 }
+
+.stickerTrack {
+  position: absolute;
+  inset: 0;
+  width: 190vw;
+  min-width: 2100px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.laneSticker {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  opacity: 0.96;
+}

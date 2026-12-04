@@ -1,6 +1,9 @@
 ---
 import Base from '@/layouts/Base.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
+import Stickers from '@/components/Stickers.astro';
+import Sleeves from '@/components/Sleeves.astro';
+import ReleaseStrip from '@/components/ReleaseStrip.astro';
 import { MemoryLaneBand } from '@/components/MemoryLaneBand';
 import { LightboxModal } from '@/components/LightboxModal';
 import { MEMORY_LANES } from '@/data/lanes';
@@ -14,52 +17,64 @@ const lane = chapter.lane !== null
   ? { ...MEMORY_LANES[chapter.lane], nextHref: '#world', nextLabel: chapter.title.toUpperCase() }
   : null;
 
-// Em-width per character for each display face, so the title always fits on one line.
+// Em-width per character of each display face, used to size the h1 from its container so it never clips.
 const EM: Record<string, number> = {
-  "'DM Serif Display', serif": 0.56, "'Pinyon Script', cursive": 0.5, "'Leckerli One', cursive": 0.56,
-  "'Rubik Bubbles', sans-serif": 0.7, "'Bungee', sans-serif": 0.78, "'Host Grotesk', sans-serif": 0.58,
+  village: 0.5, 'pinyon-script-400-normal': 0.5, 'leckerli-one-400-normal': 0.56, 'rubik-bubbles-400-normal': 0.7,
+  'bungee-400-normal': 0.8, 'sloop-script': 0.5, 'charter-italic': 0.52, 'im-fell-english-sc-400-normal': 0.66,
+  'rubik-mono-one-400-normal': 0.95,
 };
-const em = EM[chapter.font] ?? 0.6;
-const titleFont = chapter.kind === 'page' ? 'var(--f-label)' : chapter.font;
-const fitEm = chapter.kind === 'page' ? 0.46 : em;
-const fit = `min(var(--t-mega), calc(88vw / ${(chapter.title.length * fitEm).toFixed(2)}))`;
+const t = chapter.theme;
+const em = (t.faceFile && EM[t.faceFile]) || 0.46;
+// Longest line when the title is allowed to wrap onto two lines (balanced split on a space).
+const words = chapter.title.split(' ');
+let longest = chapter.title.length;
+if (words.length > 1 && chapter.title.length > 13) {
+  longest = Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(' ').length, words.slice(i + 1).join(' ').length)));
+}
+const nRel = chapter.releases.length;
+const twoLine = longest < chapter.title.length;
+const fit = `min(var(--t-mega), ${twoLine ? '20svh' : '32svh'}, calc((100cqi - 2 * var(--gutter) - var(--art-w, 0px)) / ${(longest * em).toFixed(2)}))`;
 const wash = Math.round(chapter.wear * 100);
-const light = chapter.wear > 0.6; // light grounds take dark ink; pale era colours would fail contrast
-const titleColor = light ? 'var(--c-fg)' : chapter.color;
+const light = chapter.wear > 0.6;
+const titleColor = light ? 'var(--c-fg)' : t.ink;
 const nextEra = nextOf(chapter.slug);
-const FONT_FILES: Record<string, string> = {
-  "'DM Serif Display', serif": 'dm-serif-display-400-normal', "'Pinyon Script', cursive": 'pinyon-script-400-normal',
-  "'Leckerli One', cursive": 'leckerli-one-400-normal', "'Rubik Bubbles', sans-serif": 'rubik-bubbles-400-normal',
-  "'Bungee', sans-serif": 'bungee-400-normal',
-};
-const titleFile = chapter.kind === 'era' ? FONT_FILES[chapter.font] : null;
+const nextInk = nextEra.wear > 0.6 || light ? 'var(--c-fg)' : nextEra.theme.ink;
+const swatches = chapter.kind === 'page' ? [] : [t.fill, ...t.accents].slice(0, 5);
+const total = String(CHAPTERS.length).padStart(2, '0');
+const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0, 6).map((c, i) => `--era-a${i + 1}:${c}`)].join(';');
 ---
 <Base title={chapter.title} description={chapter.lead} wear={chapter.wear}>
-  {titleFile && <link slot="head" rel="preload" href={`/fonts/${titleFile}.woff2`} as="font" type="font/woff2" crossorigin />}
-  <header class="era-head">
-    <p class="era-head__no">Chapter {String(index + 1).padStart(2, '0')} of {String(CHAPTERS.length).padStart(2, '0')}</p>
-    <h1 class="era-head__title" style={`font-family:${titleFont};color:${titleColor};font-size:${fit}`} data-split="lines" data-intro>{chapter.title}</h1>
-    <p class="era-head__lead" data-reveal="up" data-intro data-delay="0.15">{chapter.lead}</p>
+  {t.faceFile && <link slot="head" rel="preload" href={`/fonts/${t.faceFile}.woff2`} as="font" type="font/woff2" crossorigin />}
+  <header class={`era-head era-head--${chapter.kind} era-head--n${nRel}`} style={vars}>
+    <Stickers names={chapter.stickers} doodle={chapter.doodle} />
+    <div class="era-head__art"><Sleeves ids={chapter.releases} /></div>
+    <p class="era-head__no">{chapter.kind === 'side' ? 'Side pocket' : 'Chapter'} {String(index + 1).padStart(2, '0')} of {total}</p>
+    <h1 class={`era-head__title${t.fx === 'halftone' ? ' fx-halftone' : ''}`} style={`font-family:${t.face};color:${titleColor};font-size:${fit}`} data-split={twoLine ? undefined : 'lines'} data-reveal={twoLine ? 'up' : undefined} data-intro>{chapter.title}</h1>
+    <p class="era-head__lead" style={t.lead ? `font-family:${t.lead}` : ''} data-reveal="up" data-intro data-delay="0.15">{chapter.lead}</p>
     <div class="care-tag" data-reveal="up" data-intro data-delay="0.25">
       <dl>
         <div><dt>Released</dt><dd>{chapter.date}</dd></div>
         <div><dt>Span</dt><dd>{chapter.span}</dd></div>
         <div><dt>Contents</dt><dd>{chapter.tracks}</dd></div>
         <div><dt>Wash</dt><dd>{wash}%</dd></div>
+        {swatches.length > 0 && (
+          <div class="care-tag__lot"><dt>Dye lot</dt><dd><ul>{swatches.map((c) => <li><i style={`background:${c}`} aria-hidden="true"></i>{c}</li>)}</ul></dd></div>
+        )}
       </dl>
       <p class="care-tag__fine">World rebuilt from the official site of its day. Hang to dry.</p>
     </div>
   </header>
 
   {lane && <MemoryLaneBand lane={lane} client:idle />}
+  {chapter.kind !== 'side' && <ReleaseStrip ids={chapter.releases} />}
   <div class="hem" aria-hidden="true"></div>
-  <div id="world"><slot /></div>
+  <div id="world" style={vars}><slot /></div>
   <LightboxModal client:idle transition:persist="lightbox" />
 
   <nav class="next-pocket" aria-label="Next chapter">
-    <a href={next.href} style={`--era:${light ? 'var(--c-fg)' : nextEra.color}`}>
+    <a href={next.href} style={`--era:${nextInk}`}>
       <span class="next-pocket__label">Next pocket</span>
-      <span class="next-pocket__title" style={`font-family:${next.kind === 'page' ? 'var(--f-label)' : next.font}`}>{next.title}</span>
+      <span class="next-pocket__title" style={`font-family:${next.theme.face}`}>{next.title}</span>
       <span class="next-pocket__date">{next.date}</span>
     </a>
   </nav>
@@ -68,12 +83,29 @@ const titleFile = chapter.kind === 'era' ? FONT_FILES[chapter.font] : null;
 
 <style is:global>
   .era-head {
+    position: relative; isolation: isolate; container-type: inline-size; overflow-x: clip;
     min-height: 82svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 4.4);
     display: grid; align-content: end; gap: calc(var(--u) * 1.4);
     grid-template-columns: minmax(0, 1fr);
   }
   .era-head__no { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); color: var(--c-muted); }
-  .era-head__title { line-height: 0.95; letter-spacing: -0.01em; padding-bottom: 0.08em; }
+  .era-head > :not(.stickers):not(.era-head__art) { position: relative; z-index: 1; }
+  .era-head { --s: clamp(150px, 21vw, 300px); --art-w: 0px; }
+  .era-head--n2 { --s: clamp(130px, 15vw, 230px); }
+  .era-head--n3 { --s: clamp(110px, 12vw, 190px); }
+  .era-head__art { position: relative !important; justify-self: start; padding-bottom: 1.2rem; z-index: 2 !important; }
+  .era-head { padding-top: calc(var(--gutter) * 8); }
+  @media (min-width: 900px) {
+    .era-head--n1 { --art-w: calc(var(--s) + 3rem); }
+    .era-head--n2 { --art-w: calc(var(--s) * 1.42 + 3rem); }
+    .era-head--n3 { --art-w: calc(var(--s) * 1.84 + 3rem); }
+    .era-head { padding-top: calc(var(--gutter) * 5.5); }
+    .era-head__title { max-width: calc(100cqi - 2 * var(--gutter) - var(--art-w)); }
+    .era-head__art { position: absolute !important; right: calc(var(--gutter) + 1rem); top: clamp(6.4rem, 11vw, 9.4rem); padding-bottom: 0; justify-self: auto; }
+  }
+  .era-head__title { line-height: 0.95; letter-spacing: -0.01em; padding-bottom: 0.08em; text-wrap: balance; overflow-wrap: anywhere; }
+  /* Halftone: dots at the top of each letter, solid at the foot, like the NWJNS sleeve */
+  .fx-halftone { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 58%), linear-gradient(to bottom, transparent 0%, #000 72%); mask-image: radial-gradient(circle, #000 52%, transparent 58%), linear-gradient(to bottom, transparent 0%, #000 72%); -webkit-mask-size: 7px 7px, 100% 100%; mask-size: 7px 7px, 100% 100%; letter-spacing: 0; line-height: 1; }
   .era-head__lead { font-size: var(--t-m); line-height: 1.3; max-width: 34ch; font-weight: 500; }
   .care-tag {
     position: relative; justify-self: start; display: grid; gap: 0.3rem;
@@ -86,7 +118,10 @@ const titleFile = chapter.kind === 'era' ? FONT_FILES[chapter.font] : null;
   .care-tag dl > div { display: grid; gap: 0.05rem; min-width: 0; }
   .care-tag dt { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.72rem; opacity: 0.8; }
   .care-tag dd { font-family: var(--f-label); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
-  .care-tag dl > div:nth-child(3) { grid-column: 1 / -1; }
+  .care-tag dl > div:nth-child(3), .care-tag dl > .care-tag__lot { grid-column: 1 / -1; }
+  .care-tag__lot ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; min-height: 1.3rem; }
+  .care-tag__lot li { display: inline-flex; align-items: center; gap: 0.35rem; width: 6.4rem; white-space: nowrap; font-size: 0.82rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+  .care-tag__lot i { width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 1.5px solid rgb(20 26 44 / 0.5); flex: none; }
   .care-tag__fine { font-size: 0.78rem; opacity: 0.85; padding-top: 0.3rem; border-top: 1px solid rgb(20 26 44 / 0.2); margin-top: 0.3rem; }
   @media (min-width: 900px) {
     .era-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }

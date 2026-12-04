@@ -2,12 +2,14 @@
 import Base from '@/layouts/Base.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
+import Stickers from '@/components/Stickers.astro';
 ---
 <Base description="A fan-made tribute that follows NewJeans from July 2022 to 2026, one world per release, as a pair of jeans that fades with every year.">
   {['dm-serif-display-400-normal','pinyon-script-400-normal','im-fell-english-sc-400-normal','leckerli-one-400-normal','fredoka-400_700-normal','rubik-bubbles-400-normal','rubik-mono-one-400-normal','bungee-400-normal'].map((f) => (
     <link slot="head" rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />
   ))}
   <section class="hero" data-wear="0" aria-labelledby="home-title">
+    <Stickers names={['bunny-sticker', 'nwjns-flower-crown-sticker', '22-sticker', 'bunny-sticker-1']} />
     <p class="hero__kicker" data-reveal="fade" data-intro>A fan-made tribute · July 2022 to July 2026</p>
     <h1 id="home-title" class="wordmark" aria-label="NewJeans">
       {WORDMARK.map((l, i) => (
@@ -23,7 +25,7 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
     <div class="hero__row">
       <p class="hero__sub" data-reveal="up" data-intro><span lang="ko">뉴진스</span> · down memory lane</p>
       <p class="hero__lead" data-reveal="up" data-intro data-delay="0.1">
-        Five releases, five worlds, one pair of jeans. Denim fades the way memory does, so this page does too: raw indigo in July 2022, washed out by July 2026.
+        Five worlds and five smaller pockets, one pair of jeans. Denim fades the way memory does, so this page does too: raw indigo in July 2022, washed out by July 2026.
       </p>
       <div class="hero__cta" data-reveal="up" data-intro data-delay="0.2">
         <a class="btn btn--primary" href="/era/new-jeans/" data-magnetic="0.25"><span class="btn__roll"><span>Start at 2022.07</span><span aria-hidden="true">Start at 2022.07</span></span><span class="btn__arrow" aria-hidden="true">→</span></a>
@@ -35,14 +37,14 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
   <section class="wardrobe-sec" id="wardrobe-list" data-wear="0.26" aria-labelledby="wardrobe-title">
     <div class="wardrobe-sec__head">
       <h2 id="wardrobe-title" data-split="lines">The wardrobe</h2>
-      <p data-reveal="up">Eight chapters. Each one keeps the type, palette and interface of the site it came from, then hangs on the same pair of jeans.</p>
+      <p data-reveal="up">{CHAPTERS.length} chapters: the main eras, with the smaller side pockets (Zero, A Time Called You, Gods, My Demon, NJWMX) sewn in where they happened. Each keeps the type and palette of its time.</p>
     </div>
     <ol class="rows">
       {CHAPTERS.map((c, i) => (
         <li>
-          <a class="row" href={c.href} data-preview={c.key} style={`--era:${c.color}`}>
+          <a class={`row${c.kind === 'side' ? ' row--side' : ''}`} href={c.href} data-preview={c.key} style={`--era:${c.kind === 'page' || c.wear > 0.6 ? c.color : c.theme.ink}`}>
             <span class="row__no">{String(i + 1).padStart(2, '0')}</span>
-            <span class="row__title" style={`font-family:${c.font}`}><span class="row__roll"><span>{c.title}</span><span aria-hidden="true">{c.title}</span></span></span>
+            <span class="row__title" style={`font-family:${c.theme.face}`}>{c.releases[0] && <img class="row__cover" src={`/media/covers/${c.releases[0]}.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" />}<span class="row__roll"><span>{c.title}</span><span aria-hidden="true">{c.title}</span></span></span>
             <span class="row__date">{c.date}</span>
             <span class="row__tracks">{c.tracks}</span>
             <span class="row__arrow" aria-hidden="true">→</span>
@@ -144,13 +146,13 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
 
 <style is:global>
   /* ---------- Hero: the wordmark is the poster ---------- */
-  .hero {
+  .hero { position: relative; isolation: isolate;
     min-height: 100svh; padding: calc(var(--gutter) * 5) var(--gutter) calc(var(--gutter) * 4.6);
     display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: calc(var(--u) * 1.6);
   }
   .hero__kicker { font-family: var(--f-label); letter-spacing: 0.18em; text-transform: uppercase; font-size: var(--t-s); margin-bottom: auto; padding-top: 3rem; color: var(--c-muted); }
   .wordmark {
-    --wm: calc((100vw - 2 * var(--gutter)) / 5.05);
+    --wm: calc((100vw - 2 * var(--gutter)) / 5.12);
     display: flex; align-items: baseline; justify-content: space-between; gap: 0;
     font-size: var(--wm); line-height: 0.9; letter-spacing: -0.02em; font-weight: 400;
     text-shadow: 0 2px 0 rgb(5 10 24 / 0.35);
@@ -194,17 +196,22 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
   }
   .row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 0; border-top: 3px dashed var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out); }
   .row:hover::after, .row:focus-visible::after { transform: scaleX(1); }
+  .row__title { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+  .row__cover { width: clamp(2rem, 4vw, 3.4rem); height: auto; aspect-ratio: 1; object-fit: cover; flex: none; border: 2px solid var(--c-tag); box-shadow: 0 6px 14px rgb(5 10 24 / 0.35); rotate: -3deg; }
+  .row--side .row__title { font-size: clamp(1.1rem, 0.3rem + 3.2vw, 3.6rem); padding-left: clamp(1rem, 3vw, 3.5rem); }
+  .row--side .row__cover { width: clamp(1.6rem, 3vw, 2.6rem); }
   .row__no, .row__date { font-family: var(--f-label); letter-spacing: 0.14em; font-size: var(--t-s); text-transform: uppercase; font-variant-numeric: tabular-nums; }
-  .row__title { font-size: clamp(1.4rem, 0.3rem + 5.2vw, 6.4rem); line-height: 1.02; color: var(--era); }
+  .row__title { font-size: clamp(1.2rem, 0.3rem + 4.4vw, 5.6rem); line-height: 1.02; color: var(--era); }
   .row__roll { display: block; height: 1.08em; overflow: clip; }
   .row__roll span { display: block; line-height: 1.08; transition: transform 0.65s var(--ease-out); }
   .row:hover .row__roll span, .row:focus-visible .row__roll span { transform: translateY(-100%); }
+  .row__date { grid-column: 2; }
   .row__tracks { grid-column: 2; color: var(--c-muted); font-size: var(--t-s); }
   .row__arrow { grid-column: 3; grid-row: 1; font-size: var(--t-l); transition: translate 0.6s var(--ease-out); }
   .row:hover .row__arrow { translate: 0.5rem 0; }
   @media (min-width: 900px) {
-    .row { grid-template-columns: 3rem minmax(0, 1.5fr) 9rem minmax(0, 1fr) 3rem; align-items: center; }
-    .row__tracks { grid-column: auto; }
+    .row { grid-template-columns: 3rem minmax(0, 2.1fr) 6.5rem minmax(0, 1fr) 3rem; align-items: center; }
+    .row__date, .row__tracks { grid-column: auto; }
     .row__arrow { grid-column: auto; grid-row: auto; justify-self: end; }
   }
   .preview {
