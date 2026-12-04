@@ -6,7 +6,7 @@ export interface CreditRow {
 export const CREDITS: CreditRow[] = [
   {
     source: '@NewJeans_twt & @NewJeans_ADOR',
-    role: 'Official X feeds: 2,668 archived photos and video clips (2022–2026)',
+    role: 'Official X feeds: 2,668 archived photos and video clips (2022-2026)',
   },
   {
     source: 'Memory-Lane Panoramic Mural',
@@ -14,7 +14,7 @@ export const CREDITS: CreditRow[] = [
   },
   {
     source: 'newjeans.kr (v1: v4)',
-    role: 'Official Korean launch sites, audio tracks, interactive kiosk, Photo Booth & runway builds (2022–2024)',
+    role: 'Official Korean launch sites, audio tracks, interactive kiosk, Photo Booth & runway builds (2022-2024)',
   },
   {
     source: 'newjeans.jp (v1: v4)',

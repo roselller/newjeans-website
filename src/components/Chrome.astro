@@ -2,9 +2,10 @@
 import { CHAPTERS } from '@/data/site';
 ---
 <header class="chrome" transition:persist="chrome">
-  <a class="patch" href="/" aria-label="New Jeans Down memory lane, home">
+  <a class="patch" href="/">
     <span class="patch__top">NEW JEANS</span>
     <span class="patch__bot">Down memory lane</span>
+    <span class="sr-only"> (home)</span>
   </a>
   <button type="button" class="wardrobe-btn" data-wardrobe-open aria-haspopup="dialog" aria-controls="wardrobe">
     <span class="wardrobe-btn__roll" aria-hidden="true"><span>Wardrobe</span><span>Wardrobe</span></span>
@@ -29,7 +30,6 @@ import { CHAPTERS } from '@/data/site';
       </li>
     ))}
   </ol>
-  <p class="wardrobe__note">Fan-made tribute. Not affiliated with ADOR, HYBE or NewJeans.</p>
 </dialog>
 
 <div class="corner corner--readout" transition:persist="readout" aria-hidden="true">
@@ -204,6 +204,7 @@ import { CHAPTERS } from '@/data/site';
     .patch { padding: 0.35rem 0.8rem 0.3rem; }
     .patch__top { font-size: 1.05rem; }
     .patch__bot { display: none; }
+    .wardrobe-btn { font-size: 0.9rem; letter-spacing: 0.1em; gap: 0.5rem; padding: 0 0.8rem; flex: none; }
     .wardrobe__list a { grid-template-columns: 2.4rem 1fr; }
     .wardrobe__meta { grid-column: 2; }
     .corner { bottom: 0.7rem; }

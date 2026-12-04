@@ -11,7 +11,7 @@ import styles from './Era3GetUp.module.css';
 const TRACK_BUBBLES_LEFT = [
   { id: 's-newjeans', title: 'New Jeans', note: '01 · Prologue', bg: '#5DB8F0', fg: '#1A1340', rot: -4 },
   { id: 's-supershy', title: 'Super Shy', note: '02 · Pre-Release', bg: '#FF7DBE', fg: '#2A1845', rot: 3 },
-  { id: 's-eta', title: 'ETA', note: '03 · Title', bg: '#9577FF', fg: '#FFFFFF', rot: -3 },
+  { id: 's-eta', title: 'ETA', note: '03 · Title', bg: '#6D4FE0', fg: '#FFFFFF', rot: -3 },
 ];
 
 const TRACK_BUBBLES_RIGHT = [
@@ -106,7 +106,7 @@ export const Era3GetUp: React.FC = () => {
       <section
         className={styles.hero}
         style={{ backgroundImage: `url(${BG_MAIN})` }}
-        aria-label="Era 3 — Get Up candy iPhone hero"
+        aria-label="Era 3: Get Up candy iPhone hero"
       >
         {/* Ambient jellies, stars, hearts floating around hero */}
         <img loading="lazy" decoding="async" src={JELLIES[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd1} float-gentle`} />
@@ -119,7 +119,7 @@ export const Era3GetUp: React.FC = () => {
         <div className={`container ${styles.heroStage}`}>
           <div className={styles.heroTopHeader}>
             <span className={styles.pillKicker}>ERA 03 · JULY 2023 · 2ND EP · NEWJEANS.KR V3</span>
-            <h2 className="sr-only">Get Up — July 2023</h2>
+            <h2 className="sr-only">Get Up: July 2023</h2>
           </div>
 
           <div className={styles.centeredTriad}>
@@ -164,8 +164,8 @@ export const Era3GetUp: React.FC = () => {
           </div>
 
           <p className={styles.heroFootnote}>
-            Tap any tilted sticker inside the phone—Logo Maker, Get Rhythm, Phoning Rewards, or
-            Summer 2023 Photos—or play the capsule bar right on the home screen.
+            Tap any tilted sticker inside the phone, Logo Maker, Get Rhythm, Phoning Rewards, or
+            Summer 2023 Photos, or play the capsule bar right on the home screen.
           </p>
         </div>
       </section>
@@ -187,11 +187,10 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'story_banner_'),
-                  title: 'The Powerpuff Girls × NewJeans — Official Story Banner',
+                  title: 'The Powerpuff Girls × NewJeans: Official Story Banner',
                   source: 'Cartoon Network × ADOR × LINE FRIENDS',
                 })
               }
-              aria-label="Inspect Powerpuff Girls × NewJeans official story banner"
             >
               <img decoding="async"
                 src={byName('lfPpg', 'story_banner_')}
@@ -210,11 +209,10 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'F8m29S4a8AE-UsL.jpg'),
-                  title: 'Powerpuff Girls × NewJeans — LINE FRIENDS Pop-up Visual',
+                  title: 'Powerpuff Girls × NewJeans: LINE FRIENDS Pop-up Visual',
                   source: 'LINE FRIENDS Collection',
                 })
               }
-              aria-label="Inspect Powerpuff Girls LINE FRIENDS pop-up artwork"
             >
               <img decoding="async"
                 src={byName('lfPpg', 'F8m29S4a8AE-UsL.jpg')}
@@ -234,11 +232,10 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'window_01_img.png'),
-                  title: 'The Powerpuff Girls × NewJeans — Official Heart Cutout',
+                  title: 'The Powerpuff Girls × NewJeans: Official Heart Cutout',
                   source: 'LINE FRIENDS Collection',
                 })
               }
-              aria-label="Inspect Powerpuff Girls × NewJeans official collab lockup"
             >
               <img decoding="async"
                 src={byName('lfPpg', 'collabo_02.png')}
@@ -270,11 +267,10 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('shop1', 'NJ_D2C_Design_Draft-06.png'),
-                  title: 'Get Up 2nd EP — Official Powerpuff Girls Hero Artwork',
+                  title: 'Get Up 2nd EP: Official Powerpuff Girls Hero Artwork',
                   source: 'shop.newjeans-official.us',
                 })
               }
-              aria-label="Inspect Get Up 2nd EP Powerpuff Girls hero artwork"
             >
               <img decoding="async"
                 src={byName('shop1', 'NJ_D2C_Design_Draft-06.png')}
@@ -318,7 +314,7 @@ export const Era3GetUp: React.FC = () => {
                   open({
                     kind: 'image',
                     src: doll.src,
-                    title: `${doll.name} — Official Powerpuff Girls Doll`,
+                    title: `${doll.name}: Official Powerpuff Girls Doll`,
                     source: 'LINE FRIENDS × Powerpuff Girls',
                   })
                 }
@@ -380,7 +376,6 @@ export const Era3GetUp: React.FC = () => {
                   style={{ '--fan-rot': `${card.rot}deg` } as React.CSSProperties}
                   onClick={() => toggleCard(idx)}
                   aria-pressed={isFaceUp}
-                  aria-label={`${card.name} Bunnyland card (${isFaceUp ? 'face up' : 'face down'})`}
                 >
                   <motion.span
                     className={styles.flipInner}
@@ -435,7 +430,7 @@ export const Era3GetUp: React.FC = () => {
           <div className={styles.asapScrapbook} aria-label="Get Up era pasted anime cutouts and scrapbook artifacts">
             <ScrapbookArtifact
               src={MIIGO_ANIME_CUTOUT}
-              title="NewJeans Cyber-Pastel 5-Member Anime Cutout — Miigo × LINE FRIENDS"
+              title="NewJeans Cyber-Pastel 5-Member Anime Cutout: Miigo × LINE FRIENDS"
               source="LINE FRIENDS Collection · Miigo"
               variant="cutout"
               rotate={-2}

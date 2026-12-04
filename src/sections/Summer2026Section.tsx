@@ -22,7 +22,7 @@ const SUMMER_FILMS = Array.from({ length: 10 }, (_, idx) => ({
 const MILESTONE_STATS = [
   { value: '4', label: 'Years since “Attention” debuted on July 22, 2022' },
   { value: '16', label: 'Discography tracks spanning five distinct visual eras' },
-  { value: '2,668', label: 'Official feed photos & clips preserved across 2022–2026' },
+  { value: '2,668', label: 'Official feed photos & clips preserved across 2022-2026' },
   { value: '1,007', label: 'Archived site assets, stickers, loops & studies in this tribute' },
 ];
 
@@ -69,7 +69,7 @@ export const Summer2026Section: React.FC = () => {
       id="y2026"
       className={styles.section}
       style={{ backgroundImage: `url(${PINK_CLOUD_BG})` }}
-      aria-label="Summer of NewJeans — 2026"
+      aria-label="Summer of NewJeans: 2026"
     >
       <div className={styles.cloudWash} aria-hidden="true" />
       <img loading="lazy" decoding="async"

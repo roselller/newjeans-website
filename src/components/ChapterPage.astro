@@ -51,10 +51,10 @@ const titleFile = chapter.kind === 'era' ? FONT_FILES[chapter.font] : null;
     </div>
   </header>
 
-  {lane && <MemoryLaneBand lane={lane} client:load />}
+  {lane && <MemoryLaneBand lane={lane} client:visible />}
   <div class="hem" aria-hidden="true"></div>
   <div id="world"><slot /></div>
-  <LightboxModal client:only="react" transition:persist="lightbox" />
+  <LightboxModal client:idle transition:persist="lightbox" />
 
   <nav class="next-pocket" aria-label="Next chapter">
     <a href={next.href} style={`--era:${light ? 'var(--c-fg)' : nextEra.color}`}>

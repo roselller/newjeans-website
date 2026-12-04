@@ -199,7 +199,7 @@ export const PhotoBoothApp: React.FC = () => {
         </div>
 
         <div>
-          <span className={styles.pbLabel}>2. FRAME STRIP (1–9)</span>
+          <span className={styles.pbLabel}>2. FRAME STRIP (1-9)</span>
           <div className={styles.pbFrameRow}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
               <button

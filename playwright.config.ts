@@ -17,7 +17,7 @@ export default defineConfig({
     launchOptions: fs.existsSync(cachedChrome) ? { executablePath: cachedChrome } : undefined,
   },
   webServer: {
-    command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npx astro preview --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,
     timeout: 30_000,

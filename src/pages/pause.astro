@@ -4,5 +4,5 @@ import { bySlug } from '@/data/site';
 import { EraPauseSection } from '@/sections/EraPauseSection';
 ---
 <ChapterPage chapter={bySlug('pause')}>
-  <EraPauseSection client:load />
+  <EraPauseSection client:visible />
 </ChapterPage>

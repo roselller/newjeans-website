@@ -98,7 +98,7 @@ type PhoningTab = 'messages' | 'photos' | 'calls' | 'calendar';
 const PHONING_MESSAGES = [
   { sender: 'Minji', time: '22:07', text: 'Bunnies!! Did you see the surprise clip tonight?', sticker: MEMBER_STICKERS[0] },
   { sender: 'Hanni', time: '22:08', text: 'We waited so long to finally say hello properly 🐰💙', sticker: MEMBER_STICKERS[3] },
-  { sender: 'Danielle', time: '22:09', text: 'Four songs, four totally different moods — which one is on repeat?', sticker: MEMBER_STICKERS[7] },
+  { sender: 'Danielle', time: '22:09', text: 'Four songs, four totally different moods: which one is on repeat?', sticker: MEMBER_STICKERS[7] },
   { sender: 'Haerin', time: '22:10', text: 'Check the flip-phone kiosk for all five ID cards.', sticker: MEMBER_STICKERS[10] },
   { sender: 'Hyein', time: '22:11', text: 'Welcome to our very first summer together!', sticker: MEMBER_STICKERS[14] },
 ];
@@ -166,7 +166,7 @@ export const Era1NewJeans: React.FC = () => {
   return (
     <div id="e1" className={styles.era}>
       {/* SCENE 1.1 — AUTHENTIC NEWJEANS.KR V1 CENTERED CHROME PHONE ON PURE WHITE */}
-      <section className={styles.hero} aria-label="Era 1 — New Jeans chrome phone hero">
+      <section className={styles.hero} aria-label="Era 1: New Jeans chrome phone hero">
         {floatingDeco.map((d, i) => (
           <div
             key={i}
@@ -186,8 +186,8 @@ export const Era1NewJeans: React.FC = () => {
 
         <div className={`container ${styles.heroCenter}`}>
           <div className={styles.heroTopLabel}>
-            <span className={styles.eraKicker}>ERA 01 · JULY–AUGUST 2022 · NEWJEANS.KR V1</span>
-            <h2 className="sr-only">New Jeans — 2022 Debut</h2>
+            <span className={styles.eraKicker}>ERA 01 · JULY-AUGUST 2022 · NEWJEANS.KR V1</span>
+            <h2 className="sr-only">New Jeans: 2022 Debut</h2>
           </div>
 
           {/* Sculptural official pc-phone.png with live interactive sky-blue screen inside */}
@@ -254,14 +254,14 @@ export const Era1NewJeans: React.FC = () => {
           </div>
 
           <p className={styles.heroFootnote}>
-            Reinterpreting the July 2022 launch site—no countdown, just a silver Y2K phone on white
+            Reinterpreting the July 2022 launch site, no countdown, just a silver Y2K phone on white
             with glossy lime service pills.
           </p>
         </div>
       </section>
 
       {/* SCENE 1.2 — DEBUT DAY: FIVE CLIPS, ONE NIGHT */}
-      <section className={styles.debutSec} aria-label="Debut day — Five clips, one night">
+      <section className={styles.debutSec} aria-label="Debut day: Five clips, one night">
         <div className="container">
           <div className={`${styles.sectionHeaderLight} sd-reveal`}>
             <span className={styles.condLabel}>2022.07.22 · MIDNIGHT DROP</span>
@@ -417,7 +417,7 @@ export const Era1NewJeans: React.FC = () => {
                       open({
                         kind: 'image',
                         src: currentCardUrl,
-                        title: `${currentMember.label} Club ID Card — Design 0${cardIdx + 1}`,
+                        title: `${currentMember.label} Club ID Card: Design 0${cardIdx + 1}`,
                         source: 'newjeans.kr (v1)',
                       })
                     }
@@ -525,7 +525,7 @@ export const Era1NewJeans: React.FC = () => {
       </section>
 
       {/* SCENE 1.5 — "MY ALBUM": DENIM BLUEPRINT GRID */}
-      <section className={styles.blueprintSec} aria-label="My Album — Denim blueprint grid">
+      <section className={styles.blueprintSec} aria-label="My Album: Denim blueprint grid">
         <div className="container">
           <div className={`${styles.sectionHeaderLight} sd-reveal`}>
             <span className={styles.condLabel}>1ST EP · MY ALBUM BLUEPRINT</span>
@@ -533,7 +533,7 @@ export const Era1NewJeans: React.FC = () => {
               Four tracks, <em>piles of fan sleeves.</em>
             </h3>
             <p className={styles.bodyLight}>
-              Click any sleeve stack to deal the top design to the back—paired with the original
+              Click any sleeve stack to deal the top design to the back, paired with the original
               Hurt zine spread and pinned typography posters.
             </p>
           </div>
@@ -675,7 +675,7 @@ export const Era1NewJeans: React.FC = () => {
           <div className={styles.e1ScrapbookRow} aria-label="Era 1 pasted scrapbook clippings and vinyl stickers">
             <ScrapbookArtifact
               src={RAWBOY_PRINTS[0]}
-              title="Psychedelic Heart NewJeans Poster — @rawboy_0310"
+              title="Psychedelic Heart NewJeans Poster: @rawboy_0310"
               source="Instagram · @rawboy_0310"
               caption="70s groovy hearts"
               date="'22 08"
@@ -686,7 +686,7 @@ export const Era1NewJeans: React.FC = () => {
             />
             <ScrapbookArtifact
               src={SERYOUNG_SHEET}
-              title="NewJeans × Nike Seoul Emblem Sheet — seryoungpark.com"
+              title="NewJeans × Nike Seoul Emblem Sheet: seryoungpark.com"
               source="seryoungpark.com"
               caption="Seoul badge studies"
               variant="clipping"
@@ -871,11 +871,11 @@ export const Era1NewJeans: React.FC = () => {
 
                 {phoningTab === 'calendar' && (
                   <ul className={styles.calList}>
-                    <li><strong>2022.07.22</strong> — “Attention” surprise music video drop</li>
-                    <li><strong>2022.07.23</strong> — “Hype Boy” four-part member music videos</li>
-                    <li><strong>2022.07.25</strong> — “Hurt” music video release</li>
-                    <li><strong>2022.08.01</strong> — 1st EP <em>New Jeans</em> digital release &amp; “Cookie”</li>
-                    <li><strong>2022.08.08</strong> — Physical bag &amp; Bluebook album release</li>
+                    <li><strong>2022.07.22</strong>: “Attention” surprise music video drop</li>
+                    <li><strong>2022.07.23</strong>: “Hype Boy” four-part member music videos</li>
+                    <li><strong>2022.07.25</strong>: “Hurt” music video release</li>
+                    <li><strong>2022.08.01</strong>: 1st EP <em>New Jeans</em> digital release &amp; “Cookie”</li>
+                    <li><strong>2022.08.08</strong>: Physical bag &amp; Bluebook album release</li>
                   </ul>
                 )}
               </div>
@@ -886,7 +886,7 @@ export const Era1NewJeans: React.FC = () => {
         {/* Autumn 2022 camera-roll marquee */}
         <div className={styles.rollWrap}>
           <div className="container">
-            <p className={styles.rollLabel}>CAMERA ROLL · AUTUMN 2022 (@NewJeans_twt) — HOVER TO PAUSE, CLICK TO EXPAND</p>
+            <p className={styles.rollLabel}>CAMERA ROLL · AUTUMN 2022 (@NewJeans_twt): HOVER TO PAUSE, CLICK TO EXPAND</p>
           </div>
           <div className="marquee-shell">
             <div className={`marquee-track ${styles.rollTrack}`} style={{ '--mq-dur': '52s' } as React.CSSProperties}>

@@ -55,7 +55,7 @@ const V4_HERO_CARDS = [
     id: 'v4-sn-card',
     eyebrow: 'New Album · 2024.06.21',
     title: '‘Supernatural’ 발매!',
-    desc: 'My feeling’s getting deeper — Japan debut double single & Tokyo Dome.',
+    desc: 'My feeling’s getting deeper: Japan debut double single & Tokyo Dome.',
     img: byName('v4', 'e4dee68046354fa854cba97e1eaca3d2.jpg'),
     songIdx: 2,
   },
@@ -142,7 +142,7 @@ export const Era4HowSweet: React.FC = () => {
       <span id="s-howsweet" className="sr-only" />
 
       {/* SCENE 4.1 — AUTHENTIC NEWJEANS.KR V4: PITCH BLACK + GIANT RAINBOW BUBBLE LETTERS + CENTERED TITANIUM IPHONE */}
-      <section className={styles.hero} aria-label="Era 4 — How Sweet bubble-letter wall">
+      <section className={styles.hero} aria-label="Era 4: How Sweet bubble-letter wall">
         {/* Giant edge-to-edge rainbow NEWJEANS bubble-letter artwork (main-bg-text (1).png) */}
         <div className={styles.rainbowWall} aria-hidden="true">
           <img loading="lazy" decoding="async" src={RAINBOW_BUBBLE_ART} alt="" className={styles.rainbowArtImg} />
@@ -151,7 +151,7 @@ export const Era4HowSweet: React.FC = () => {
         {/* Subtle wheat-pasted v1c3 cyber-doodle poster & Bubble Gum wordmark in lower black margins */}
         <ScrapbookArtifact
           src={V1C3_DOODLES[0]}
-          title="How Sweet Doodle-Bombed Poster 01 — v1c3v1c3v1c3.gmbh"
+          title="How Sweet Doodle-Bombed Poster 01: v1c3v1c3v1c3.gmbh"
           source="v1c3v1c3v1c3.gmbh"
           caption="How Sweet street wall"
           variant="clipping"
@@ -162,7 +162,7 @@ export const Era4HowSweet: React.FC = () => {
 
         <ScrapbookArtifact
           src={HAANBINK_BUBBLEGUM}
-          title="Official Bubble Gum Custom Logotype — @haanbink"
+          title="Official Bubble Gum Custom Logotype: @haanbink"
           source="Instagram · @haanbink"
           caption="Bubble Gum type"
           date="'24 04"
@@ -173,7 +173,7 @@ export const Era4HowSweet: React.FC = () => {
         />
 
         <div className={`container ${styles.heroCenter}`}>
-          <span className={styles.monoKicker}>ERA 04 · APR–MAY 2024 · NEWJEANS.KR V4</span>
+          <span className={styles.monoKicker}>ERA 04 · APR-MAY 2024 · NEWJEANS.KR V4</span>
           <h2 className="sr-only">How Sweet &amp; Bubble Gum</h2>
 
           {/* Authentic centered titanium mockup.png overlapping the giant rainbow bubble letters */}
@@ -365,8 +365,8 @@ export const Era4HowSweet: React.FC = () => {
               <span className={styles.monoKickerPink}>NEWJEANS.KR V4 · INTERACTIVE RUNWAY</span>
               <h3 className={styles.runwayHeading}>Walk the runway.</h3>
               <p className={styles.runwayLead}>
-                Every member’s full six-part choreography sequence—In, Walk, Jump, Dance, Pose, and
-                Out—upgraded directly from the original v4 site clips alongside the official
+                Every member’s full six-part choreography sequence, In, Walk, Jump, Dance, Pose, and
+                Out, upgraded directly from the original v4 site clips alongside the official
                 instrumental deck.
               </p>
 
@@ -518,7 +518,7 @@ export const Era4HowSweet: React.FC = () => {
               <ScrapbookArtifact
                 key={src}
                 src={src}
-                title={`How Sweet Cyber-Doodle Poster 0${idx + 2} — v1c3v1c3v1c3.gmbh`}
+                title={`How Sweet Cyber-Doodle Poster 0${idx + 2}: v1c3v1c3v1c3.gmbh`}
                 source="v1c3v1c3v1c3.gmbh"
                 caption={`doodle study #0${idx + 2}`}
                 date="'24 05"
@@ -530,7 +530,7 @@ export const Era4HowSweet: React.FC = () => {
             ))}
             <ScrapbookArtifact
               src={byName('studiomeet', 'howsweer_logo_sns_03.jpg')}
-              title="How Sweet Custom Wordmark Specimen — studiomeet.kr"
+              title="How Sweet Custom Wordmark Specimen: studiomeet.kr"
               source="studiomeet.kr"
               caption="How Sweet wordmarks"
               date="'24 05"
@@ -587,6 +587,7 @@ export const Era4HowSweet: React.FC = () => {
                 key={src}
                 type="button"
                 className={styles.brickPoster}
+                aria-label={`Inspect editorial art ${i + 1} by @joonotjo`}
                 style={{ '--rot': `${i % 2 === 0 ? -3 : 2}deg` } as React.CSSProperties}
                 onClick={() =>
                   open({

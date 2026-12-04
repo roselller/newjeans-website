@@ -14,9 +14,9 @@ const { slug } = Astro.params;
 const chapter = bySlug(slug!);
 ---
 <ChapterPage chapter={chapter}>
-  {slug === 'new-jeans' && <Era1NewJeans client:load />}
-  {slug === 'ditto-omg' && <Era2DittoOmg client:load />}
-  {slug === 'get-up' && <Era3GetUp client:load />}
-  {slug === 'how-sweet' && <Era4HowSweet client:load />}
-  {slug === 'supernatural' && <Era5Supernatural client:load />}
+  {slug === 'new-jeans' && <Era1NewJeans client:visible />}
+  {slug === 'ditto-omg' && <Era2DittoOmg client:visible />}
+  {slug === 'get-up' && <Era3GetUp client:visible />}
+  {slug === 'how-sweet' && <Era4HowSweet client:visible />}
+  {slug === 'supernatural' && <Era5Supernatural client:visible />}
 </ChapterPage>

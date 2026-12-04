@@ -4,5 +4,5 @@ import { bySlug } from '@/data/site';
 import { ArchiveSection } from '@/sections/ArchiveSection';
 ---
 <ChapterPage chapter={bySlug('archive')}>
-  <ArchiveSection client:load />
+  <ArchiveSection client:visible />
 </ChapterPage>

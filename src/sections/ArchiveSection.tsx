@@ -206,7 +206,7 @@ export const ArchiveSection: React.FC = () => {
           <p className={styles.lead}>
             All {assets ? assets.length.toLocaleString() : '1,007'} design pieces and{' '}
             {feedData ? feedData.posts.length.toLocaleString() : '2,668'} official social posts
-            archived across 2022–2026. Click any item to open it in the Lightbox.
+            archived across 2022-2026. Click any item to open it in the Lightbox.
           </p>
         </header>
 
@@ -257,7 +257,6 @@ export const ArchiveSection: React.FC = () => {
                 bannerIdx,
               )
             }
-            aria-label={`Inspect channel banner ${bannerIdx + 1}`}
           >
             <img loading="lazy" decoding="async" src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
           </button>
@@ -323,9 +322,9 @@ export const ArchiveSection: React.FC = () => {
                 type="button"
                 className={styles.assetTile}
                 onClick={() => openAssetLightbox(item)}
-                title={`${item.src} — click to inspect`}
-                aria-label={`Inspect ${item.name} from ${item.group}`}
+                title={`${item.src}: click to inspect`}
               >
+                <span className="sr-only">Inspect {item.name} from {item.group}. </span>
                 {item.cell ? (
                   <img decoding="async" src={item.cell} alt="" loading="lazy" />
                 ) : item.audio ? (
@@ -438,8 +437,8 @@ export const ArchiveSection: React.FC = () => {
                   type="button"
                   className={styles.feedTile}
                   onClick={() => openFeedLightbox(idx)}
-                  aria-label={`Inspect ${acctIdx === 0 ? '@NewJeans_twt' : '@NewJeans_ADOR'} ${isVideo ? 'video' : 'photo'} from ${date}`}
                 >
+                  <span className="sr-only">Inspect {acctIdx === 0 ? '@NewJeans_twt' : '@NewJeans_ADOR'} {isVideo ? 'video' : 'photo'} from {date}. </span>
                   <span
                     className={styles.feedThumb}
                     style={{
