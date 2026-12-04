@@ -3,6 +3,10 @@ import Base from '@/layouts/Base.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
 import Stickers from '@/components/Stickers.astro';
+
+// Solid one-colour logos from My Album (the white-fill, outline and hairline marks lose detail when tinted, so they stay out of the roll).
+const ROLL = ['new-jeans-11','new-jeans-14','new-jeans-4','new-jeans-3','new-jeans-6','new-jeans-1','new-jeans-9','new-jeans-8','new-jeans-13','new-jeans-7','new-jeans-12','new-jeans-15','new-jeans-2'];
+const ROLL_COLORS = ['#FF94B9', '#F7EC55', '#8ED1F0', '#6CE38A', '#FF4FA3', '#F2C9A0', '#A9B7FF'];
 ---
 <Base description="A fan-made tribute that follows NewJeans from July 2022 to 2026, one world per release, as a pair of jeans that fades with every year.">
   {['dm-serif-display-400-normal','pinyon-script-400-normal','im-fell-english-sc-400-normal','leckerli-one-400-normal','fredoka-400_700-normal','rubik-bubbles-400-normal','rubik-mono-one-400-normal','bungee-400-normal'].map((f) => (
@@ -20,6 +24,7 @@ import Stickers from '@/components/Stickers.astro';
         </span>
         </>
       ))}
+      <span class="wordmark__roll" aria-hidden="true" data-logo-roll data-logos={ROLL.join(',')} data-colors={ROLL_COLORS.join(',')}><i></i><i></i></span>
     </h1>
     <div class="hero__thread" aria-hidden="true"><span data-thread></span></div>
     <div class="hero__row">
@@ -88,6 +93,35 @@ import Stickers from '@/components/Stickers.astro';
       if (thread) intro.add(gsap.from(thread, { scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'expo.inOut' }), 0.25);
     }
 
+    // Logo roll: the letters lift away and the NewJeans marks from My Album wipe through, tinted per era colour.
+    const roll = document.querySelector<HTMLElement>('[data-logo-roll]');
+    let rollTl: gsap.core.Timeline | undefined;
+    let rollIO: IntersectionObserver | undefined;
+    if (roll && letters.length && !prefersReducedMotion()) {
+      const names = (roll.dataset.logos || '').split(',').filter(Boolean);
+      const colors = (roll.dataset.colors || '').split(',').filter(Boolean);
+      const layers = Array.from(roll.querySelectorAll<HTMLElement>('i'));
+      const url = (n: string) => `url(/media/album/l/${n}.webp)`;
+      const HOLD = 2.6;
+      rollTl = gsap.timeline({ repeat: -1, delay: 4.2, paused: true });
+      rollTl.to(letters, { yPercent: -260, duration: 0.8, stagger: 0.04, ease: 'expo.in' }, 0);
+      rollTl.set(letters, { autoAlpha: 0 }, 1.3);
+      names.forEach((n, k) => {
+        const at = 0.55 + k * HOLD;
+        const layer = layers[k % 2];
+        const prev = layers[(k + 1) % 2];
+        rollTl!.call(() => { layer.style.setProperty('--roll-img', url(n)); layer.style.setProperty('--roll-c', colors[k % colors.length]); new Image().src = `/media/album/l/${names[(k + 1) % names.length]}.webp`; }, undefined, at - 0.02);
+        rollTl!.fromTo(layer, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'expo.out' }, at);
+        if (k > 0) rollTl!.to(prev, { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' }, at);
+      });
+      const end = 0.55 + names.length * HOLD;
+      rollTl.to(layers[(names.length - 1) % 2], { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' }, end);
+      rollTl.fromTo(letters, { yPercent: 130, autoAlpha: 1 }, { yPercent: 0, duration: 1, stagger: 0.07, ease: 'expo.out' }, end + 0.2);
+      rollTl.to({}, { duration: 3 }, end + 1.4);
+      rollIO = new IntersectionObserver(([e]) => rollTl?.paused(!e.isIntersecting), { threshold: 0.2 });
+      rollIO.observe(roll);
+    }
+
     // chiptune button: opt-in, shared audio store
     const chip = document.querySelector<HTMLButtonElement>('[data-chiptune]');
     const chipLabel = document.querySelector<HTMLElement>('[data-chiptune-label]');
@@ -140,7 +174,7 @@ import Stickers from '@/components/Stickers.astro';
       });
       gsap.set(preview, { autoAlpha: 0, scale: 0.92 });
     }
-    return () => { unsub(); cleanups.forEach((c) => c()); };
+    return () => { unsub(); rollTl?.kill(); rollIO?.disconnect(); cleanups.forEach((c) => c()); };
   });
 </script>
 
@@ -151,6 +185,9 @@ import Stickers from '@/components/Stickers.astro';
     display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: calc(var(--u) * 1.6);
   }
   .hero__kicker { font-family: var(--f-label); letter-spacing: 0.18em; text-transform: uppercase; font-size: var(--t-s); margin-bottom: auto; padding-top: 3rem; color: var(--c-muted); }
+  .wordmark { position: relative; }
+  .wordmark__roll { position: absolute; inset: -8% 0; pointer-events: none; }
+  .wordmark__roll i { position: absolute; inset: 0; background: var(--roll-c, #FF94B9); -webkit-mask: var(--roll-img) center / contain no-repeat; mask: var(--roll-img) center / contain no-repeat; clip-path: inset(0 0 100% 0); }
   .wordmark {
     --wm: calc((100vw - 2 * var(--gutter)) / 5.12);
     display: flex; align-items: baseline; justify-content: space-between; gap: 0;
