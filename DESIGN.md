@@ -100,3 +100,19 @@ Source of truth: the owner's "NJZ FONTS" sheet (hex per era) plus the font files
 **Text fitting.** Titles size from their container (`cqi`) using a per-face em-width, subtract the room taken by the cover sleeves, balance across two lines only when the title is longer than 13 characters, and are capped by viewport height. `text-wrap: balance` and `overflow-wrap: anywhere` cover the rest. Checked at 360, 390, 768, 1024 and 1440 px.
 
 **Photo archive.** The fan-run NewJeans Photo Archive is linked from the Archive page and the credits. Nothing is copied from it.
+
+## Immersion pass (wallpaper, collage, conveyors, logo roll, dates, videos)
+- **Font roles.** Era faces for era words; `--f-era-label` only where the face stays legible as small caps (Village, Bungee, Charter, IM Fell, Rubik Mono, Alagard, Amador). General copy and anything without an era face is **Google Sans** (`/fonts/google-sans-400_700-normal.woff2`, from the Google Fonts CSS API under the OFL). Track and release titles use `--f-era` in mixed case so they never clip.
+- **Wallpaper** (`Wallpaper.tsx`): a lazy `<img>` pinned to the viewport on desktop (`position: fixed` inside a `clip-path: inset(0)` section), so each section is a window onto one photo. Replaces flat colour fields and the one-card-per-photo layout.
+- **Collage** (`Collage.tsx`): pinboard using each photo's real aspect ratio from `imageDims.json` (`scripts/image-dims.mjs`); frames `print`, `poster`, `tape`; dated captions.
+- **Conveyor** (`Conveyor.tsx`): two identical sticker sets on a CSS marquee, paused offscreen by IntersectionObserver, `aria-hidden`, `pointer-events: none`. Sets live in `stickerSets.ts`.
+- **Logo roll** (home hero + wordmark): GSAP timeline cycles every NewJeans logo already in the repo; paused offscreen; static under reduced motion.
+- **Dates.** `spans.ts` gives each chapter a date span; `photosBetween(slug)` places feed photos, lanes and side-pocket prints strictly inside it. `scripts/check-dates.mjs` fails the build otherwise (173 items pass).
+- **Videos.** `videos.ts` maps track names to official MV ids, each confirmed through YouTube oEmbed (`author_name` HYBE LABELS, NewJeans or League of Legends). Tracklists show Watch (click-to-load `youtube-nocookie` iframe, no request before the click), Apple Music, YouTube Music (watch link where an id is verified, search otherwise) and Spotify search. No Spotify API is used.
+- **Probes.** `check-clipping`, `check-overlap`, `check-lane-overlap`, `check-dates`, `check-contrast` all pass on the production build.
+
+### Assumptions to confirm
+- Sticker sets are matched to eras by look (Powerpuff to Get Up, Murakami flower to Supernatural); no source file records their origin dates.
+- Feed photos are placed by the date in their file name; member selfies without a date are not used as dated prints.
+- Ditto uses the side A video, OMG the performance ver., Get Up the side B video; Zero is from the NewJeans channel.
+- Beautiful Restriction, My Demon and NJWMX have no confirmed official video id, so they link to a YouTube Music search.

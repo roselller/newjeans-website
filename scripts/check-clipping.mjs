@@ -19,7 +19,7 @@ for (const w of widths.length ? widths : [390, 1440]) {
       await p.waitForTimeout(3000);
       const h = await p.$(sel);
       if (!h) continue;
-      await p.addStyleTag({ content: '.stickers, .sleeves, .era-head__art, .care-tag { visibility: hidden !important } .preview { display: none !important }' });
+      await p.addStyleTag({ content: '.stickers, .sleeves, .era-head__art, .care-tag { visibility: hidden !important } .preview { display: none !important } [aria-hidden="true"] { visibility: hidden !important }' });
       await h.scrollIntoViewIfNeeded();
       await p.waitForTimeout(1600);
       const name = (await h.textContent()).trim().slice(0, 24);

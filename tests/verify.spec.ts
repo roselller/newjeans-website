@@ -57,3 +57,26 @@ test('reduced motion leaves all content visible', async ({ browser }) => {
   expect(hidden).toBe(0);
   await ctx.close();
 });
+
+test('videos load only on request, in a titled youtube-nocookie frame, and close with Escape', async ({ page }) => {
+  const yt: string[] = [];
+  page.on('request', (r) => { if (/youtube/.test(r.url())) yt.push(r.url()); });
+  await page.goto('/era/get-up/', { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  expect(yt).toEqual([]);
+  const watch = page.locator('.tl__watch').first();
+  await watch.scrollIntoViewIfNeeded();
+  await watch.click();
+  const frame = page.locator('.tl__frame iframe');
+  await expect(frame).toHaveAttribute('src', /youtube-nocookie\.com\/embed\//);
+  await expect(frame).toHaveAttribute('title', /Video:/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tl__frame')).toHaveCount(0);
+});
+
+test('every tracklist link row names its track for screen readers', async ({ page }) => {
+  await page.goto('/era/zero/', { waitUntil: 'load' });
+  const links = page.locator('.tl__l a');
+  expect(await links.count()).toBeGreaterThan(0);
+  for (const t of await links.allTextContents()) expect(t).toMatch(/opens in a new tab/);
+});
