@@ -240,3 +240,6 @@
 /* hover feedback for ported archive targets */
 [class*='bannerFrame'], [class*='avatarTile'] { transition: transform 0.5s var(--ease-out), box-shadow 0.4s; }
 [class*='bannerFrame']:hover, [class*='avatarTile']:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 16px 36px rgb(5 10 24 / 0.4); }
+
+[class*='circleBtn'] { transition: transform 0.5s var(--ease-out), background-color 0.3s, color 0.3s; }
+[class*='circleBtn']:hover { background: var(--c-accent) !important; color: #141a2c !important; transform: translateY(-3px) rotate(-6deg); }
