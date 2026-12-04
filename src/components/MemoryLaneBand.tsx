@@ -35,10 +35,10 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
   });
 
   // Map scroll progress (0..1) to continuous mural percentage across [tStart..tEnd]
-  // Using calc(t * (100vw - 100%)) ensures flush edges at every screen width from 390px to 2560px.
+  // Using calc(t * (100cqi - 100%)) ensures flush edges at every screen width from 390px to 2560px.
   const muralX = useTransform(scrollYProgress, [0, 1], [
-    `calc(${lane.tStart} * (100vw - 100%))`,
-    `calc(${lane.tEnd} * (100vw - 100%))`,
+    `calc(${lane.tStart} * (100cqi - 100%))`,
+    `calc(${lane.tEnd} * (100cqi - 100%))`,
   ]);
 
   // Foreground memory layer drifts faster than the mural for true depth parallax
@@ -59,9 +59,9 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
   const cssMuralStyle = useMemo(
     () =>
       ({
-        '--pan-a': `calc(${lane.tStart} * (100vw - 100%))`,
-        '--pan-b': `calc(${lane.tEnd} * (100vw - 100%))`,
-        transform: `translateX(calc(${lane.tStart} * (100vw - 100%)))`,
+        '--pan-a': `calc(${lane.tStart} * (100cqi - 100%))`,
+        '--pan-b': `calc(${lane.tEnd} * (100cqi - 100%))`,
+        transform: `translateX(calc(${lane.tStart} * (100cqi - 100%)))`,
       }) as React.CSSProperties,
     [lane.tStart, lane.tEnd],
   );
@@ -77,7 +77,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
   );
 
   const staticMuralStyle: React.CSSProperties = {
-    transform: `translateX(calc(${((lane.tStart + lane.tEnd) / 2).toFixed(3)} * (100vw - 100%)))`,
+    transform: `translateX(calc(${((lane.tStart + lane.tEnd) / 2).toFixed(3)} * (100cqi - 100%)))`,
   };
 
   return (
@@ -92,14 +92,14 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
         {/* Panoramic mural layer */}
         <div className={styles.muralWrap} aria-hidden="true">
           {reducedMotion ? (
-            <img
+            <img loading="lazy" decoding="async"
               src="/media/lane/memory-lane-mural.webp"
               alt=""
               className={styles.muralImg}
               style={staticMuralStyle}
             />
           ) : useCssTimeline ? (
-            <img
+            <img loading="lazy" decoding="async"
               src="/media/lane/memory-lane-mural.webp"
               alt=""
               className={`${styles.muralImg} lane-css-pan`}
@@ -128,10 +128,9 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                 className={it.kind === 'print' ? 'taped-print' : styles.spriteBtn}
                 style={{ width: Math.min(it.width, 165), flex: 'none' }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
-                aria-label={it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img src={it.src} alt="" className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}
@@ -150,10 +149,9 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                   transform: `rotate(${it.rot}deg)`,
                 }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
-                aria-label={it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img src={it.src} alt="" className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}
@@ -172,10 +170,9 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                   transform: `rotate(${it.rot}deg)`,
                 }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
-                aria-label={it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img src={it.src} alt="" className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}

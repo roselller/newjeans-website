@@ -1,0 +1,59 @@
+/* DESIGN TOKENS. Concept: NewJeans worn in over four years. Raw indigo fades to a washed blue.
+   --c-bg is driven by the wear driver (src/motion/wear.ts); --c-fg flips at wear 0.60. */
+@property --c-fg { syntax: '<color>'; inherits: true; initial-value: #f2f4f8; }
+@property --c-muted { syntax: '<color>'; inherits: true; initial-value: #dce3f1; }
+@property --c-line { syntax: '<color>'; inherits: true; initial-value: rgb(242 244 248 / 0.2); }
+
+:root {
+  /* Color, named by role */
+  --c-bg: #16213d;                 /* ground: raw indigo (wear 0) to washed blue (wear 1) */
+  --c-fg: #f2f4f8;                 /* ink on dark ground */
+  --c-muted: #dce3f1;              /* secondary text, AA on every resting ground */
+  --c-line: rgb(242 244 248 / 0.2);
+  --c-accent: #e8a13a;             /* contrast thread: stitches, focus, progress. The only accent */
+  --c-curtain: #0b1222;
+  --c-raw: #16213d;
+  --c-tag: #f4f1ea;                /* woven care-tag white */
+  --c-tag-ink: #141a2c;
+  --c-patch: #0f1626;
+
+  /* Type */
+  --f-label: 'Antonio', 'Arial Narrow', sans-serif;      /* the woven-tag voice */
+  --f-body: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Helvetica Neue', sans-serif;
+
+  /* Fluid scale (375px to 1440px) */
+  --t-mega: clamp(4.5rem, 0.6rem + 17.5vw, 19rem);
+  --t-xl: clamp(2.75rem, 1.2rem + 6.2vw, 8rem);
+  --t-l: clamp(1.9rem, 1.2rem + 2.6vw, 3.75rem);
+  --t-m: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
+
+  /* Space: one fluid unit, multiplied */
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+
+  /* Shape: 2px for labels and tags, 0 for fabric, round only for rivets */
+  --radius: 2px;
+
+  /* Motion: one ease family. Expo out for entrances, expo in-out for transitions. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Layers */
+  --z-gl: 0;
+  --z-content: 1;
+  --z-chrome: 50;
+  --z-menu: 70;
+  --z-curtain: 90;
+  --z-loader: 100;
+}
+
+html[data-ink='dark'] {
+  --c-fg: #0f1626;
+  --c-muted: #141d35;
+  --c-line: rgb(15 22 38 / 0.28);
+}
+
+html { transition: --c-fg 0.6s var(--ease-out), --c-muted 0.6s var(--ease-out), --c-line 0.6s var(--ease-out); }

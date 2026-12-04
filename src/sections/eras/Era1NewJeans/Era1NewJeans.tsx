@@ -175,10 +175,10 @@ export const Era1NewJeans: React.FC = () => {
             style={{ '--rot': `${d.rot}deg`, '--dur': `${6 + (i % 3) * 1.4}s` } as React.CSSProperties}
           >
             {d.raw ? (
-              <img src={d.src} alt="" className={styles.decoRaw} />
+              <img loading="lazy" decoding="async" src={d.src} alt="" className={styles.decoRaw} />
             ) : (
               <div className={styles.decoPolaroid}>
-                <img src={d.src} alt="" />
+                <img loading="lazy" decoding="async" src={d.src} alt="" />
               </div>
             )}
           </div>
@@ -197,7 +197,7 @@ export const Era1NewJeans: React.FC = () => {
               style={{ backgroundImage: `url(${V1_BG})` }}
             >
               <div className={styles.v1HeaderBlock}>
-                <img
+                <img loading="lazy" decoding="async"
                   src={V1_TITLE}
                   alt="NewJeans.kr"
                   className={styles.v1LogoTitle}
@@ -238,7 +238,7 @@ export const Era1NewJeans: React.FC = () => {
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: 'spring', stiffness: 460, damping: 24 }}
                   >
-                    <img src={svc.icon} alt="" className={styles.v1SvcImg} />
+                    <img loading="lazy" decoding="async" src={svc.icon} alt="" className={styles.v1SvcImg} />
                     <span className={styles.v1GelPill}>{svc.label}</span>
                   </motion.a>
                 ))}
@@ -250,7 +250,7 @@ export const Era1NewJeans: React.FC = () => {
             </div>
 
             {/* Real transparent-center molded silver 3D phone overlay */}
-            <img src={V1_PC_PHONE} alt="" aria-hidden="true" className={styles.v1PhoneShell} />
+            <img loading="lazy" decoding="async" src={V1_PC_PHONE} alt="" aria-hidden="true" className={styles.v1PhoneShell} />
           </div>
 
           <p className={styles.heroFootnote}>
@@ -301,7 +301,6 @@ export const Era1NewJeans: React.FC = () => {
                     i,
                   )
                 }
-                aria-label={`Play ${clip.label} with sound`}
               >
                 <span className={styles.debutBezel}>
                   <AutoVideo src={clip.src} label={clip.label} className={styles.debutVideo} />
@@ -322,10 +321,9 @@ export const Era1NewJeans: React.FC = () => {
                 className={`taped-print ${styles.debutPrint}`}
                 style={{ '--rot': `${idx % 2 === 0 ? -3 : 3}deg` } as React.CSSProperties}
                 onClick={() => open(autumnGallery[idx], autumnGallery, idx)}
-                aria-label={`Inspect photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" className={styles.debutPrintImg} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`Inspect photo from ${p.date}`} className={styles.debutPrintImg} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}
@@ -371,7 +369,6 @@ export const Era1NewJeans: React.FC = () => {
                   type="button"
                   className={styles.limeBtnSm}
                   onClick={() => flipCard(-1)}
-                  aria-label="Previous ID card design"
                 >
                   <ChevronLeft size={18} />
                   <span>Prev</span>
@@ -383,7 +380,6 @@ export const Era1NewJeans: React.FC = () => {
                   type="button"
                   className={styles.limeBtnSm}
                   onClick={() => flipCard(1)}
-                  aria-label="Next ID card design"
                 >
                   <span>Next</span>
                   <ChevronRight size={18} />
@@ -405,7 +401,7 @@ export const Era1NewJeans: React.FC = () => {
             <div className={styles.monitorFrame}>
               <div className={styles.monitorTop}>
                 <span>KIOSK MONITOR // ID-PRINT-2022</span>
-                <img src={byName('v1', 'printing-icon.png')} alt="" className={styles.printingBadge} />
+                <img loading="lazy" decoding="async" src={byName('v1', 'printing-icon.png')} alt="" className={styles.printingBadge} />
               </div>
               <div className={styles.monitorViewport}>
                 <AnimatePresence mode="wait">
@@ -425,9 +421,8 @@ export const Era1NewJeans: React.FC = () => {
                         source: 'newjeans.kr (v1)',
                       })
                     }
-                    aria-label={`Expand ${currentMember.label} ID card edition ${cardIdx + 1}`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={currentCardUrl}
                       alt={`${currentMember.label} club ID card design ${cardIdx + 1}`}
                       className={styles.idCardImg}
@@ -507,7 +502,7 @@ export const Era1NewJeans: React.FC = () => {
                   <i>●</i>
                   <span>{logo.label}</span>
                 </span>
-                <img src={logo.src} alt={logo.label} className={styles.logoLoopImg} loading="lazy" />
+                <img decoding="async" src={logo.src} alt={logo.label} className={styles.logoLoopImg} loading="lazy" />
               </motion.button>
             ))}
           </div>
@@ -520,7 +515,7 @@ export const Era1NewJeans: React.FC = () => {
               {[...IG_LOGOS, ...MOVING_LOGOS.slice(5).map((m) => m.src), ...IG_LOGOS, ...MOVING_LOGOS.slice(5).map((m) => m.src)].map(
                 (src, i) => (
                   <div key={i} className={styles.neonCell}>
-                    <img src={src} alt="" loading="lazy" />
+                    <img decoding="async" src={src} alt="" loading="lazy" />
                   </div>
                 ),
               )}
@@ -560,10 +555,10 @@ export const Era1NewJeans: React.FC = () => {
 
                   <div className={styles.sleeveStack}>
                     {thirdUrl && (
-                      <img src={thirdUrl} alt="" aria-hidden="true" className={styles.sleeveBack2} />
+                      <img loading="lazy" decoding="async" src={thirdUrl} alt="" aria-hidden="true" className={styles.sleeveBack2} />
                     )}
                     {nextUrl && (
-                      <img src={nextUrl} alt="" aria-hidden="true" className={styles.sleeveBack1} />
+                      <img loading="lazy" decoding="async" src={nextUrl} alt="" aria-hidden="true" className={styles.sleeveBack1} />
                     )}
                     <motion.button
                       key={`${pile.id}-${offset}`}
@@ -577,7 +572,7 @@ export const Era1NewJeans: React.FC = () => {
                       onClick={() => cyclePile(pIdx, pile.sleeves.length)}
                       aria-label={`Next fan sleeve for ${pile.title}`}
                     >
-                      <img src={topUrl} alt={`${pile.title} fan sleeve`} className={styles.sleeveTopImg} />
+                      <img loading="lazy" decoding="async" src={topUrl} alt={`${pile.title} fan sleeve`} className={styles.sleeveTopImg} />
                     </motion.button>
                   </div>
 
@@ -643,7 +638,7 @@ export const Era1NewJeans: React.FC = () => {
               }
             >
               <span className={styles.pin} aria-hidden="true" />
-              <img
+              <img decoding="async"
                 src={byName('hooyounghoo', 'hurt_spread.jpg')}
                 alt="Hurt editorial zine spread"
                 className={styles.zineImg}
@@ -670,7 +665,7 @@ export const Era1NewJeans: React.FC = () => {
                   aria-label={`Inspect odd-hyphen poster ${idx + 1}`}
                 >
                   <span className={styles.pin} aria-hidden="true" />
-                  <img src={url} alt="" loading="lazy" />
+                  <img decoding="async" src={url} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -734,10 +729,10 @@ export const Era1NewJeans: React.FC = () => {
 
                 {/* Authentic transparent heart-collage member cutouts + orbiting portraits */}
                 <div className={styles.heartCluster}>
-                  <img src={COOKIE_PROFILES[0]} alt="" className={`${styles.cutoutCirc} ${styles.cc1}`} />
-                  <img src={COOKIE_PROFILES[3]} alt="" className={`${styles.cutoutCirc} ${styles.cc3}`} />
-                  <img src={COOKIE_PROFILES[4]} alt="" className={`${styles.cutoutCirc} ${styles.cc5}`} />
-                  <img
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[0]} alt="" className={`${styles.cutoutCirc} ${styles.cc1}`} />
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[3]} alt="" className={`${styles.cutoutCirc} ${styles.cc3}`} />
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[4]} alt="" className={`${styles.cutoutCirc} ${styles.cc5}`} />
+                  <img loading="lazy" decoding="async"
                     src={V1_PHONING_COLLAGE}
                     alt="NewJeans 2022 Phoning heart collage"
                     className={styles.phoningCollageHero}
@@ -809,7 +804,7 @@ export const Era1NewJeans: React.FC = () => {
                 <div className={styles.dockTier}>
                   <div className={styles.dockShelfSub}>
                     <a href="#e1" className={styles.dockLinkTile}>
-                      <img src={byName('v1', 'android-icon-192x192.png')} alt="" />
+                      <img loading="lazy" decoding="async" src={byName('v1', 'android-icon-192x192.png')} alt="" />
                       <span>newjeans.kr</span>
                     </a>
                     <span className={styles.clickSpeech}>Click!</span>
@@ -822,7 +817,7 @@ export const Era1NewJeans: React.FC = () => {
             <div className={styles.chatDevice}>
               <div className={styles.chatHeader}>
                 <div className={styles.chatBrand}>
-                  <img src={PHONING_BADGE_P} alt="" className={styles.chatLogoIcon} />
+                  <img loading="lazy" decoding="async" src={PHONING_BADGE_P} alt="" className={styles.chatLogoIcon} />
                   <span className={styles.chatLogoWord}>PHONING</span>
                 </div>
                 <span className={styles.chatOnline}>
@@ -841,7 +836,7 @@ export const Era1NewJeans: React.FC = () => {
                         </div>
                         <p>{msg.text}</p>
                       </div>
-                      <img src={msg.sticker} alt={`${msg.sender} sticker`} className={styles.chatSticker} loading="lazy" />
+                      <img decoding="async" src={msg.sticker} alt={`${msg.sender} sticker`} className={styles.chatSticker} loading="lazy" />
                     </div>
                   ))}
 
@@ -854,7 +849,7 @@ export const Era1NewJeans: React.FC = () => {
                         className={styles.phoningPhotoBtn}
                         onClick={() => open(autumnGallery[idx], autumnGallery, idx)}
                       >
-                        <img src={p.src} alt="" loading="lazy" />
+                        <img decoding="async" src={p.src} alt="" loading="lazy" />
                       </button>
                     ))}
                   </div>
@@ -865,7 +860,7 @@ export const Era1NewJeans: React.FC = () => {
                     <p className={styles.callsIntro}>Autumn 2022 Live Calls · Phoning Archive</p>
                     <div className={styles.callsAvatars}>
                       {COOKIE_PROFILES.map((src, i) => (
-                        <img key={src} src={src} alt={ID_MEMBERS[i]?.label || ''} className={styles.callAv} />
+                        <img loading="lazy" decoding="async" key={src} src={src} alt={ID_MEMBERS[i]?.label || ''} className={styles.callAv} />
                       ))}
                     </div>
                     <p className={styles.callsSub}>
@@ -903,9 +898,8 @@ export const Era1NewJeans: React.FC = () => {
                     type="button"
                     className={`taped-print ${styles.rollPrint}`}
                     onClick={() => open(autumnGallery[origIdx], autumnGallery, origIdx)}
-                    aria-label={`View autumn 2022 photo from ${p.date}`}
                   >
-                    <img src={p.src} alt="" className={styles.rollImg} loading="lazy" />
+                    <img decoding="async" src={p.src} alt={`View autumn 2022 photo from ${p.date}`} className={styles.rollImg} loading="lazy" />
                     <span className="camera-date">{p.stamp}</span>
                   </button>
                 );

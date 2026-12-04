@@ -128,6 +128,13 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, color 0.2s;
+}
+
+.v1SpeakerBtn:hover {
+  transform: scale(1.12);
+  background: #101a6b;
+  color: #fff;
 }
 
 .v1ServiceGrid {
@@ -396,7 +403,11 @@
   background: rgba(255, 255, 255, 0.86);
   color: #101a6b;
   border: 1.5px solid rgba(16, 26, 107, 0.28);
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memberPill:hover {
+  transform: translateY(-3px);
 }
 
 .memberPillOn {
@@ -516,14 +527,15 @@
 
 .expandHint {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  left: 50%;
+  bottom: -18px;
+  translate: -50% 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(16, 26, 107, 0.82);
+  background: rgba(16, 26, 107, 0.92);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -544,6 +556,14 @@
   background: transparent;
   cursor: pointer;
   padding: 0;
+  position: relative;
+}
+
+/* 44px hit area around the 16px visual dot */
+.dotBtn::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
 }
 
 .dotBtnActive {

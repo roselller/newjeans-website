@@ -109,12 +109,12 @@ export const Era3GetUp: React.FC = () => {
         aria-label="Era 3 — Get Up candy iPhone hero"
       >
         {/* Ambient jellies, stars, hearts floating around hero */}
-        <img src={JELLIES[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd1} float-gentle`} />
-        <img src={STARS[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd2} float-gentle`} />
-        <img src={HEARTS_BG[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd3} float-gentle`} />
-        <img src={JELLIES[2]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd4} float-gentle`} />
-        <img src={STARS[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd5} float-gentle`} />
-        <img src={HEARTS_BG[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd6} float-gentle`} />
+        <img loading="lazy" decoding="async" src={JELLIES[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd1} float-gentle`} />
+        <img loading="lazy" decoding="async" src={STARS[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd2} float-gentle`} />
+        <img loading="lazy" decoding="async" src={HEARTS_BG[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd3} float-gentle`} />
+        <img loading="lazy" decoding="async" src={JELLIES[2]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd4} float-gentle`} />
+        <img loading="lazy" decoding="async" src={STARS[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd5} float-gentle`} />
+        <img loading="lazy" decoding="async" src={HEARTS_BG[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd6} float-gentle`} />
 
         <div className={`container ${styles.heroStage}`}>
           <div className={styles.heroTopHeader}>
@@ -193,7 +193,7 @@ export const Era3GetUp: React.FC = () => {
               }
               aria-label="Inspect Powerpuff Girls × NewJeans official story banner"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'story_banner_')}
                 alt="Official Powerpuff Girls × NewJeans five-member group artwork with bunny"
                 className={styles.panelCover}
@@ -216,7 +216,7 @@ export const Era3GetUp: React.FC = () => {
               }
               aria-label="Inspect Powerpuff Girls LINE FRIENDS pop-up artwork"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'F8m29S4a8AE-UsL.jpg')}
                 alt="Powerpuff Girls × NewJeans rainbow heart visual"
                 className={styles.panelContain}
@@ -240,7 +240,7 @@ export const Era3GetUp: React.FC = () => {
               }
               aria-label="Inspect Powerpuff Girls × NewJeans official collab lockup"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'collabo_02.png')}
                 alt="The Powerpuff Girls × NewJeans official collab logo"
                 className={styles.collabLockup}
@@ -248,7 +248,7 @@ export const Era3GetUp: React.FC = () => {
               />
               <div className={styles.collabStickers} aria-hidden="true">
                 {PPG_STICKERS_V1.slice(0, 4).map((src, i) => (
-                  <img
+                  <img decoding="async"
                     key={src}
                     src={src}
                     alt=""
@@ -276,13 +276,13 @@ export const Era3GetUp: React.FC = () => {
               }
               aria-label="Inspect Get Up 2nd EP Powerpuff Girls hero artwork"
             >
-              <img
+              <img decoding="async"
                 src={byName('shop1', 'NJ_D2C_Design_Draft-06.png')}
                 alt="Official Powerpuff Girls characters and stars framing Get Up"
                 className={styles.shopCharsLayer}
                 loading="lazy"
               />
-              <img
+              <img decoding="async"
                 src={byName('shop1', 'NJ_D2C_Design_Draft-04')}
                 alt="New JEANS Get Up heart cutout logo"
                 className={styles.shopLogoLayer}
@@ -298,7 +298,7 @@ export const Era3GetUp: React.FC = () => {
               <div className={`marquee-track ${styles.ribbonTrack}`} style={{ '--mq-dur': '36s' } as React.CSSProperties}>
                 {[...PPG_STICKERS_V1, ...PPG_CLOTH, ...PPG_STICKERS_V2, ...PPG_STICKERS_V1].map(
                   (src, idx) => (
-                    <img key={idx} src={src} alt="" className={styles.ribbonSticker} loading="lazy" />
+                    <img decoding="async" key={idx} src={src} alt="" className={styles.ribbonSticker} loading="lazy" />
                   ),
                 )}
               </div>
@@ -323,7 +323,7 @@ export const Era3GetUp: React.FC = () => {
                   })
                 }
               >
-                <img src={doll.src} alt={`${doll.name} official PPG doll`} loading="lazy" />
+                <img decoding="async" src={doll.src} alt={`${doll.name} official PPG doll`} loading="lazy" />
                 <span>{doll.name}</span>
               </motion.button>
             ))}
@@ -350,7 +350,7 @@ export const Era3GetUp: React.FC = () => {
             className={styles.arcadeMascot}
           />
           <div className={styles.arcadeTop}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('spotify', 'bunnyland-4097793d.png')}
               alt="Bunnyland logo"
               className={styles.bunnylandLogo}
@@ -388,14 +388,14 @@ export const Era3GetUp: React.FC = () => {
                     transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                   >
                     <span className={styles.flipFront}>
-                      <img src={CARD_BACK} alt="Bunnyland card back" className={styles.cardBackBg} />
+                      <img loading="lazy" decoding="async" src={CARD_BACK} alt="Bunnyland card back" className={styles.cardBackBg} />
                       <span className={styles.cardBackArt} aria-hidden="true">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={byName('spotify', 'bunny-2dab377f.png')}
                           alt=""
                           className={styles.cardBackBunny}
                         />
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={byName('spotify', 'pixel-heart-e0bbbcdf.png')}
                           alt=""
                           className={styles.cardBackHeart}
@@ -404,7 +404,7 @@ export const Era3GetUp: React.FC = () => {
                       </span>
                     </span>
                     <span className={styles.flipBack}>
-                      <img src={card.src} alt={`${card.name} Bunnyland card`} />
+                      <img loading="lazy" decoding="async" src={card.src} alt={`${card.name} Bunnyland card`} />
                       <span className={styles.flipName}>{card.name.toUpperCase()}</span>
                     </span>
                   </motion.span>
@@ -419,7 +419,7 @@ export const Era3GetUp: React.FC = () => {
       <section className={styles.asapSec} aria-label="ASAP and bunini summer 2023 gallery">
         <div className="container">
           <div className={`${styles.asapHead} sd-reveal`}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('lfBunini', 'ip_bunini_name.d6e861e3afdf2fa82b75.png')}
               alt="bunini"
               className={styles.buniniTitle}
@@ -487,7 +487,7 @@ export const Era3GetUp: React.FC = () => {
                 }
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={plush.src} alt={plush.name} loading="lazy" />
+                <img decoding="async" src={plush.src} alt={plush.name} loading="lazy" />
                 <span className={styles.plushCap}>{plush.name}</span>
               </button>
             ))}
@@ -513,7 +513,7 @@ export const Era3GetUp: React.FC = () => {
                     }
                     aria-label={`Inspect ASAP film still ${(i % FILM_STILLS.length) + 1}`}
                   >
-                    <img src={src} alt="" loading="lazy" />
+                    <img decoding="async" src={src} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
@@ -540,10 +540,9 @@ export const Era3GetUp: React.FC = () => {
                 className={`taped-print ${styles.summerPrint}`}
                 style={{ transform: `rotate(${idx % 2 === 0 ? -2.5 : 2.5}deg)` }}
                 onClick={() => open(summerGallery[idx], summerGallery, idx)}
-                aria-label={`View summer 2023 photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" className={styles.summerPrintImg} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`View summer 2023 photo from ${p.date}`} className={styles.summerPrintImg} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}

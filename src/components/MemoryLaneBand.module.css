@@ -1,6 +1,6 @@
 .band {
   position: relative;
-  height: 1700px;
+  height: 1250px;
   background: #09090f;
 }
 
@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   height: min(880px, 100svh);
+  container-type: inline-size;
   overflow: hidden;
   background: #09090f;
 }

@@ -72,14 +72,14 @@ export const Summer2026Section: React.FC = () => {
       aria-label="Summer of NewJeans — 2026"
     >
       <div className={styles.cloudWash} aria-hidden="true" />
-      <img
+      <img loading="lazy" decoding="async"
         src={PINK_CLOUD_GIF}
         alt=""
         aria-hidden="true"
         className={`${styles.floatCloud} ${styles.cloudTR} float-gentle`}
         style={{ '--dur': '7.4s', '--rot': '5deg' } as React.CSSProperties}
       />
-      <img
+      <img loading="lazy" decoding="async"
         src={BLUE_CLOUD_GIF}
         alt=""
         aria-hidden="true"
@@ -112,7 +112,6 @@ export const Summer2026Section: React.FC = () => {
                   whileHover={{ y: -8, rotate: 0, scale: 1.02 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                   onClick={() => open(filmGallery[idx], filmGallery, idx)}
-                  aria-label={`Play ${film.title} with sound`}
                 >
                   <span className={styles.filmFrame}>
                     <AutoVideo src={film.src} label={film.title} className={styles.filmVid} />
@@ -140,10 +139,9 @@ export const Summer2026Section: React.FC = () => {
                         source: tuckedPhoto.acct,
                       })
                     }
-                    aria-label={`Inspect July 2026 photo from ${tuckedPhoto.date}`}
                   >
                     <span className="taped-print-tape" aria-hidden="true" />
-                    <img src={tuckedPhoto.src} alt="" loading="lazy" />
+                    <img decoding="async" src={tuckedPhoto.src} alt={`Inspect July 2026 photo from ${tuckedPhoto.date}`} loading="lazy" />
                     <span className="camera-date">{tuckedPhoto.stamp}</span>
                   </button>
                 )}
@@ -163,10 +161,9 @@ export const Summer2026Section: React.FC = () => {
                 className={`taped-print ${styles.restPrint}`}
                 style={{ transform: `rotate(${idx % 2 === 0 ? -2.2 : 2.2}deg)` }}
                 onClick={() => open(otherGallery[idx], otherGallery, idx)}
-                aria-label={`Inspect 2026 feed photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt={`Inspect 2026 feed photo from ${p.date}`} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}
@@ -184,7 +181,6 @@ export const Summer2026Section: React.FC = () => {
                   source: '@NewJeans_ADOR',
                 })
               }
-              aria-label="Play October 28, 2026 official clip with sound"
             >
               <span className={styles.filmFrame}>
                 <AutoVideo

@@ -145,7 +145,7 @@ export const Era4HowSweet: React.FC = () => {
       <section className={styles.hero} aria-label="Era 4 — How Sweet bubble-letter wall">
         {/* Giant edge-to-edge rainbow NEWJEANS bubble-letter artwork (main-bg-text (1).png) */}
         <div className={styles.rainbowWall} aria-hidden="true">
-          <img src={RAINBOW_BUBBLE_ART} alt="" className={styles.rainbowArtImg} />
+          <img loading="lazy" decoding="async" src={RAINBOW_BUBBLE_ART} alt="" className={styles.rainbowArtImg} />
         </div>
 
         {/* Subtle wheat-pasted v1c3 cyber-doodle poster & Bubble Gum wordmark in lower black margins */}
@@ -186,7 +186,7 @@ export const Era4HowSweet: React.FC = () => {
 
               {/* White pill music bar matching Screenshot 3 */}
               <div className={styles.v4MusicPill}>
-                <img src={currentSong.cover} alt="" className={styles.v4PillCover} />
+                <img loading="lazy" decoding="async" src={currentSong.cover} alt="" className={styles.v4PillCover} />
                 <div className={styles.v4PillText}>
                   <strong>{currentSong.title}</strong>
                   <span>{currentSong.sub}</span>
@@ -204,7 +204,7 @@ export const Era4HowSweet: React.FC = () => {
                     aria-label={songPlaying ? 'Pause instrumental' : 'Play instrumental'}
                     aria-pressed={songPlaying}
                   >
-                    <img src={songPlaying ? V4_BTN_PAUSE : V4_BTN_PLAY} alt="" />
+                    <img loading="lazy" decoding="async" src={songPlaying ? V4_BTN_PAUSE : V4_BTN_PLAY} alt="" />
                   </button>
                   <button
                     type="button"
@@ -212,7 +212,7 @@ export const Era4HowSweet: React.FC = () => {
                     onClick={() => switchSong(1)}
                     aria-label="Next instrumental"
                   >
-                    <img src={V4_BTN_NEXT} alt="" />
+                    <img loading="lazy" decoding="async" src={V4_BTN_NEXT} alt="" />
                   </button>
                 </div>
               </div>
@@ -231,7 +231,7 @@ export const Era4HowSweet: React.FC = () => {
                 </button>
 
                 <article className={styles.v4AlbumCard}>
-                  <img src={activeCard.img} alt={activeCard.title} className={styles.v4CardPhoto} />
+                  <img loading="lazy" decoding="async" src={activeCard.img} alt={activeCard.title} className={styles.v4CardPhoto} />
                   <div className={styles.v4CardBody}>
                     <span className={styles.v4CardEyebrow}>{activeCard.eyebrow}</span>
                     <h3 className={styles.v4CardTitle}>{activeCard.title}</h3>
@@ -257,7 +257,7 @@ export const Era4HowSweet: React.FC = () => {
                   onClick={() => selectHeroCard(0)}
                   aria-label="Select How Sweet card"
                 >
-                  <img src={V4_ICON_1} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_ICON_1} alt="" />
                 </button>
                 <button
                   type="button"
@@ -265,23 +265,23 @@ export const Era4HowSweet: React.FC = () => {
                   onClick={() => selectHeroCard(2)}
                   aria-label="Select Supernatural card"
                 >
-                  <img src={V4_ICON_2} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_ICON_2} alt="" />
                 </button>
                 <a
                   href="#v4-runway"
                   className={styles.v4DockIcon}
                   aria-label="Jump to Runway player"
                 >
-                  <img src={V4_ICON_3} alt="" />
-                  <img src={V4_BADGE} alt="Go!" className={styles.v4GoBadge} />
+                  <img loading="lazy" decoding="async" src={V4_ICON_3} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_BADGE} alt="Go!" className={styles.v4GoBadge} />
                 </a>
               </div>
 
               {/* Authentic grey footer with NewJeans.kr white button (app-bottom.png) */}
-              <img src={V4_APP_BOTTOM} alt="" className={styles.v4AppBottom} />
+              <img loading="lazy" decoding="async" src={V4_APP_BOTTOM} alt="" className={styles.v4AppBottom} />
             </div>
 
-            <img src={V4_MOCKUP} alt="" aria-hidden="true" className={styles.v4PhoneShell} />
+            <img loading="lazy" decoding="async" src={V4_MOCKUP} alt="" aria-hidden="true" className={styles.v4PhoneShell} />
           </div>
         </div>
       </section>
@@ -313,14 +313,14 @@ export const Era4HowSweet: React.FC = () => {
                   })
                 }
               >
-                <img src={src} alt={`2024 Season's Greetings photo ${i + 1}`} loading="lazy" />
+                <img decoding="async" src={src} alt={`2024 Season's Greetings photo ${i + 1}`} loading="lazy" />
               </button>
             ))}
           </div>
 
           <div className={styles.miigoBand}>
             {MIIGO_STICKERS.map((src, i) => (
-              <img
+              <img decoding="async"
                 key={src}
                 src={src}
                 alt={`Miigo illustration ${i + 1}`}
@@ -426,7 +426,7 @@ export const Era4HowSweet: React.FC = () => {
                 </div>
 
                 <div className={styles.playerDeck}>
-                  <img src={currentSong.cover} alt="" className={styles.deckCover} />
+                  <img loading="lazy" decoding="async" src={currentSong.cover} alt="" className={styles.deckCover} />
                   <div className={styles.deckInfo}>
                     <strong>{currentSong.title} (Inst.)</strong>
                     <span>{currentSong.date}</span>
@@ -502,7 +502,7 @@ export const Era4HowSweet: React.FC = () => {
                   aria-pressed={active}
                 >
                   <span className={styles.keyringHole} aria-hidden="true" />
-                  <img src={kr.img} alt="" className={styles.keyringImg} />
+                  <img loading="lazy" decoding="async" src={kr.img} alt="" className={styles.keyringImg} />
                   <span className={styles.keyringName}>{kr.member}</span>
                   <span className={styles.keyringStatus}>
                     <Volume2 size={14} /> {active ? 'PLAYING…' : `VOICE ${kr.tag}`}
@@ -565,7 +565,7 @@ export const Era4HowSweet: React.FC = () => {
                   })
                 }
               >
-                <img src={src} alt={`How Sweet street poster ${i + 1}`} loading="lazy" />
+                <img decoding="async" src={src} alt={`How Sweet street poster ${i + 1}`} loading="lazy" />
               </button>
             ))}
 
@@ -577,7 +577,7 @@ export const Era4HowSweet: React.FC = () => {
                 style={{ '--rot': `${i % 2 === 0 ? 3 : -3}deg` } as React.CSSProperties}
                 onClick={() => open(springGallery[i + 3], springGallery, i + 3)}
               >
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt="" loading="lazy" />
                 <span className={styles.markerDate}>{p.date}</span>
               </button>
             ))}
@@ -597,7 +597,7 @@ export const Era4HowSweet: React.FC = () => {
                   })
                 }
               >
-                <img src={src} alt="" loading="lazy" />
+                <img decoding="async" src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>
@@ -636,7 +636,7 @@ export const Era4HowSweet: React.FC = () => {
                 aria-label={`Preview wallpaper pattern ${i + 1}`}
                 aria-pressed={i === activePattern}
               >
-                <img src={src} alt="" loading="lazy" />
+                <img decoding="async" src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>

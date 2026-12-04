@@ -1,111 +1,11 @@
-@font-face {
-  font-family: 'NJ SF Pro';
-  src: url('/media/fonts/SFPRODISPLAYREGULAR.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NJ SF Pro';
-  src: url('/media/fonts/SFPRODISPLAYMEDIUM.otf') format('opentype');
-  font-weight: 500 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NJ SF Pro';
-  src: url('/media/fonts/SFPRODISPLAYBOLD.otf') format('opentype');
-  font-weight: 700 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NJ Noto KR';
-  src: url('/media/fonts/noto-sans-kr-v36-korean_latin-regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NJ Noto KR';
-  src: url('/media/fonts/noto-sans-kr-v36-korean_latin-500.otf') format('opentype');
-  font-weight: 500 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'NJ SF Pro',
-    'Apple SD Gothic Neo', 'NJ Noto KR', 'Noto Sans KR', 'Helvetica Neue', sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Host Grotesk',
+    'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Helvetica Neue', sans-serif;
   --font-osd: 'VT323', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: 'Caveat', cursive;
   --nav-height: 0px;
-  --rail-width: 214px;
+  --rail-width: 0px;
   --max-w: 1180px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
-  background: #09090f;
-  color: #f5f5f7;
-  font-family: var(--font-ui);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  margin: 0;
-  background: #09090f;
-  overflow-x: clip;
-}
-
-main {
-  padding-right: var(--rail-width);
-  min-width: 0;
-}
-
-img,
-video {
-  max-width: 100%;
-  display: block;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-}
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid #2b66ff;
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .osd {
@@ -297,7 +197,7 @@ a {
   font-family: var(--font-osd);
   font-size: 16px;
   line-height: 1;
-  color: #dc3f14;
+  color: #c2380f;
   text-align: right;
   letter-spacing: 0.06em;
 }
@@ -314,23 +214,6 @@ a {
 }
 .hide-scrollbar {
   scrollbar-width: none;
-}
-
-@media (max-width: 960px) {
-  :root {
-    --rail-width: 0px;
-    --nav-height: 102px;
-  }
-
-  main {
-    padding-right: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --nav-height: 92px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

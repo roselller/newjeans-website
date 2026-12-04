@@ -60,7 +60,7 @@ export const IntroSection: React.FC = () => {
 
   return (
     <section id="top" className={styles.hero} aria-label="Intro — Tape 00">
-      <img
+      <img loading="lazy" decoding="async"
         src="/media/lane/memory-lane-mural.webp"
         alt=""
         aria-hidden="true"
@@ -82,7 +82,7 @@ export const IntroSection: React.FC = () => {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.osdBadge}>
-          <img src={BUNNY_AVATAR} alt="" className={styles.avatar} />
+          <img loading="lazy" decoding="async" src={BUNNY_AVATAR} alt="" className={styles.avatar} />
           <span className={`osd ${styles.osdText}`}>PLAY ▶ TAPE 00 · REWIND TO 2022.07.22</span>
         </div>
 
@@ -179,7 +179,7 @@ export const IntroSection: React.FC = () => {
               aria-label={`View ${m.name} portrait`}
             >
               <span className="taped-print-tape" aria-hidden="true" />
-              <img src={m.src} alt={m.name} className={styles.memberImg} />
+              <img loading="lazy" decoding="async" src={m.src} alt={m.name} className={styles.memberImg} />
               <span className={`osd ${styles.memberCap}`}>{m.name.toUpperCase()}</span>
             </motion.button>
           ))}

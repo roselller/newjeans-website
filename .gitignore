@@ -16,3 +16,6 @@ test-results/
 @newjeansfonts/
 newjeans_twt/
 newjeans_ador/
+.astro/
+.shots/
+.jury/

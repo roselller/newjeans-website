@@ -1,0 +1,211 @@
+---
+import { CHAPTERS } from '@/data/site';
+---
+<header class="chrome" transition:persist="chrome">
+  <a class="patch" href="/" aria-label="New Jeans Down memory lane, home">
+    <span class="patch__top">NEW JEANS</span>
+    <span class="patch__bot">Down memory lane</span>
+  </a>
+  <button type="button" class="wardrobe-btn" data-wardrobe-open aria-haspopup="dialog" aria-controls="wardrobe">
+    <span class="wardrobe-btn__roll" aria-hidden="true"><span>Wardrobe</span><span>Wardrobe</span></span>
+    <span class="sr-only">Wardrobe, open the chapter menu</span>
+    <span class="wardrobe-btn__count" aria-hidden="true">{CHAPTERS.length}</span>
+  </button>
+</header>
+
+<dialog id="wardrobe" class="wardrobe" aria-label="Wardrobe, all chapters" transition:persist="wardrobe">
+  <div class="wardrobe__head">
+    <p class="wardrobe__eyebrow">Wardrobe</p>
+    <button type="button" class="wardrobe__close" data-wardrobe-close>Close<span class="sr-only"> the chapter menu</span></button>
+  </div>
+  <ol class="wardrobe__list">
+    {CHAPTERS.map((c, i) => (
+      <li>
+        <a href={c.href} data-chapter={c.href} style={`--era:${c.color}`}>
+          <span class="wardrobe__no">{String(i + 1).padStart(2, '0')}</span>
+          <span class="wardrobe__title" style={`font-family:${c.font}`}>{c.title}</span>
+          <span class="wardrobe__meta">{c.date}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="wardrobe__note">Fan-made tribute. Not affiliated with ADOR, HYBE or NewJeans.</p>
+</dialog>
+
+<div class="corner corner--readout" transition:persist="readout" aria-hidden="true">
+  <span data-readout-date>2022.07</span>
+  <span class="corner__sep"></span>
+  <span>wash <span data-readout-wash>0</span>%</span>
+</div>
+
+<button type="button" class="corner corner--sound" data-sound aria-pressed="false" transition:persist="sound">
+  <span class="corner__dot" aria-hidden="true"></span>
+  <span data-sound-label>Sound off</span>
+</button>
+
+<div class="stitch" aria-hidden="true"><span></span></div>
+
+<script>
+  import { audioState, play, stop } from '@/stores/audio';
+
+  const dlg = document.getElementById('wardrobe') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-wardrobe-open]');
+
+  const closeMenu = () => { if (dlg?.open) dlg.close(); };
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-wardrobe-open]')) {
+      dlg?.showModal();
+      openBtn?.setAttribute('aria-expanded', 'true');
+    } else if (t.closest('[data-wardrobe-close]')) {
+      closeMenu();
+    } else if (t.closest('#wardrobe a')) {
+      closeMenu();
+    } else if (t === dlg) {
+      closeMenu();
+    }
+  });
+  dlg?.addEventListener('close', () => {
+    openBtn?.setAttribute('aria-expanded', 'false');
+    openBtn?.focus();
+  });
+  document.addEventListener('astro:before-preparation', closeMenu);
+
+  // current page indicator
+  const mark = () => {
+    const path = location.pathname.replace(/\/?$/, '/');
+    document.querySelectorAll<HTMLAnchorElement>('#wardrobe a[data-chapter]').forEach((a) => {
+      const on = a.dataset.chapter === path;
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  mark();
+  document.addEventListener('astro:page-load', mark);
+
+  // corner sound toggle: opt-in, shared with every island through the audio store
+  const snd = document.querySelector<HTMLButtonElement>('[data-sound]');
+  const lbl = document.querySelector<HTMLElement>('[data-sound-label]');
+  audioState.subscribe((s) => {
+    snd?.setAttribute('aria-pressed', String(s.isPlaying));
+    if (lbl) lbl.textContent = s.isPlaying ? 'Sound on' : 'Sound off';
+  });
+  snd?.addEventListener('click', () => {
+    if (audioState.get().isPlaying) stop();
+    else play('ambient', '/media/audio/newjeans-kr-3-bgm-1.mp3', { loop: true, label: 'Ambient loop', volume: 0.5 });
+  });
+</script>
+
+<style is:global>
+  .chrome {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--z-chrome); pointer-events: none;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: var(--gutter);
+  }
+  .chrome > * { pointer-events: auto; }
+  .chrome, .corner { transition: transform 0.7s var(--ease-out), opacity 0.5s; }
+  html[data-chrome='hide'] .chrome:not(:focus-within) { transform: translateY(-140%); }
+  html[data-chrome='hide'] .corner:not(:focus-visible) { transform: translateY(220%); }
+  html[data-chrome='hide'] .corner--sound:hover { transform: translateY(220%); }
+
+  /* The leather patch: solid, so it reads on any ground and any era world */
+  .patch {
+    position: relative; display: grid; gap: 1px; padding: 0.55rem 1rem 0.5rem;
+    background: var(--c-patch); color: #f2f4f8; text-decoration: none;
+    border-radius: var(--radius); box-shadow: 0 0 0 1px rgb(242 244 248 / 0.18), 0 8px 24px rgb(5 10 24 / 0.35);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .patch::before { content: ''; position: absolute; inset: 4px; border: 1px dashed var(--c-accent); border-radius: 1px; pointer-events: none; }
+  .patch__top { font-family: var(--f-label); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.14em; line-height: 1; }
+  .patch__bot { font-family: var(--f-label); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.86; line-height: 1.1; }
+  .patch:hover { transform: translateY(-2px) rotate(-1deg); }
+  .patch:active { transform: translateY(0) scale(0.98); }
+
+  .wardrobe-btn {
+    display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0 1rem;
+    background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius);
+    font-family: var(--f-label); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.16em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgb(5 10 24 / 0.25);
+    transition: transform 0.5s var(--ease-out), background-color 0.3s;
+  }
+  .wardrobe-btn__roll { display: block; height: 1.2em; overflow: clip; line-height: 1.2; }
+  .wardrobe-btn__roll span { display: block; transition: transform 0.5s var(--ease-out); }
+  .wardrobe-btn:hover .wardrobe-btn__roll span { transform: translateY(-100%); }
+  .wardrobe-btn:hover { background: var(--c-accent); }
+  .wardrobe-btn:active { transform: scale(0.97); }
+  .wardrobe-btn__count {
+    display: grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--c-tag-ink); color: var(--c-tag); font-size: 0.85rem; letter-spacing: 0;
+  }
+
+  /* Corner chips (bottom): solid so they never depend on the ground underneath */
+  .corner {
+    position: fixed; bottom: var(--gutter); z-index: var(--z-chrome);
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 36px; padding: 0 0.85rem;
+    background: var(--c-patch); color: #f2f4f8; border-radius: var(--radius);
+    font-family: var(--f-label); font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1;
+    box-shadow: 0 0 0 1px rgb(242 244 248 / 0.18), 0 8px 24px rgb(5 10 24 / 0.3);
+    font-variant-numeric: tabular-nums;
+  }
+  .corner--readout { left: var(--gutter); pointer-events: none; }
+  .corner--sound { right: var(--gutter); min-height: 44px; transition: transform 0.5s var(--ease-out), background-color 0.3s, color 0.3s; }
+  .corner--sound:hover { background: #f2f4f8; color: var(--c-patch); transform: translateY(-2px); }
+  .corner--sound:active { transform: scale(0.97); }
+  .corner__sep { width: 1px; height: 0.9em; background: rgb(242 244 248 / 0.4); }
+  .corner__dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(242 244 248 / 0.5); }
+  .corner--sound[aria-pressed='true'] .corner__dot { background: var(--c-accent); box-shadow: 0 0 0 4px rgb(232 161 58 / 0.25); }
+
+  /* Stitch progress: a dashed thread down the left edge sews itself as you scroll */
+  .stitch { position: fixed; left: 0; top: 0; bottom: 0; width: 6px; z-index: var(--z-chrome); pointer-events: none; }
+  .stitch span {
+    position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--stitch, 0));
+    background: repeating-linear-gradient(180deg, var(--c-accent) 0 8px, transparent 8px 15px);
+    width: 3px; left: 2px; will-change: transform;
+  }
+
+  /* Wardrobe menu: full-screen dialog (native focus trap and Esc) */
+  .wardrobe {
+    position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: var(--gutter);
+    border: 0; background: var(--c-curtain); color: #f2f4f8; z-index: var(--z-menu);
+    display: none; grid-template-rows: auto 1fr auto; gap: var(--u); overflow: auto;
+  }
+  .wardrobe[open] { display: grid; animation: menu-in 0.6s var(--ease-out); }
+  .wardrobe::backdrop { background: rgb(5 10 24 / 0.7); }
+  @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .wardrobe__head { display: flex; justify-content: space-between; align-items: center; }
+  .wardrobe__eyebrow { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); opacity: 0.9; }
+  .wardrobe__close {
+    min-height: 44px; padding: 0 1.1rem; background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius);
+    font-family: var(--f-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.5s var(--ease-out);
+  }
+  .wardrobe__close:hover { background: var(--c-accent); }
+  .wardrobe__close:active { transform: scale(0.97); }
+  .wardrobe__list { list-style: none; padding: 0; display: grid; align-content: center; }
+  .wardrobe__list li { border-top: 1px solid rgb(242 244 248 / 0.18); }
+  .wardrobe__list li:last-child { border-bottom: 1px solid rgb(242 244 248 / 0.18); }
+  .wardrobe__list a {
+    position: relative; display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: baseline; gap: 1rem;
+    padding: clamp(0.45rem, 1.3vh, 1rem) 0; text-decoration: none; overflow: hidden;
+  }
+  .wardrobe__list a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-top: 3px dashed var(--c-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-out);
+  }
+  .wardrobe__list a:hover::after, .wardrobe__list a:focus-visible::after, .wardrobe__list a[aria-current='page']::after { transform: scaleX(1); }
+  .wardrobe__no { font-family: var(--f-label); letter-spacing: 0.14em; opacity: 0.8; font-size: var(--t-s); }
+  .wardrobe__title { font-size: clamp(2rem, 1rem + 4.2vw, 4.6rem); line-height: 1; color: var(--era); transition: translate 0.6s var(--ease-out); }
+  .wardrobe__list a:hover .wardrobe__title { translate: 1.2rem 0; }
+  .wardrobe__meta { font-family: var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; font-size: var(--t-s); }
+  .wardrobe__note { font-size: var(--t-xs); opacity: 0.8; max-width: 52ch; }
+
+  @media (max-width: 767px) {
+    .chrome { padding: 0.6rem var(--gutter); background: rgb(11 18 34 / 0.9); align-items: center; height: 58px; backdrop-filter: blur(10px); }
+    .patch { padding: 0.35rem 0.8rem 0.3rem; }
+    .patch__top { font-size: 1.05rem; }
+    .patch__bot { display: none; }
+    .wardrobe__list a { grid-template-columns: 2.4rem 1fr; }
+    .wardrobe__meta { grid-column: 2; }
+    .corner { bottom: 0.7rem; }
+  }
+</style>

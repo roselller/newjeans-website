@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+---
+<Base title="This pocket is empty" description="That page does not exist. Head back to the wardrobe." wear={0.3} noindex>
+  <section class="lost">
+    <p class="lost__no" data-reveal="fade" data-intro>Error 404</p>
+    <h1 class="lost__title" data-split="lines" data-intro>This pocket is empty.</h1>
+    <p class="lost__lead" data-reveal="up" data-intro data-delay="0.15">Nothing was ever sewn in here. The wardrobe has eight chapters that do exist.</p>
+    <a class="btn btn--primary" href="/" data-reveal="up" data-intro data-delay="0.25"><span class="btn__roll"><span>Back to the wardrobe</span><span aria-hidden="true">Back to the wardrobe</span></span><span class="btn__arrow" aria-hidden="true">→</span></a>
+    <div class="lost__hole" aria-hidden="true"></div>
+  </section>
+  <SiteFooter slot="footer" />
+</Base>
+
+<style is:global>
+  .lost { position: relative; min-height: 100svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 3); display: grid; align-content: end; gap: calc(var(--u) * 1.6); justify-items: start; overflow: clip; }
+  .lost__no { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); color: var(--c-muted); }
+  .lost__title { font-family: var(--f-label); font-weight: 600; font-size: var(--t-mega); line-height: 0.86; text-transform: uppercase; max-width: 10ch; }
+  .lost__lead { max-width: 40ch; color: var(--c-muted); }
+  /* a torn patch: the fabric is missing here */
+  .lost__hole { position: absolute; right: -4vw; top: 14vh; width: min(46vw, 34rem); aspect-ratio: 1; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%; background: var(--c-curtain); box-shadow: inset 0 0 0 10px rgb(255 255 255 / 0.05), 0 0 0 6px rgb(255 255 255 / 0.1); rotate: -8deg; }
+  .lost__hole::after { content: ''; position: absolute; inset: -22px; border-radius: inherit; border: 4px dashed var(--c-accent); }
+  @media (max-width: 767px) { .lost__hole { opacity: 0.5; top: 9vh; } }
+</style>

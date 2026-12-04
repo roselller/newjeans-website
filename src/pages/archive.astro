@@ -1,0 +1,8 @@
+---
+import ChapterPage from '@/components/ChapterPage.astro';
+import { bySlug } from '@/data/site';
+import { ArchiveSection } from '@/sections/ArchiveSection';
+---
+<ChapterPage chapter={bySlug('archive')}>
+  <ArchiveSection client:load />
+</ChapterPage>

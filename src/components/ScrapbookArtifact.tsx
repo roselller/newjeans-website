@@ -43,7 +43,7 @@ export const ScrapbookArtifact: React.FC<ScrapbookArtifactProps> = ({
           aria-hidden="true"
         />
       )}
-      <img src={src} alt={interactive ? title : ''} className={styles.img} loading="lazy" />
+      <img decoding="async" src={src} alt={interactive ? title : ''} className={styles.img} loading="lazy" />
       {(caption || date) && (
         <span className={styles.meta}>
           {caption && <span className={styles.handNote}>{caption}</span>}
@@ -77,8 +77,8 @@ export const ScrapbookArtifact: React.FC<ScrapbookArtifactProps> = ({
       whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 380, damping: 24 }}
       onClick={() => open({ kind: 'image', src, title, date, source })}
-      aria-label={`Inspect ${title}`}
     >
+      <span className="sr-only">Inspect {title}. </span>
       {inner}
     </motion.button>
   );

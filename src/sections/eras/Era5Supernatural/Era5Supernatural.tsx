@@ -102,7 +102,7 @@ export const Era5Supernatural: React.FC = () => {
                   aria-label={`Inspect ${st.label}`}
                 >
                   <span className={styles.crtGlass}>
-                    <img src={st.src} alt={st.label} loading="lazy" />
+                    <img decoding="async" src={st.src} alt={st.label} loading="lazy" />
                     <span className={styles.crtOsd}>{st.ch}</span>
                   </span>
                   <span className={styles.crtChin}>
@@ -208,7 +208,7 @@ export const Era5Supernatural: React.FC = () => {
                   )
                 }
               >
-                <img src={lp.src} alt={lp.label} loading="lazy" />
+                <img decoding="async" src={lp.src} alt={lp.label} loading="lazy" />
                 <span>{lp.label}</span>
               </button>
             ))}
@@ -252,7 +252,7 @@ export const Era5Supernatural: React.FC = () => {
 
           <div className={styles.muraStickers}>
             {MURAKAMI_STICKERS.map((src, i) => (
-              <img
+              <img decoding="async"
                 key={src}
                 src={src}
                 alt={`Murakami collab sticker ${i + 1}`}
@@ -312,7 +312,7 @@ export const Era5Supernatural: React.FC = () => {
                         })
                       }
                     >
-                      <img src={src} alt={`Bunnies Camp banner ${i + 1}`} loading="lazy" />
+                      <img decoding="async" src={src} alt={`Bunnies Camp banner ${i + 1}`} loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -336,7 +336,7 @@ export const Era5Supernatural: React.FC = () => {
                   })
                 }
               >
-                <img src={src} alt={`Tokyo Dome broadcast still ${i + 1}`} loading="lazy" />
+                <img decoding="async" src={src} alt={`Tokyo Dome broadcast still ${i + 1}`} loading="lazy" />
               </button>
             ))}
           </div>
@@ -357,7 +357,7 @@ export const Era5Supernatural: React.FC = () => {
                       aria-label={`Inspect photo from ${p.date}`}
                     >
                       <span className={styles.vhsHeadBar}>PLAY ▶ {p.stamp}</span>
-                      <img src={p.src} alt="" loading="lazy" />
+                      <img decoding="async" src={p.src} alt="" loading="lazy" />
                     </button>
                   );
                 })}
@@ -387,7 +387,6 @@ export const Era5Supernatural: React.FC = () => {
                   source: '@NewJeans_ADOR',
                 })
               }
-              aria-label="Play 2nd Anniversary clip with sound"
             >
               <AutoVideo
                 src="/media/vid/feed/anniv24.mp4"
@@ -411,7 +410,7 @@ export const Era5Supernatural: React.FC = () => {
         <div className={styles.jpVeil} aria-hidden="true" />
         <div className={`container ${styles.jpInner}`}>
           <div className={styles.jpHeader}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('jp4', 'fclogo.png')}
               alt="NewJeans Japan Official Fanclub"
               className={styles.jpLogo}
@@ -441,7 +440,7 @@ export const Era5Supernatural: React.FC = () => {
                   )
                 }
               >
-                <img src={p.src} alt={`${p.name} newjeans.jp portrait`} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`${p.name} newjeans.jp portrait`} loading="lazy" />
                 <span>{p.name}</span>
               </motion.button>
             ))}

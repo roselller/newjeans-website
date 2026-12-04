@@ -49,7 +49,7 @@ export const DiscographyShelf: React.FC = () => {
       <nav aria-label="Discography shelf" className={`glass-shelf ${styles.nav} hide-scrollbar`}>
         <div className={styles.topBlock}>
           <a href="#top" className={styles.brand}>
-            <img src={BRAND_ICON} alt="" className={styles.brandIcon} />
+            <img loading="lazy" decoding="async" src={BRAND_ICON} alt="" className={styles.brandIcon} />
             <span className={styles.brandText}>
               <span className={styles.brandName}>NewJeans</span>
               <span className={`osd ${styles.brandSub}`}>DISCOGRAPHY · 16</span>
@@ -103,7 +103,7 @@ export const DiscographyShelf: React.FC = () => {
                       transition={{ type: 'spring', stiffness: 440, damping: 24 }}
                     >
                       <span className={styles.spineRidge} aria-hidden="true" />
-                      <img src={track.icon} alt="" className={styles.spineIcon} />
+                      <img loading="lazy" decoding="async" src={track.icon} alt="" className={styles.spineIcon} />
                       <span
                         className={styles.spineTitle}
                         style={{

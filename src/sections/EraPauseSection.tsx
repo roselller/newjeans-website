@@ -59,7 +59,7 @@ export const EraPauseSection: React.FC = () => {
 
             <div className={styles.monoRow} aria-label="Monochrome portraits from newjeans.jp v1">
               {MONO_PORTRAITS.map((m) => (
-                <img
+                <img decoding="async"
                   key={m.name}
                   src={m.src}
                   alt={m.name}
@@ -98,7 +98,7 @@ export const EraPauseSection: React.FC = () => {
                 onClick={() => open(pauseGallery[idx], pauseGallery, idx)}
                 aria-label={`Inspect archived feed photo from ${p.date}`}
               >
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt="" loading="lazy" />
                 <span>{p.date.replace(/-/g, '.')}</span>
               </button>
             ))}
@@ -129,7 +129,6 @@ export const EraPauseSection: React.FC = () => {
                     i,
                   )
                 }
-                aria-label={`Play ${clip.label} with audio`}
               >
                 <AutoVideo src={clip.src} label={clip.label} className={styles.clipVid} />
                 <span className={styles.clipBar}>

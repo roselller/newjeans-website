@@ -123,12 +123,12 @@ export const PhotoBoothApp: React.FC = () => {
     <div className={styles.pbWrap}>
       <div className={styles.pbStageCol}>
         <div ref={stripRef} className={styles.pbStrip} aria-label="Photo booth strip canvas">
-          <img src={frameTop} alt="" className={styles.pbFrameTop} />
+          <img loading="lazy" decoding="async" src={frameTop} alt="" className={styles.pbFrameTop} />
           <div className={styles.pbPhotos}>
-            <img src={photoUrl} alt={`${member.name} photo booth pose ${pose}`} className={styles.pbPhoto} />
-            <img src={photoUrl} alt="" aria-hidden="true" className={styles.pbPhoto} />
+            <img loading="lazy" decoding="async" src={photoUrl} alt={`${member.name} photo booth pose ${pose}`} className={styles.pbPhoto} />
+            <img loading="lazy" decoding="async" src={photoUrl} alt="" aria-hidden="true" className={styles.pbPhoto} />
           </div>
-          <img src={frameBottom} alt="" className={styles.pbFrameBot} />
+          <img loading="lazy" decoding="async" src={frameBottom} alt="" className={styles.pbFrameBot} />
 
           {placed.map((st) => (
             <motion.div
@@ -143,7 +143,7 @@ export const PhotoBoothApp: React.FC = () => {
               style={{ left: st.x, top: st.y }}
               whileDrag={{ scale: 1.12, zIndex: 20 }}
             >
-              <img src={st.src} alt="Placed sticker" draggable={false} />
+              <img loading="lazy" decoding="async" src={st.src} alt="Placed sticker" draggable={false} />
               <button
                 type="button"
                 className={styles.pbStickerDel}
@@ -209,7 +209,7 @@ export const PhotoBoothApp: React.FC = () => {
                 onClick={() => setFrameNum(n)}
                 aria-label={`Select photo booth frame ${n}`}
               >
-                <img src={byName('v2PbFrames', `${n}_frame_thumbnail_2X.png`)} alt="" />
+                <img loading="lazy" decoding="async" src={byName('v2PbFrames', `${n}_frame_thumbnail_2X.png`)} alt="" />
               </button>
             ))}
           </div>
@@ -240,7 +240,7 @@ export const PhotoBoothApp: React.FC = () => {
                 onClick={() => addSticker(src)}
                 aria-label={`Add ${pack} sticker ${i + 1}`}
               >
-                <img src={src} alt="" loading="lazy" />
+                <img decoding="async" src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>

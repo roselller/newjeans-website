@@ -259,7 +259,7 @@ export const ArchiveSection: React.FC = () => {
             }
             aria-label={`Inspect channel banner ${bannerIdx + 1}`}
           >
-            <img src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
+            <img loading="lazy" decoding="async" src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
           </button>
 
           <div className={styles.avatarRow} aria-label="Official profile avatars">
@@ -278,7 +278,7 @@ export const ArchiveSection: React.FC = () => {
                 }
                 aria-label={`Inspect profile avatar ${idx + 1}`}
               >
-                <img src={url} alt="" loading="lazy" />
+                <img decoding="async" src={url} alt="" loading="lazy" />
               </button>
             ))}
           </div>
@@ -327,7 +327,7 @@ export const ArchiveSection: React.FC = () => {
                 aria-label={`Inspect ${item.name} from ${item.group}`}
               >
                 {item.cell ? (
-                  <img src={item.cell} alt="" loading="lazy" />
+                  <img decoding="async" src={item.cell} alt="" loading="lazy" />
                 ) : item.audio ? (
                   <span className={styles.audioCell}>
                     <Music size={20} />

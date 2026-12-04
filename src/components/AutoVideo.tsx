@@ -35,7 +35,7 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, label, className, sty
           }
         }
       },
-      { rootMargin: '240px 0px' },
+      { rootMargin: '300px 0px' },
     );
 
     io.observe(el);
@@ -49,11 +49,10 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, label, className, sty
     <video
       ref={ref}
       src={src}
-      autoPlay
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-label={label}
       className={className}
       style={style}
