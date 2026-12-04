@@ -128,6 +128,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                 className={it.kind === 'print' ? 'taped-print' : styles.spriteBtn}
                 style={{ width: Math.min(it.width, 165), flex: 'none' }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
+                aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
                 <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
@@ -149,6 +150,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                   transform: `rotate(${it.rot}deg)`,
                 }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
+                aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
                 <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
@@ -170,6 +172,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                   transform: `rotate(${it.rot}deg)`,
                 }}
                 onClick={() => open(galleryItems[idx], galleryItems, idx)}
+                aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
                 <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />

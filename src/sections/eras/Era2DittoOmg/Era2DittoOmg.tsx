@@ -194,7 +194,8 @@ export const Era2DittoOmg: React.FC = () => {
                     source: 'hooyounghoo.com',
                   })
                 }
-              >
+ aria-label="Ditto animated typography"
+>
                 <img loading="lazy" decoding="async" src={byName('hooyounghoo', 'Ditto-Lyrics.gif')} alt="Ditto animated typography" />
               </button>
               <button
@@ -208,7 +209,8 @@ export const Era2DittoOmg: React.FC = () => {
                     source: 'hooyounghoo.com',
                   })
                 }
-              >
+ aria-label="Snow bunny motion poster"
+>
                 <img loading="lazy" decoding="async"
                   src={byName('hooyounghoo', 'NJ_snowbunny_motion_poster_date_landscape.gif')}
                   alt="Snow bunny motion poster"
@@ -226,7 +228,8 @@ export const Era2DittoOmg: React.FC = () => {
                   source: 'nayeon-kim.com',
                 })
               }
-            >
+ aria-label="Winter postcard motion poster"
+>
               <img loading="lazy" decoding="async"
                 src={byName('nayeon', 'NJ_postcard_motion_poster_15mb.gif')}
                 alt="Winter postcard motion poster"
@@ -283,7 +286,8 @@ export const Era2DittoOmg: React.FC = () => {
                 onClick={() =>
                   open({ kind: 'image', src, title: `Winter Mark 0${i + 1}`, source: 'hooyounghoo.com' })
                 }
-              >
+ aria-label={`Winter logo mark ${i + 1}`}
+>
                 <img loading="lazy" decoding="async" src={src} alt={`Winter logo mark ${i + 1}`} />
               </button>
             ))}
@@ -487,7 +491,8 @@ export const Era2DittoOmg: React.FC = () => {
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
             onClick={() => openOrFocus('ditto')}
-          >
+ aria-label="NewJeans Winter Comes animated Melody Card"
+>
             <img loading="lazy" decoding="async"
               src={byName('v2Main', 'icon-melody-card.gif')}
               alt="NewJeans Winter Comes animated Melody Card"

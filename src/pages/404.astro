@@ -14,12 +14,12 @@ import SiteFooter from '@/components/SiteFooter.astro';
 </Base>
 
 <style is:global>
-  .lost { position: relative; min-height: 100svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 3); display: grid; align-content: end; gap: calc(var(--u) * 1.6); justify-items: start; overflow: clip; }
+  .lost { position: relative; min-height: 100svh; padding: calc(var(--gutter) * 5.5) var(--gutter) calc(var(--gutter) * 3); display: grid; align-content: end; gap: calc(var(--u) * 1.6); justify-items: start; overflow: clip; isolation: isolate; padding-bottom: calc(var(--gutter) * 5); }
   .lost__no { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); color: var(--c-muted); }
-  .lost__title { font-family: var(--f-label); font-weight: 600; font-size: var(--t-mega); line-height: 0.86; text-transform: uppercase; max-width: 10ch; }
+  .lost__title { font-family: var(--f-label); font-weight: 600; font-size: min(var(--t-mega), 17vw); line-height: 0.9; text-transform: uppercase; max-width: 10ch; padding-bottom: 0.08em; }
   .lost__lead { max-width: 40ch; color: var(--c-muted); }
   /* a torn patch: the fabric is missing here */
-  .lost__hole { position: absolute; right: -4vw; top: 14vh; width: min(46vw, 34rem); aspect-ratio: 1; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%; background: var(--c-curtain); box-shadow: inset 0 0 0 10px rgb(255 255 255 / 0.05), 0 0 0 6px rgb(255 255 255 / 0.1); rotate: -8deg; }
+  .lost__hole { position: absolute; right: -4vw; top: 12vh; width: min(30vw, 24rem); z-index: -1; aspect-ratio: 1; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%; background: var(--c-curtain); box-shadow: inset 0 0 0 10px rgb(255 255 255 / 0.05), 0 0 0 6px rgb(255 255 255 / 0.1); rotate: -8deg; }
   .lost__hole::after { content: ''; position: absolute; inset: -22px; border-radius: inherit; border: 4px dashed var(--c-accent); }
   @media (max-width: 767px) { .lost__hole { opacity: 0.5; top: 9vh; } }
 </style>

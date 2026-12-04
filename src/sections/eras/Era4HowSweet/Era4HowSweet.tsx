@@ -312,7 +312,8 @@ export const Era4HowSweet: React.FC = () => {
                     source: 'o-r-k-r.kr / Stephen Kim',
                   })
                 }
-              >
+ aria-label={`2024 Season's Greetings photo ${i + 1}`}
+>
                 <img decoding="async" src={src} alt={`2024 Season's Greetings photo ${i + 1}`} loading="lazy" />
               </button>
             ))}
@@ -564,7 +565,8 @@ export const Era4HowSweet: React.FC = () => {
                     source: 'v1c3v1c3v1c3.gmbh',
                   })
                 }
-              >
+ aria-label={`How Sweet street poster ${i + 1}`}
+>
                 <img decoding="async" src={src} alt={`How Sweet street poster ${i + 1}`} loading="lazy" />
               </button>
             ))}

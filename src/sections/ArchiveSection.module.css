@@ -1,6 +1,6 @@
 .section {
-  background: #f5f5f7;
-  color: #1d1d1f;
+  background: transparent;
+  color: var(--c-fg);
   font-family: var(--font-ui);
   padding: clamp(80px, 9vw, 134px) 0 clamp(64px, 7vw, 100px);
 }
@@ -13,25 +13,30 @@
 }
 
 .kicker {
-  font-size: 16px;
+  font-family: var(--f-label);
+  font-size: 1rem;
   font-weight: 600;
-  color: #1f4fe0;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-fg);
 }
 
 .heading {
   margin: 0;
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  color: #1d1d1f;
+  font-family: var(--f-label);
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--c-fg);
 }
 
 .lead {
   margin: 0;
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.48;
-  color: #515156;
+  color: var(--c-muted);
 }
 
 .block {
@@ -51,9 +56,13 @@
 
 .subHeading {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--f-label);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 3px dashed var(--c-accent);
 }
 
 .feedHeader {
@@ -75,7 +84,7 @@
 .caption {
   margin: 4px 0 0;
   font-size: 15px;
-  color: #515156;
+  color: var(--c-muted);
 }
 
 .carouselCtrls {
@@ -86,7 +95,7 @@
 
 .counter {
   font-size: 14px;
-  color: #515156;
+  color: var(--c-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -94,9 +103,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid #d2d2d7;
+  border: 1px solid var(--c-line);
   background: #ffffff;
-  color: #1d1d1f;
+  color: var(--c-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -158,14 +167,17 @@
   gap: 6px;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid #d2d2d7;
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 14px;
-  font-weight: 500;
+  border-radius: 2px;
+  border: 1.5px dashed currentColor;
+  background: var(--c-tag);
+  color: var(--c-tag-ink);
+  font-family: var(--f-label);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.5s var(--ease-out), border-color 0.3s;
 }
 
 .chipSm {
@@ -180,17 +192,21 @@
 
 .chip:hover,
 .chipSm:hover {
-  background: #ececf0;
+  background: var(--c-accent);
+  border-style: solid;
+  transform: translateY(-3px) rotate(-0.8deg);
 }
 
 .chipOn {
-  background: #1d1d1f;
-  border-color: #1d1d1f;
-  color: #ffffff;
+  background: var(--c-patch);
+  border-style: solid;
+  border-color: var(--c-patch);
+  color: #f2f4f8;
 }
 
 .chipOn:hover {
-  background: #2f2f33;
+  background: var(--c-patch);
+  transform: translateY(-3px) rotate(0.8deg);
 }
 
 /* Asset grid */
@@ -238,7 +254,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #1f4fe0;
+  color: var(--c-fg);
+  text-decoration: underline;
   font-size: 11px;
   font-weight: 700;
   text-align: center;
@@ -292,7 +309,7 @@
   padding: 4px 6px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: #515156;
+  color: var(--c-muted);
   background: #ffffff;
   text-align: center;
 }
@@ -323,7 +340,7 @@
 .creditsBlock {
   margin-top: clamp(64px, 8vw, 96px);
   padding-top: 44px;
-  border-top: 1px solid #d2d2d7;
+  border-top: 1px solid var(--c-line);
 }
 
 .creditsList {
@@ -334,7 +351,7 @@
 
 .creditRow {
   padding: 14px 0;
-  border-top: 1px solid #d2d2d7;
+  border-top: 1px solid var(--c-line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -344,18 +361,18 @@
 .creditSource {
   font-size: 16px;
   font-weight: 600;
-  color: #1d1d1f;
+  color: var(--c-fg);
 }
 
 .creditRole {
   font-size: 15px;
-  color: #515156;
+  color: var(--c-muted);
 }
 
 .footer {
   margin-top: 48px;
   padding-top: 22px;
-  border-top: 1px solid #d2d2d7;
+  border-top: 1px solid var(--c-line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -366,7 +383,7 @@
 .disclaimer {
   margin: 0;
   font-size: 13px;
-  color: #515156;
+  color: var(--c-muted);
   max-width: 720px;
 }
 
@@ -376,7 +393,8 @@
   align-items: center;
   font-size: 15px;
   font-weight: 600;
-  color: #1f4fe0;
+  color: var(--c-fg);
+  text-decoration: underline;
   text-decoration: none;
 }
 

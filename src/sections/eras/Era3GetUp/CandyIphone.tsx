@@ -287,7 +287,8 @@ export const CandyIphone: React.FC = () => {
                   whileHover={{ scale: 1.04 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                   onClick={() => setRewardIdx((r) => (r + 1) % REWARDS.length)}
-                >
+ aria-label={REWARDS[rewardIdx].label}
+>
                   <img loading="lazy" decoding="async" src={REWARDS[rewardIdx].src} alt={REWARDS[rewardIdx].label} />
                 </motion.button>
                 <p className={styles.rewardLabel}>

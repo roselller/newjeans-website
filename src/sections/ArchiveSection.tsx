@@ -257,7 +257,8 @@ export const ArchiveSection: React.FC = () => {
                 bannerIdx,
               )
             }
-          >
+ aria-label={`NewJeans channel banner ${bannerIdx + 1}`}
+>
             <img loading="lazy" decoding="async" src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
           </button>
 

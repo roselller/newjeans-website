@@ -310,7 +310,8 @@ export const Era5Supernatural: React.FC = () => {
                           source: 'o-r-k-r.kr',
                         })
                       }
-                    >
+ aria-label={`Bunnies Camp banner ${i + 1}`}
+>
                       <img decoding="async" src={src} alt={`Bunnies Camp banner ${i + 1}`} loading="lazy" />
                     </button>
                   ))}
@@ -334,7 +335,8 @@ export const Era5Supernatural: React.FC = () => {
                     source: 'WOWOW Japan',
                   })
                 }
-              >
+ aria-label={`Tokyo Dome broadcast still ${i + 1}`}
+>
                 <img decoding="async" src={src} alt={`Tokyo Dome broadcast still ${i + 1}`} loading="lazy" />
               </button>
             ))}
