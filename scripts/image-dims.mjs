@@ -9,5 +9,6 @@ for (const g of GROUPS) for (const x of G[g] || []) {
   if (!/\.(webp|png|jpg|jpeg)$/.test(x.url)) continue;
   try { const m = await sharp('public' + x.url).metadata(); out[x.url] = [m.width, m.height]; } catch {}
 }
+for (const f of fs.readdirSync('public/media/ffull')) { try { const m = await sharp('public/media/ffull/' + f).metadata(); out['/media/ffull/' + f] = [m.width, m.height]; } catch {} }
 fs.writeFileSync('src/data/imageDims.json', JSON.stringify(out));
 console.log(Object.keys(out).length, 'images', Math.round(JSON.stringify(out).length / 1024) + ' KB');

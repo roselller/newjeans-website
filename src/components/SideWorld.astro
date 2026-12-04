@@ -3,6 +3,8 @@
 import { releaseById, shortTitle, ARTIST_SPOTIFY } from '@/data/releases';
 import { YTM_CHANNEL } from '@/data/videos';
 import Tracklist from '@/components/Tracklist.astro';
+import { FeedPrints } from '@/components/FeedPrints';
+import { photosBetween } from '@/data/feed';
 import { STICKERS } from '@/data/album';
 import type { Chapter } from '@/data/site';
 
@@ -24,6 +26,7 @@ const notes = NOTES[chapter.slug] ?? [];
 const releases = chapter.releases.map(releaseById);
 const fmt = (d: string) => d.replace(/-/g, '.');
 const collage = chapter.stickers.map((n) => STICKERS.find((s) => s.name === n)).filter(Boolean);
+const dated = photosBetween(chapter.slug);
 const spin = [-9, 7, -4, 11, -13, 5];
 ---
 <section class="side" style={`--fill:${chapter.theme.fill};--ink:${chapter.theme.ink};`}>
@@ -46,6 +49,13 @@ const spin = [-9, 7, -4, 11, -13, 5];
       <h2 class="side__h">The short version</h2>
       {notes.map((n) => <p>{n}</p>)}
       <p><a href={ARTIST_SPOTIFY} target="_blank" rel="noopener">NewJeans on Spotify<span class="sr-only"> (opens in a new tab)</span></a> · <a href={YTM_CHANNEL} target="_blank" rel="noopener">NewJeans on YouTube Music<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  )}
+
+  {dated.length > 0 && (
+    <div class="side__feed">
+      <h2 class="side__h">From the feed that month</h2>
+      <FeedPrints slug={chapter.slug} label={`Photos posted during ${chapter.title}`} client:visible />
     </div>
   )}
 
@@ -79,6 +89,7 @@ const spin = [-9, 7, -4, 11, -13, 5];
   .side__notes::before { content: ''; position: absolute; inset: 5px; border: 1.5px dashed rgb(20 26 44 / 0.45); pointer-events: none; }
   .side__notes a { color: inherit; }
   .side__h { font-family: var(--f-era-label, var(--f-label)); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 1.2rem; }
+  .side__feed { display: grid; gap: 0.6rem; }
   .side__collage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: center; padding-top: 1rem; }
   .side__collage img { width: clamp(70px, 12vw, 150px); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 14px rgb(5 10 24 / 0.35)); }
 </style>
