@@ -51,7 +51,7 @@ const titleFile = chapter.kind === 'era' ? FONT_FILES[chapter.font] : null;
     </div>
   </header>
 
-  {lane && <MemoryLaneBand lane={lane} client:visible />}
+  {lane && <MemoryLaneBand lane={lane} client:idle />}
   <div class="hem" aria-hidden="true"></div>
   <div id="world"><slot /></div>
   <LightboxModal client:idle transition:persist="lightbox" />

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { thumb } from '@/data/thumb';
 import { motion, useScroll, useTransform } from 'motion/react';
 import type { LaneBandData } from '@/data/lanes';
 import { useLightbox } from '@/context/LightboxContext';
@@ -131,7 +132,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                 aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={thumb(it.src)} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}
@@ -153,7 +154,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                 aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={thumb(it.src)} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}
@@ -175,7 +176,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
                 aria-label={it.dateStamp ? undefined : it.caption || 'View memory'}
               >
                 {it.kind === 'print' && <span className="taped-print-tape" aria-hidden="true" />}
-                <img decoding="async" src={it.src} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
+                <img decoding="async" src={thumb(it.src)} alt={it.caption || 'View memory'} className={styles.itemImg} loading="lazy" />
                 {it.dateStamp && <span className="camera-date">{it.dateStamp}</span>}
               </button>
             ))}
@@ -199,7 +200,7 @@ export const MemoryLaneBand: React.FC<MemoryLaneBandProps> = ({ lane }) => {
         </span>
 
         <a href={lane.nextHref} className={`osd ${styles.osdNext}`}>
-          NEXT ▶ {lane.nextLabel}
+          {lane.nextHref.startsWith('#') ? 'ENTER' : 'NEXT'} ▶ {lane.nextLabel}
         </a>
       </div>
     </section>

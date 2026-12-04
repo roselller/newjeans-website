@@ -549,8 +549,8 @@
 }
 
 .dotBtn {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid #101a6b;
   background: transparent;
@@ -559,11 +559,19 @@
   position: relative;
 }
 
-/* 44px hit area around the 16px visual dot */
+/* the visible dot is 14px; the 24px button plus this halo makes a 44px hit area */
+.dotBtn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
 .dotBtn::after {
   content: '';
   position: absolute;
-  inset: -14px;
+  inset: -10px;
 }
 
 .dotBtnActive {

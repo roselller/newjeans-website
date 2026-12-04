@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { useLightbox } from '@/context/LightboxContext';
+import { thumb } from '@/data/thumb';
 import styles from './ScrapbookArtifact.module.css';
 
 export type ArtifactVariant = 'polaroid' | 'sticker' | 'clipping' | 'cutout';
@@ -43,7 +44,7 @@ export const ScrapbookArtifact: React.FC<ScrapbookArtifactProps> = ({
           aria-hidden="true"
         />
       )}
-      <img decoding="async" src={src} alt={interactive ? title : ''} className={styles.img} loading="lazy" />
+      <img decoding="async" src={thumb(src)} alt={interactive ? title : ''} className={styles.img} loading="lazy" />
       {(caption || date) && (
         <span className={styles.meta}>
           {caption && <span className={styles.handNote}>{caption}</span>}

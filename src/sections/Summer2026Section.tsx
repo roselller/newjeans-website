@@ -214,9 +214,9 @@ export const Summer2026Section: React.FC = () => {
         <div className={styles.signOff}>
           <p className={styles.signOffEn}>See you next summer, Bunnies.</p>
           <p className={styles.signOffKr}>다음 여름에 또 만나요</p>
-          <a href="#archive" className={styles.archiveBtn}>
-            <span>Open the archive</span>
-            <ArrowDown size={16} />
+          <a href="/archive/" className="btn btn--primary">
+            <span className="btn__roll"><span>Open the archive</span><span aria-hidden="true">Open the archive</span></span>
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

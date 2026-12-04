@@ -195,7 +195,7 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
   .row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 0; border-top: 3px dashed var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out); }
   .row:hover::after, .row:focus-visible::after { transform: scaleX(1); }
   .row__no, .row__date { font-family: var(--f-label); letter-spacing: 0.14em; font-size: var(--t-s); text-transform: uppercase; font-variant-numeric: tabular-nums; }
-  .row__title { font-size: clamp(1.9rem, 0.6rem + 6vw, 6.4rem); line-height: 1.02; color: var(--era); }
+  .row__title { font-size: clamp(1.4rem, 0.3rem + 5.2vw, 6.4rem); line-height: 1.02; color: var(--era); }
   .row__roll { display: block; height: 1.08em; overflow: clip; }
   .row__roll span { display: block; line-height: 1.08; transition: transform 0.65s var(--ease-out); }
   .row:hover .row__roll span, .row:focus-visible .row__roll span { transform: translateY(-100%); }
@@ -223,6 +223,7 @@ import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
   .patch-card figcaption { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; padding: 0.6rem 0 0.2rem; font-size: 1.1rem; }
   .patch-card:hover figure { transform: translateY(-8px) rotate(calc((var(--i) - 2) * 0.6deg)); }
   .patch-card:hover img { filter: none; }
+  @media (max-width: 899px) { .patch-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); } }
   @media (min-width: 900px) {
     .patches { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
     .patch-card:nth-child(1) { margin-top: 0; }
