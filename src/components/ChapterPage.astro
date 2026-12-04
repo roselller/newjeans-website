@@ -8,6 +8,7 @@ import { MemoryLaneBand } from '@/components/MemoryLaneBand';
 import { LightboxModal } from '@/components/LightboxModal';
 import { MEMORY_LANES } from '@/data/lanes';
 import { CHAPTERS, nextOf, type Chapter } from '@/data/site';
+import widths from '@/data/titleWidths.json';
 
 interface Props { chapter: Chapter }
 const { chapter } = Astro.props;
@@ -17,23 +18,12 @@ const lane = chapter.lane !== null
   ? { ...MEMORY_LANES[chapter.lane], nextHref: '#world', nextLabel: chapter.title.toUpperCase() }
   : null;
 
-// Em-width per character of each display face, used to size the h1 from its container so it never clips.
-const EM: Record<string, number> = {
-  village: 0.4, 'pinyon-script-400-normal': 0.5, 'leckerli-one-400-normal': 0.56, 'rubik-bubbles-400-normal': 0.7,
-  'bungee-400-normal': 0.8, 'sloop-script': 0.5, 'charter-italic': 0.52, 'im-fell-english-sc-400-normal': 0.66,
-  'rubik-mono-one-400-normal': 0.95, 'antonio-400-normal': 0.42,
-};
+// Real advance widths (em) of each title in its face, from scripts/measure-titles.mjs: titles always sit on one line.
+const W = widths as Record<string, number>;
 const t = chapter.theme;
-const em = (t.faceFile && EM[t.faceFile]) || 0.46;
-// Longest line when the title is allowed to wrap onto two lines (balanced split on a space).
-const words = chapter.title.split(' ');
-let longest = chapter.title.length;
-if (words.length > 1 && chapter.title.length > 13) {
-  longest = Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(' ').length, words.slice(i + 1).join(' ').length)));
-}
 const nRel = chapter.releases.length;
-const twoLine = longest < chapter.title.length;
-const fit = `min(var(--t-mega), ${twoLine ? '20svh' : '27svh'}, calc((100cqi - 2 * var(--gutter) - var(--art-w, 0px)) / ${(longest * em).toFixed(2)}))`;
+const fit = `min(var(--t-mega), 27svh, calc((100cqi - 2 * var(--gutter) - var(--art-w, 0px)) / ${((W[chapter.slug] ?? chapter.title.length * 0.6) * 1.04).toFixed(2)}))`;
+const nextFit = `min(var(--t-mega), calc((100cqi - 3.5rem) / ${((W[next.slug] ?? next.title.length * 0.6) * 1.04).toFixed(2)}))`;
 const wash = Math.round(chapter.wear * 100);
 const light = chapter.wear > 0.6;
 const titleColor = light ? 'var(--c-fg)' : t.ink;
@@ -49,7 +39,7 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
     <Stickers names={chapter.stickers} doodle={chapter.doodle} />
     <div class="era-head__art"><Sleeves ids={chapter.releases} /></div>
     <p class="era-head__no">{chapter.kind === 'side' ? 'Side pocket' : 'Chapter'} {String(index + 1).padStart(2, '0')} of {total}</p>
-    <h1 class={`era-head__title${t.fx === 'halftone' ? ' fx-halftone' : ''}`} style={`font-family:${t.face};color:${titleColor};font-size:${fit}`} data-split={twoLine ? undefined : 'lines'} data-reveal={twoLine ? 'up' : undefined} data-intro>{chapter.title}</h1>
+    <h1 class={`era-head__title${t.fx === 'halftone' ? ' fx-halftone' : ''}`} style={`font-family:${t.face};color:${titleColor};font-size:${fit}`} data-split="lines" data-intro>{chapter.title}</h1>
     <p class="era-head__lead" style={t.lead ? `font-family:${t.lead}` : ''} data-reveal="up" data-intro data-delay="0.15">{chapter.lead}</p>
     <div class="care-tag" data-reveal="up" data-intro data-delay="0.25">
       <dl>
@@ -74,7 +64,7 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
   <nav class="next-pocket" aria-label="Next chapter">
     <a href={next.href} style={`--era:${nextInk}`}>
       <span class="next-pocket__label">Next pocket</span>
-      <span class="next-pocket__title" style={`font-family:${next.theme.face}`}>{next.title}</span>
+      <span class="next-pocket__title" style={`font-family:${next.theme.face};font-size:${nextFit}`}>{next.title}</span>
       <span class="next-pocket__date">{next.date}</span>
     </a>
   </nav>
@@ -100,10 +90,9 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
     .era-head--n2 { --art-w: calc(var(--s) * 1.42 + 3rem); }
     .era-head--n3 { --art-w: calc(var(--s) * 1.84 + 3rem); }
     .era-head { padding-top: calc(var(--gutter) * 4.4); }
-    .era-head__title { max-width: calc(100cqi - 2 * var(--gutter) - var(--art-w)); }
     .era-head__art { position: absolute !important; right: calc(var(--gutter) + 1rem); top: clamp(6.4rem, 11vw, 9.4rem); padding-bottom: 0; justify-self: auto; }
   }
-  .era-head__title { line-height: 0.95; letter-spacing: -0.01em; padding-bottom: 0.08em; text-wrap: balance; overflow-wrap: anywhere; }
+  .era-head__title { line-height: 0.95; letter-spacing: -0.01em; padding-bottom: 0.08em; white-space: nowrap; }
   /* Halftone: dots at the top of each letter, solid at the foot, like the NWJNS sleeve */
   .fx-halftone { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 58%), linear-gradient(to bottom, transparent 0%, #000 72%); mask-image: radial-gradient(circle, #000 52%, transparent 58%), linear-gradient(to bottom, transparent 0%, #000 72%); -webkit-mask-size: 7px 7px, 100% 100%; mask-size: 7px 7px, 100% 100%; letter-spacing: 0; line-height: 1; }
   .era-head__lead { font-size: var(--t-m); line-height: 1.3; max-width: 34ch; font-weight: 500; }
@@ -137,14 +126,14 @@ const vars = [`--era-ink:${t.ink}`, `--era-fill:${t.fill}`, ...t.accents.slice(0
   .hem::before { top: 7px; }
   .hem::after { bottom: 7px; }
 
-  .next-pocket { position: relative; z-index: var(--z-content); padding: clamp(4rem, 8vw, 8rem) var(--gutter) 0; }
+  .next-pocket { position: relative; z-index: var(--z-content); padding: clamp(4rem, 8vw, 8rem) var(--gutter) 0; container-type: inline-size; }
   .next-pocket a {
-    position: relative; display: grid; gap: 0.3rem; padding: clamp(1.4rem, 3vw, 2.6rem) 0; text-decoration: none; overflow: hidden;
+    position: relative; display: grid; gap: 0.3rem; padding: clamp(1.4rem, 3vw, 2.6rem) 0; text-decoration: none; overflow: visible;
     border-top: 1px solid var(--c-line);
   }
   .next-pocket a::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; border-top: 3px dashed var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease-out); }
   .next-pocket a:hover::after, .next-pocket a:focus-visible::after { transform: scaleX(1); }
   .next-pocket__label, .next-pocket__date { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); }
-  .next-pocket__title { font-size: var(--t-mega); line-height: 0.95; color: var(--era); transition: translate 0.8s var(--ease-out); }
+  .next-pocket__title { white-space: nowrap; line-height: 1.05; padding-block: 0.06em; color: var(--era); transition: translate 0.8s var(--ease-out); }
   .next-pocket a:hover .next-pocket__title { translate: 1.4rem 0; }
 </style>
