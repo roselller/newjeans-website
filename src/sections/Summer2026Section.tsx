@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, Play } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import styles from './Summer2026Section.module.css';
@@ -28,7 +29,7 @@ const MILESTONE_STATS = [
 
 export const Summer2026Section: React.FC = () => {
   const { open } = useLightbox();
-  const picks2026 = FEED_PICKS.y2026;
+  const picks2026 = photosBetween('summer-2026');
 
   // Separate July 2026 photos (tucked into the 10-film collage) from the rest of 2026
   const julyPhotos = useMemo(

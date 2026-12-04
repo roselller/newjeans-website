@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
@@ -54,7 +55,7 @@ export const Era5Supernatural: React.FC = () => {
   const { currentId, isPlaying, toggle } = useAudio();
   const { open } = useLightbox();
 
-  const summer24Feed = FEED_PICKS.e5;
+  const summer24Feed = photosBetween('supernatural');
   const summer24Gallery = useMemo(
     () =>
       summer24Feed.map((p) => ({

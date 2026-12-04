@@ -1,5 +1,7 @@
 import { byName, allUrls } from '@/data/assetIndex';
 import { FEED_PICKS, type FeedPick } from '@/data/feedPicks';
+import { SPANS } from '@/data/spans';
+import { photosBetween } from '@/data/feed';
 
 export interface LaneItem {
   id: string;
@@ -93,6 +95,8 @@ function printsFrom(picks: FeedPick[], limit = picks.length): RawMemory[] {
   }));
 }
 
+const spanLabel = (slug: string) => `${SPANS[slug][0].replace('-', '.')} → ${SPANS[slug][1].replace('-', '.')}`;
+
 function interleave(prints: RawMemory[], accents: RawMemory[]): RawMemory[] {
   const out: RawMemory[] = [];
   const total = prints.length + accents.length;
@@ -128,7 +132,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-1',
     tape: 'TAPE 01',
-    span: '2022.07 → 2022.08',
+    span: spanLabel('new-jeans'),
     nextLabel: 'NEW JEANS',
     nextHref: '/era/new-jeans/',
     tStart: 0.0,
@@ -136,7 +140,7 @@ export const MEMORY_LANES: LaneBandData[] = [
     accent: '#8FA3FF',
     items: weaveLane(
       'l1',
-      interleave(printsFrom(FEED_PICKS.e1, 15), [
+      interleave(printsFrom(photosBetween('new-jeans'), 15), [
         { id: 'v1-title', kind: 'sprite', src: byName('v1', 'title.png'), width: 170, caption: 'newjeans.kr v1 title mark', source: 'newjeans.kr (v1)' },
         { id: 'sl-hype1', kind: 'sleeve', src: igHype[0], caption: 'Hype Boy fan sleeve study', source: '@hwgyousun' },
         { id: 'v1-phoning', kind: 'sprite', src: byName('v1', 'phoning-icon.png'), width: 112, caption: '2022 Phoning heart icon', source: 'newjeans.kr (v1)' },
@@ -152,7 +156,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-2',
     tape: 'TAPE 02',
-    span: '2022.09 → 2022.12',
+    span: spanLabel('ditto-omg'),
     nextLabel: 'DITTO & OMG',
     nextHref: '/era/ditto-omg/',
     tStart: 0.17,
@@ -160,7 +164,7 @@ export const MEMORY_LANES: LaneBandData[] = [
     accent: '#F2C9A0',
     items: weaveLane(
       'l2',
-      interleave(printsFrom(FEED_PICKS.e2, 14), [
+      interleave(printsFrom(photosBetween('ditto-omg'), 14), [
         { id: 'melody', kind: 'sprite', src: byName('v2Main', 'icon-melody-card.gif'), width: 118, caption: 'Ditto Melody Card desktop icon', source: 'newjeans.kr (v2)' },
         { id: 'wlogo1', kind: 'sprite', src: byName('hooyounghoo', 'NJ-winter-logo-01.png'), width: 152, caption: 'Winter emblem study', source: 'hooyounghoo.com' },
         { id: 'sg-pr1', kind: 'print', src: pressRoom[0], dateStamp: "'22 12", caption: '2023 Season’s Greetings Room 722', source: 'press-room.kr' },
@@ -177,7 +181,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-3',
     tape: 'TAPE 03',
-    span: '2023.01 → 2023.07',
+    span: spanLabel('get-up'),
     nextLabel: 'GET UP',
     nextHref: '/era/get-up/',
     tStart: 0.34,
@@ -185,7 +189,7 @@ export const MEMORY_LANES: LaneBandData[] = [
     accent: '#FF9ACB',
     items: weaveLane(
       'l3',
-      interleave(printsFrom(FEED_PICKS.e3, 16), [
+      interleave(printsFrom(photosBetween('get-up'), 16), [
         { id: 'getup-logo', kind: 'sprite', src: byName('v3', 'logo-get-up.png'), width: 174, caption: 'Get Up EP logo', source: 'newjeans.kr (v3)' },
         { id: 'jelly1', kind: 'sprite', src: lfGetUp.find((u) => u.includes('jelly-01')) || lfGetUp[0], width: 112, caption: 'Get Up jelly sprite', source: 'LINE FRIENDS' },
         { id: 'ppg1', kind: 'sprite', src: lkPpg1[0], width: 124, caption: 'Official Powerpuff Girls sticker', source: 'LINE & Kakao (PPG V.1)' },
@@ -200,7 +204,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-4',
     tape: 'TAPE 04',
-    span: '2023.08 → 2024.04',
+    span: spanLabel('how-sweet'),
     nextLabel: 'HOW SWEET',
     nextHref: '/era/how-sweet/',
     tStart: 0.51,
@@ -208,7 +212,7 @@ export const MEMORY_LANES: LaneBandData[] = [
     accent: '#F7EC55',
     items: weaveLane(
       'l4',
-      interleave(printsFrom(FEED_PICKS.e4, 14), [
+      interleave(printsFrom(photosBetween('how-sweet'), 14), [
         { id: 'v1c3-1', kind: 'sleeve', src: v1c3Doodles[0], width: 154, caption: 'How Sweet cyber-doodle poster', source: 'v1c3v1c3v1c3.gmbh' },
         { id: 'miigo1', kind: 'sprite', src: lkMiigo[0], width: 124, caption: 'Miigo illustration', source: 'Miigo (@miigoring)' },
         { id: 'sg24-1', kind: 'print', src: orkr24Sg[0], dateStamp: "'24 01", caption: '2024 Season’s Greetings 365', source: 'o-r-k-r.kr' },
@@ -225,7 +229,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-5',
     tape: 'TAPE 05',
-    span: '2024.05 → 2024.06',
+    span: spanLabel('supernatural'),
     nextLabel: 'SUPERNATURAL',
     nextHref: '/era/supernatural/',
     tStart: 0.68,
@@ -233,7 +237,7 @@ export const MEMORY_LANES: LaneBandData[] = [
     accent: '#6CE38A',
     items: weaveLane(
       'l5',
-      interleave(printsFrom(FEED_PICKS.e5, 14), [
+      interleave(printsFrom(photosBetween('supernatural'), 14), [
         { id: 'mura1', kind: 'sprite', src: lkMurakami[0], width: 122, caption: 'Murakami flower sticker', source: 'LINE & Kakao (Murakami)' },
         { id: 'bc-banner', kind: 'sleeve', src: orkr24Bc[0], width: 154, caption: 'Bunnies Camp 2024 Tokyo banner', source: 'o-r-k-r.kr' },
         { id: 'jp4-fc', kind: 'sprite', src: byName('jp4', 'fclogo.png'), width: 156, caption: 'Japan Official Fanclub emblem', source: 'newjeans.jp' },
@@ -250,7 +254,7 @@ export const MEMORY_LANES: LaneBandData[] = [
   {
     id: 'lane-6',
     tape: 'TAPE 06',
-    span: '2024.07 → 2026',
+    span: spanLabel('pause'),
     nextLabel: 'THE PAUSE',
     nextHref: '/pause/',
     tStart: 0.84,
@@ -259,13 +263,11 @@ export const MEMORY_LANES: LaneBandData[] = [
     items: weaveLane(
       'l6',
       interleave(
-        [...printsFrom(FEED_PICKS.pause, 10), ...printsFrom(FEED_PICKS.y2026, 10)],
+        printsFrom(photosBetween('pause'), 16),
         [
           { id: 'pink-cloud', kind: 'sprite', src: byName('nayeon', 'pinkbunny_cloud.gif'), width: 162, caption: 'Pink bunny cloud animation', source: 'nayeon-kim.com' },
-          { id: 'cp1', kind: 'print', src: cookieProfiles[0], dateStamp: "'22 → '26", caption: 'From summer 2022 to summer 2026', source: 'ADOR' },
-          { id: 'blue-cloud', kind: 'sprite', src: byName('nayeon', 'bunny_cloud.gif'), width: 158, caption: 'Bunny cloud study', source: 'nayeon-kim.com' },
-          { id: 'cp2', kind: 'print', src: cookieProfiles[2], dateStamp: "'22 → '26", caption: 'Memories down the lane', source: 'ADOR' },
-        ],
+                    { id: 'blue-cloud', kind: 'sprite', src: byName('nayeon', 'bunny_cloud.gif'), width: 158, caption: 'Bunny cloud study', source: 'nayeon-kim.com' },
+                  ],
       ),
     ),
   },

@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
@@ -115,7 +116,7 @@ export const Era4HowSweet: React.FC = () => {
   const songPlaying = currentId === currentSong.id && isPlaying;
   const activeCard = V4_HERO_CARDS[heroCardIdx];
 
-  const springFeed = FEED_PICKS.e4;
+  const springFeed = photosBetween('how-sweet');
   const springGallery = useMemo(
     () =>
       springFeed.map((p) => ({

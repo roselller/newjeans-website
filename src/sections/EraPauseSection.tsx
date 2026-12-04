@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { Play } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { PAUSE_TIMELINE } from '@/data/timeline';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
@@ -30,7 +31,7 @@ const ADOR_LOOPS = [
 
 export const EraPauseSection: React.FC = () => {
   const { open } = useLightbox();
-  const pauseFeed = FEED_PICKS.pause;
+  const pauseFeed = photosBetween('pause');
 
   const pauseGallery = useMemo(
     () =>

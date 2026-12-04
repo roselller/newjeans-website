@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, Layers, Play, Volume2, VolumeX } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
@@ -143,7 +144,7 @@ export const Era1NewJeans: React.FC = () => {
     setPileOffsets((prev) => prev.map((v, i) => (i === pileIndex ? (v + 1) % len : v)));
   };
 
-  const autumnPicks = FEED_PICKS.e1;
+  const autumnPicks = photosBetween('new-jeans');
   const autumnGallery = useMemo(
     () =>
       autumnPicks.map((p) => ({

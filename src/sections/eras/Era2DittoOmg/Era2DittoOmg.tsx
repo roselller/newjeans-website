@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
@@ -157,7 +158,7 @@ export const Era2DittoOmg: React.FC = () => {
     setOpenIds((prev) => prev.filter((x) => x !== id));
   };
 
-  const winterFeed = FEED_PICKS.e2;
+  const winterFeed = photosBetween('ditto-omg');
   const winterGallery = useMemo(
     () =>
       winterFeed.map((p) => ({

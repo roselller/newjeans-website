@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import styles from './Era3GetUp.module.css';
@@ -67,7 +68,7 @@ export const CandyIphone: React.FC = () => {
     }
   };
 
-  const summerFeed = FEED_PICKS.e3;
+  const summerFeed = photosBetween('get-up');
   const summerGallery = useMemo(
     () =>
       summerFeed.map((p) => ({

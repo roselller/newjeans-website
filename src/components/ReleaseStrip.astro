@@ -1,5 +1,7 @@
 ---
-import { releaseById, shortTitle, spotifySearch, ARTIST_SPOTIFY } from '@/data/releases';
+import { releaseById, shortTitle, ARTIST_SPOTIFY } from '@/data/releases';
+import { YTM_CHANNEL } from '@/data/videos';
+import Tracklist from '@/components/Tracklist.astro';
 interface Props { ids: string[] }
 const { ids } = Astro.props;
 const items = ids.map(releaseById);
@@ -7,35 +9,34 @@ const fmt = (d: string) => d.replace(/-/g, '.').slice(0, 10);
 ---
 {items.length > 0 && (
   <section class="releases" aria-label="Releases in this chapter">
-    <ul>
-      {items.map((r) => (
-        <li class="release">
-          <img src={`/media/covers/${r.id}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
-          <div class="release__body">
-            <h2 class="release__title">{shortTitle(r.title)}</h2>
-            <p class="release__meta">{fmt(r.date)} · {r.tracks.length} {r.tracks.length === 1 ? 'track' : 'tracks'}</p>
-            <p class="release__links">
-              <a href={r.apple} target="_blank" rel="noopener">Apple Music<span class="sr-only"> ({shortTitle(r.title)}, opens in a new tab)</span></a>
-              <a href={spotifySearch(shortTitle(r.title))} target="_blank" rel="noopener">Spotify<span class="sr-only"> search for {shortTitle(r.title)}, opens in a new tab</span></a>
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <p class="releases__artist"><a href={ARTIST_SPOTIFY} target="_blank" rel="noopener">NewJeans on Spotify<span class="sr-only"> (opens in a new tab)</span></a></p>
+    {items.map((r) => (
+      <article class="relpanel">
+        <img src={`/media/covers/${r.id}.webp`} width="640" height="640" alt={`${shortTitle(r.title)} cover art`} loading="lazy" decoding="async" />
+        <div class="relpanel__body">
+          <h2 class="release__title">{shortTitle(r.title)}</h2>
+          <p class="release__meta">{fmt(r.date)} · {r.tracks.length} {r.tracks.length === 1 ? 'track' : 'tracks'}</p>
+          <Tracklist release={r} />
+          <p class="release__links">
+            <a href={r.apple} target="_blank" rel="noopener">Open the release on Apple Music<span class="sr-only"> ({shortTitle(r.title)}, opens in a new tab)</span></a>
+          </p>
+        </div>
+      </article>
+    ))}
+    <p class="releases__artist"><a href={ARTIST_SPOTIFY} target="_blank" rel="noopener">NewJeans on Spotify<span class="sr-only"> (opens in a new tab)</span></a> <a href={YTM_CHANNEL} target="_blank" rel="noopener">NewJeans on YouTube Music<span class="sr-only"> (opens in a new tab)</span></a></p>
   </section>
 )}
 <style is:global>
-  .releases { position: relative; z-index: var(--z-content); background: var(--c-curtain); color: #f2f4f8; padding: calc(var(--u) * 3) var(--gutter); display: grid; gap: var(--u); }
-  .releases ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
-  .release { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.9rem; align-items: center; min-width: min(100%, 17rem); flex: 1 1 17rem; max-width: 26rem; padding: 0.7rem; background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius); box-shadow: 0 14px 30px rgb(5 10 24 / 0.28); }
-  .release img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .release__title { font-family: var(--f-era-label, var(--f-label)); font-weight: 600; font-size: 1.3rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.05; overflow-wrap: anywhere; }
-  .release__meta { font-size: 0.82rem; opacity: 0.85; }
-  .release__links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; padding-top: 0.3rem; font-family: var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; }
-  .release__links a { color: inherit; text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.25em; padding-block: 0.5rem; }
-  .release__links a, .releases__artist a { transition: translate 0.5s var(--ease-out), text-decoration-style 0.2s; }
-  .release__links a:hover, .release__links a:focus-visible { text-decoration-style: solid; translate: 0 -3px; color: #8a2a00; }
-  .releases__artist a:hover { text-decoration-style: solid; translate: 0 -3px; }
-  .releases__artist a { font-family: var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.9rem; text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.3em; padding-block: 0.6rem; display: inline-block; }
+  .releases { position: relative; z-index: var(--z-content); background: var(--c-curtain); color: #f2f4f8; padding: calc(var(--u) * 4) var(--gutter); display: grid; gap: calc(var(--u) * 4); --c-line: rgb(242 244 248 / 0.2); --c-accent: #ffb454; }
+  .relpanel { display: grid; gap: clamp(1rem, 3vw, 2.4rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) { .relpanel { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); } }
+  .relpanel > img { width: calc(100% - 12px); margin-inline: 6px; max-width: 22rem; height: auto; aspect-ratio: 1; object-fit: cover; border: 8px solid var(--c-tag); border-bottom-width: 28px; box-shadow: 0 24px 54px rgb(0 0 0 / 0.5); rotate: -2deg; transition: rotate 0.8s var(--ease-out); }
+  .relpanel:nth-child(even) > img { rotate: 2deg; }
+  .relpanel > img:hover { rotate: 0deg; }
+  .relpanel__body { display: grid; gap: 0.5rem; min-width: 0; }
+  .release__title { font-family: var(--f-era, var(--f-label)); font-weight: 600; font-size: clamp(2rem, 1rem + 3.4vw, 3.8rem); letter-spacing: 0; text-transform: none; line-height: 1.05; padding-block: 0.06em; overflow-wrap: anywhere; text-wrap: balance; }
+  .release__meta { font-family: var(--f-label); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--t-s); opacity: 0.8; padding-bottom: 0.6rem; }
+  .release__links { font-family: var(--f-label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.9rem; padding-top: 0.4rem; }
+  .release__links a, .releases__artist a { color: inherit; text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.3em; padding-block: 0.55rem; display: inline-block; transition: translate 0.5s var(--ease-out), text-decoration-style 0.2s; }
+  .release__links a:hover, .release__links a:focus-visible, .releases__artist a:hover, .releases__artist a:focus-visible { text-decoration-style: solid; translate: 0 -3px; color: var(--c-accent); }
+  .releases__artist { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-family: var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.9rem; }
 </style>

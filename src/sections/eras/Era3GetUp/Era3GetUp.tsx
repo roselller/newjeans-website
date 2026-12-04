@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
@@ -92,7 +93,7 @@ export const Era3GetUp: React.FC = () => {
 
   const allFlipped = flipped.every(Boolean);
 
-  const summerPrints = FEED_PICKS.e3.slice(0, 8);
+  const summerPrints = photosBetween('get-up').slice(0, 8);
   const summerGallery = useMemo(
     () =>
       summerPrints.map((p) => ({
