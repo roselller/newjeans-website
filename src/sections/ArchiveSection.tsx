@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Music, Play } from 'lucide-react';
 import { allUrls } from '@/data/assetIndex';
 import { CREDITS } from '@/data/credits';
 import { useLightbox, type LightboxItem } from '@/context/LightboxContext';
+import { thumb } from '@/data/thumb';
 import styles from './ArchiveSection.module.css';
 
 interface AssetRecord {
@@ -278,7 +279,7 @@ export const ArchiveSection: React.FC = () => {
                 }
                 aria-label={`Inspect profile avatar ${idx + 1}`}
               >
-                <img decoding="async" src={url} alt="" loading="lazy" />
+                <img decoding="async" src={thumb(url)} alt="" loading="lazy" />
               </button>
             ))}
           </div>
