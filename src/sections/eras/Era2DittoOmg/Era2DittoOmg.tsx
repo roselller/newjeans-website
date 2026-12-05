@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
@@ -35,7 +36,7 @@ const RIGHT_ICONS: WindowDef[] = [
     id: 'catalogue',
     label: 'OMG.catalogue',
     icon: byName('v2Main', 'icon-folder-1.png'),
-    title: 'OMG.catalogue — Motion Posters',
+    title: 'OMG.catalogue: Motion Posters',
     anchorId: 's-omg',
     initialPos: { x: 690, y: 22 },
     width: 396,
@@ -44,7 +45,7 @@ const RIGHT_ICONS: WindowDef[] = [
     id: 'winter',
     label: 'Winter Marks',
     icon: byName('v2Main', 'icon-folder-2.png'),
-    title: 'Winter Marks — Logo Archive',
+    title: 'Winter Marks: Logo Archive',
     initialPos: { x: 250, y: 120 },
     width: 470,
   },
@@ -52,7 +53,7 @@ const RIGHT_ICONS: WindowDef[] = [
     id: 'room722',
     label: 'Room 722',
     icon: byName('v2Main', 'icon-folder-1.png'),
-    title: 'Room 722 — 2023 Season’s Greetings',
+    title: 'Room 722: 2023 Season’s Greetings',
     initialPos: { x: 300, y: 140 },
     width: 510,
   },
@@ -68,7 +69,7 @@ const RIGHT_ICONS: WindowDef[] = [
     id: 'video',
     label: 'OMG_Loop.mov',
     icon: byName('v2Main', 'icon-video.png'),
-    title: 'OMG_Loop.mov — QuickTime',
+    title: 'OMG_Loop.mov: QuickTime',
     initialPos: { x: 400, y: 140 },
     width: 450,
   },
@@ -76,7 +77,7 @@ const RIGHT_ICONS: WindowDef[] = [
     id: 'cameraroll',
     label: 'Camera Roll',
     icon: byName('v2Main', 'icon-img.png'),
-    title: 'IMG_202212 — Winter Feed',
+    title: 'IMG_202212: Winter Feed',
     initialPos: { x: 270, y: 96 },
     width: 530,
   },
@@ -88,7 +89,7 @@ const ALL_WINDOW_DEFS: Record<WinId, WindowDef> = {
     id: 'ditto',
     label: 'Ditto.card',
     icon: byName('v2Main', 'icon-melody-card.gif'),
-    title: 'Ditto — Melody Card (2022.12.19)',
+    title: 'Ditto: Melody Card (2022.12.19)',
     anchorId: 's-ditto',
     initialPos: { x: 18, y: 158 },
     width: 308,
@@ -97,7 +98,7 @@ const ALL_WINDOW_DEFS: Record<WinId, WindowDef> = {
     id: 'photobooth',
     label: 'Photo Booth',
     icon: byName('v2Main', 'icon-photo-booth.png'),
-    title: 'Photo Booth — Strip Studio',
+    title: 'Photo Booth: Strip Studio',
     initialPos: { x: 260, y: 74 },
     width: 630,
   },
@@ -157,7 +158,7 @@ export const Era2DittoOmg: React.FC = () => {
     setOpenIds((prev) => prev.filter((x) => x !== id));
   };
 
-  const winterFeed = FEED_PICKS.e2;
+  const winterFeed = photosBetween('ditto-omg');
   const winterGallery = useMemo(
     () =>
       winterFeed.map((p) => ({
@@ -179,7 +180,7 @@ export const Era2DittoOmg: React.FC = () => {
               <span className={styles.berryTag}>PRE-RELEASE SINGLE · 2022.12.19</span>
               <h3 className={styles.dittoCardTitle}>Ditto</h3>
               <p className={styles.fellItalic}>
-                Side A &amp; Side B — shot on VHS in wintry Ban Heesoo’s classroom.
+                Side A &amp; Side B: shot on VHS in wintry Ban Heesoo’s classroom.
               </p>
             </div>
             <div className={styles.dittoMediaGrid}>
@@ -194,8 +195,9 @@ export const Era2DittoOmg: React.FC = () => {
                     source: 'hooyounghoo.com',
                   })
                 }
-              >
-                <img src={byName('hooyounghoo', 'Ditto-Lyrics.gif')} alt="Ditto animated typography" />
+ aria-label="Ditto animated typography"
+>
+                <img loading="lazy" decoding="async" src={byName('hooyounghoo', 'Ditto-Lyrics.gif')} alt="Ditto animated typography" />
               </button>
               <button
                 type="button"
@@ -208,8 +210,9 @@ export const Era2DittoOmg: React.FC = () => {
                     source: 'hooyounghoo.com',
                   })
                 }
-              >
-                <img
+ aria-label="Snow bunny motion poster"
+>
+                <img loading="lazy" decoding="async"
                   src={byName('hooyounghoo', 'NJ_snowbunny_motion_poster_date_landscape.gif')}
                   alt="Snow bunny motion poster"
                 />
@@ -226,8 +229,9 @@ export const Era2DittoOmg: React.FC = () => {
                   source: 'nayeon-kim.com',
                 })
               }
-            >
-              <img
+ aria-label="Winter postcard motion poster"
+>
+              <img loading="lazy" decoding="async"
                 src={byName('nayeon', 'NJ_postcard_motion_poster_15mb.gif')}
                 alt="Winter postcard motion poster"
               />
@@ -253,18 +257,18 @@ export const Era2DittoOmg: React.FC = () => {
                   className={styles.posterTile}
                   onClick={() =>
                     open(
-                      { kind: 'image', src: p.src, title: `OMG Motion Poster — ${p.name}`, source: 'hooyounghoo.com' },
+                      { kind: 'image', src: p.src, title: `OMG Motion Poster: ${p.name}`, source: 'hooyounghoo.com' },
                       OMG_POSTERS.map((x) => ({
                         kind: 'image' as const,
                         src: x.src,
-                        title: `OMG Motion Poster — ${x.name}`,
+                        title: `OMG Motion Poster: ${x.name}`,
                         source: 'hooyounghoo.com',
                       })),
                       idx,
                     )
                   }
                 >
-                  <img src={p.src} alt={`OMG motion poster ${p.name}`} />
+                  <img loading="lazy" decoding="async" src={p.src} alt={`OMG motion poster ${p.name}`} />
                   <span>{p.name}</span>
                 </button>
               ))}
@@ -283,8 +287,9 @@ export const Era2DittoOmg: React.FC = () => {
                 onClick={() =>
                   open({ kind: 'image', src, title: `Winter Mark 0${i + 1}`, source: 'hooyounghoo.com' })
                 }
-              >
-                <img src={src} alt={`Winter logo mark ${i + 1}`} />
+ aria-label={`Winter logo mark ${i + 1}`}
+>
+                <img loading="lazy" decoding="async" src={src} alt={`Winter logo mark ${i + 1}`} />
               </button>
             ))}
           </div>
@@ -294,11 +299,11 @@ export const Era2DittoOmg: React.FC = () => {
         return (
           <div className={styles.roomContent}>
             <p className={styles.fellItalic}>
-              Welcome to Room 722 — 2023 Season’s Greetings door hanger, key tag &amp; desk diary.
+              Welcome to Room 722: 2023 Season’s Greetings door hanger, key tag &amp; desk diary.
             </p>
             <div className={styles.roomLoops}>
-              <img src={byName('nayeon', 'nj_sg_doorhanger.gif')} alt="Room 722 door hanger loop" />
-              <img src={byName('nayeon', 'nj_sg_keyring.gif')} alt="Room 722 key tag loop" />
+              <img loading="lazy" decoding="async" src={byName('nayeon', 'nj_sg_doorhanger.gif')} alt="Room 722 door hanger loop" />
+              <img loading="lazy" decoding="async" src={byName('nayeon', 'nj_sg_keyring.gif')} alt="Room 722 key tag loop" />
             </div>
             <div className={styles.sgThumbs}>
               {SG_2023.slice(0, 6).map((src, i) => (
@@ -310,7 +315,7 @@ export const Era2DittoOmg: React.FC = () => {
                     open({ kind: 'image', src, title: `2023 Season's Greetings #${i + 1}`, source: 'press-room.kr' })
                   }
                 >
-                  <img src={src} alt="" loading="lazy" />
+                  <img decoding="async" src={src} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -329,7 +334,7 @@ export const Era2DittoOmg: React.FC = () => {
                   open({ kind: 'image', src, title: `Winter Editorial ${i + 1}`, source: 'press-room.kr' })
                 }
               >
-                <img src={src} alt="" loading="lazy" />
+                <img decoding="async" src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>
@@ -344,8 +349,8 @@ export const Era2DittoOmg: React.FC = () => {
               className={styles.qtVideo}
             />
             <div className={styles.videoRow}>
-              <img src={byName('nayeon', 'ador_nj_albummotion_loop.gif')} alt="Album motion loop" />
-              <img src={byName('nayeon', 'cake_bunny.gif')} alt="Cake bunny loop" />
+              <img loading="lazy" decoding="async" src={byName('nayeon', 'ador_nj_albummotion_loop.gif')} alt="Album motion loop" />
+              <img loading="lazy" decoding="async" src={byName('nayeon', 'cake_bunny.gif')} alt="Cake bunny loop" />
             </div>
           </div>
         );
@@ -360,7 +365,7 @@ export const Era2DittoOmg: React.FC = () => {
                 className={styles.camCell}
                 onClick={() => open(winterGallery[idx], winterGallery, idx)}
               >
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt="" loading="lazy" />
                 <span>IMG_{p.date.replace(/-/g, '')}</span>
               </button>
             ))}
@@ -379,7 +384,7 @@ export const Era2DittoOmg: React.FC = () => {
   ];
 
   return (
-    <section id="e2" className={styles.era} aria-label="Era 2 — Ditto & OMG winter desktop">
+    <section id="e2" className={styles.era} aria-label="Era 2: Ditto & OMG winter desktop">
       {/* Unobstructed bright snowy cabin & bunny video matching real newjeans.kr v2 */}
       <AutoVideo
         src="/media/vid/v2-snow-bg.mp4"
@@ -410,7 +415,7 @@ export const Era2DittoOmg: React.FC = () => {
       <div ref={desktopRef} className={styles.desktopStage}>
         {/* Whisper-clean editorial title tucked in top-left sky so center cabin & bunny stay open */}
         <header className={styles.skyTitle}>
-          <span className={styles.eraStamp}>ERA 02 · DEC 2022 – JAN 2023 · NEWJEANS.KR V2</span>
+          <span className={styles.eraStamp}>ERA 02 · DEC 2022 to JAN 2023 · NEWJEANS.KR V2</span>
           <h2 className={styles.titleRow}>
             <span className={styles.dittoScript}>Ditto</span>
             <span className={styles.omgAmp}>&amp; OMG</span>
@@ -452,7 +457,7 @@ export const Era2DittoOmg: React.FC = () => {
                 onClick={() => openOrFocus(ic.id)}
                 aria-pressed={isOpen}
               >
-                <img src={ic.icon} alt="" className={styles.macIconImg} />
+                <img loading="lazy" decoding="async" src={ic.icon} alt="" className={styles.macIconImg} />
                 <span className={styles.macIconLabel}>{ic.label}</span>
               </button>
             );
@@ -468,9 +473,8 @@ export const Era2DittoOmg: React.FC = () => {
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
             onClick={() => openOrFocus('photobooth')}
-            aria-label="Open Photo Booth digital camera"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('v2Main', 'icon-photo-booth.png')}
               alt="Sticker-bombed NewJeans Photo Booth silver camera"
               className={styles.snowCameraImg}
@@ -488,9 +492,9 @@ export const Era2DittoOmg: React.FC = () => {
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
             onClick={() => openOrFocus('ditto')}
-            aria-label="Open Ditto Winter Comes Melody Card"
-          >
-            <img
+ aria-label="NewJeans Winter Comes animated Melody Card"
+>
+            <img loading="lazy" decoding="async"
               src={byName('v2Main', 'icon-melody-card.gif')}
               alt="NewJeans Winter Comes animated Melody Card"
               className={styles.snowMelodyImg}
@@ -519,7 +523,7 @@ export const Era2DittoOmg: React.FC = () => {
                 aria-label={`View taped winter print from ${tp.dateText}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={tp.pick.src} alt="" className={styles.deskPrintImg} loading="lazy" />
+                <img decoding="async" src={tp.pick.src} alt="" className={styles.deskPrintImg} loading="lazy" />
                 <span className={styles.scriptDate}>{tp.dateText}</span>
               </button>
             ) : null,
@@ -567,7 +571,7 @@ export const Era2DittoOmg: React.FC = () => {
               className={styles.mobileObjBtn}
               onClick={() => openOrFocus('photobooth')}
             >
-              <img src={byName('v2Main', 'icon-photo-booth.png')} alt="" />
+              <img loading="lazy" decoding="async" src={byName('v2Main', 'icon-photo-booth.png')} alt="" />
               <span>Photo Booth</span>
             </button>
             <button
@@ -575,7 +579,7 @@ export const Era2DittoOmg: React.FC = () => {
               className={styles.mobileObjBtn}
               onClick={() => openOrFocus('ditto')}
             >
-              <img src={byName('v2Main', 'icon-melody-card.gif')} alt="" />
+              <img loading="lazy" decoding="async" src={byName('v2Main', 'icon-melody-card.gif')} alt="" />
               <span>Ditto Card</span>
             </button>
           </div>
@@ -628,7 +632,7 @@ export const Era2DittoOmg: React.FC = () => {
                   }
                 >
                   <span className="taped-print-tape" aria-hidden="true" />
-                  <img src={tp.pick.src} alt="" className={styles.deskPrintImg} loading="lazy" />
+                  <img decoding="async" src={tp.pick.src} alt="" className={styles.deskPrintImg} loading="lazy" />
                   <span className={styles.scriptDate}>{tp.dateText}</span>
                 </button>
               ) : null,

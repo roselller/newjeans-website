@@ -2,11 +2,16 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Collage, type CollageItem } from '@/components/Collage';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MEMBERS, SET_ADOR } from '@/data/stickerSets';
 import styles from './Era4HowSweet.module.css';
 
 const RUNWAY_MEMBERS = [
@@ -55,7 +60,7 @@ const V4_HERO_CARDS = [
     id: 'v4-sn-card',
     eyebrow: 'New Album · 2024.06.21',
     title: '‘Supernatural’ 발매!',
-    desc: 'My feeling’s getting deeper — Japan debut double single & Tokyo Dome.',
+    desc: 'My feeling’s getting deeper: Japan debut double single & Tokyo Dome.',
     img: byName('v4', 'e4dee68046354fa854cba97e1eaca3d2.jpg'),
     songIdx: 2,
   },
@@ -86,7 +91,11 @@ const HAANBINK_BUBBLEGUM = allUrls('igHaanbink')[0];
 const JP2_PUFFY_LOGO = byName('jp2', 'logo.png');
 const MIIGO_BANNER = byName('lfMiigo', 'story_banner.jpg');
 const MIIGO_SIGNAGE = byName('lfMiigo', '240205_NJ_SignageH.jpg');
-const SG24_PHOTOS = allUrls('orkr24Sg').slice(0, 8);
+// The first three full-bleed photos become the wallpapers of the three sections below; the rest hang as prints.
+const WP_SPRING = byName('orkr24Sg', 'NJ-11.jpg');
+const WP_RUNWAY = byName('orkr24Sg', 'NJ-14.jpg');
+const WP_BRICK = byName('v4', 'e4dee68046354fa854cba97e1eaca3d2');
+const SG24_PHOTOS = ['4a8a2e', '4b7899', 'd9d9c0', 'NJ-02.jpg', 'NJ-12.jpg', 'NJ-13.jpg', 'NJ-10.jpg'].map((n) => byName('orkr24Sg', n));
 const MIIGO_STICKERS = allUrls('lkMiigo').slice(0, 10);
 const JOONOTJO = allUrls('igJoonotjo').slice(0, 6);
 const PATTERNS = allUrls('ministudio', (n) => n.includes('pattern') || n.includes('space')).slice(0, 12);
@@ -107,7 +116,7 @@ export const Era4HowSweet: React.FC = () => {
   const songPlaying = currentId === currentSong.id && isPlaying;
   const activeCard = V4_HERO_CARDS[heroCardIdx];
 
-  const springFeed = FEED_PICKS.e4;
+  const springFeed = photosBetween('how-sweet');
   const springGallery = useMemo(
     () =>
       springFeed.map((p) => ({
@@ -142,16 +151,16 @@ export const Era4HowSweet: React.FC = () => {
       <span id="s-howsweet" className="sr-only" />
 
       {/* SCENE 4.1 — AUTHENTIC NEWJEANS.KR V4: PITCH BLACK + GIANT RAINBOW BUBBLE LETTERS + CENTERED TITANIUM IPHONE */}
-      <section className={styles.hero} aria-label="Era 4 — How Sweet bubble-letter wall">
+      <section className={styles.hero} aria-label="Era 4: How Sweet bubble-letter wall">
         {/* Giant edge-to-edge rainbow NEWJEANS bubble-letter artwork (main-bg-text (1).png) */}
         <div className={styles.rainbowWall} aria-hidden="true">
-          <img src={RAINBOW_BUBBLE_ART} alt="" className={styles.rainbowArtImg} />
+          <img loading="lazy" decoding="async" src={RAINBOW_BUBBLE_ART} alt="" className={styles.rainbowArtImg} />
         </div>
 
         {/* Subtle wheat-pasted v1c3 cyber-doodle poster & Bubble Gum wordmark in lower black margins */}
         <ScrapbookArtifact
           src={V1C3_DOODLES[0]}
-          title="How Sweet Doodle-Bombed Poster 01 — v1c3v1c3v1c3.gmbh"
+          title="How Sweet Doodle-Bombed Poster 01: v1c3v1c3v1c3.gmbh"
           source="v1c3v1c3v1c3.gmbh"
           caption="How Sweet street wall"
           variant="clipping"
@@ -162,7 +171,7 @@ export const Era4HowSweet: React.FC = () => {
 
         <ScrapbookArtifact
           src={HAANBINK_BUBBLEGUM}
-          title="Official Bubble Gum Custom Logotype — @haanbink"
+          title="Official Bubble Gum Custom Logotype: @haanbink"
           source="Instagram · @haanbink"
           caption="Bubble Gum type"
           date="'24 04"
@@ -173,7 +182,7 @@ export const Era4HowSweet: React.FC = () => {
         />
 
         <div className={`container ${styles.heroCenter}`}>
-          <span className={styles.monoKicker}>ERA 04 · APR–MAY 2024 · NEWJEANS.KR V4</span>
+          <span className={styles.monoKicker}>ERA 04 · APR-MAY 2024 · NEWJEANS.KR V4</span>
           <h2 className="sr-only">How Sweet &amp; Bubble Gum</h2>
 
           {/* Authentic centered titanium mockup.png overlapping the giant rainbow bubble letters */}
@@ -186,7 +195,7 @@ export const Era4HowSweet: React.FC = () => {
 
               {/* White pill music bar matching Screenshot 3 */}
               <div className={styles.v4MusicPill}>
-                <img src={currentSong.cover} alt="" className={styles.v4PillCover} />
+                <img loading="lazy" decoding="async" src={currentSong.cover} alt="" className={styles.v4PillCover} />
                 <div className={styles.v4PillText}>
                   <strong>{currentSong.title}</strong>
                   <span>{currentSong.sub}</span>
@@ -204,7 +213,7 @@ export const Era4HowSweet: React.FC = () => {
                     aria-label={songPlaying ? 'Pause instrumental' : 'Play instrumental'}
                     aria-pressed={songPlaying}
                   >
-                    <img src={songPlaying ? V4_BTN_PAUSE : V4_BTN_PLAY} alt="" />
+                    <img loading="lazy" decoding="async" src={songPlaying ? V4_BTN_PAUSE : V4_BTN_PLAY} alt="" />
                   </button>
                   <button
                     type="button"
@@ -212,7 +221,7 @@ export const Era4HowSweet: React.FC = () => {
                     onClick={() => switchSong(1)}
                     aria-label="Next instrumental"
                   >
-                    <img src={V4_BTN_NEXT} alt="" />
+                    <img loading="lazy" decoding="async" src={V4_BTN_NEXT} alt="" />
                   </button>
                 </div>
               </div>
@@ -231,7 +240,7 @@ export const Era4HowSweet: React.FC = () => {
                 </button>
 
                 <article className={styles.v4AlbumCard}>
-                  <img src={activeCard.img} alt={activeCard.title} className={styles.v4CardPhoto} />
+                  <img loading="lazy" decoding="async" src={activeCard.img} alt={activeCard.title} className={styles.v4CardPhoto} />
                   <div className={styles.v4CardBody}>
                     <span className={styles.v4CardEyebrow}>{activeCard.eyebrow}</span>
                     <h3 className={styles.v4CardTitle}>{activeCard.title}</h3>
@@ -257,7 +266,7 @@ export const Era4HowSweet: React.FC = () => {
                   onClick={() => selectHeroCard(0)}
                   aria-label="Select How Sweet card"
                 >
-                  <img src={V4_ICON_1} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_ICON_1} alt="" />
                 </button>
                 <button
                   type="button"
@@ -265,29 +274,30 @@ export const Era4HowSweet: React.FC = () => {
                   onClick={() => selectHeroCard(2)}
                   aria-label="Select Supernatural card"
                 >
-                  <img src={V4_ICON_2} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_ICON_2} alt="" />
                 </button>
                 <a
                   href="#v4-runway"
                   className={styles.v4DockIcon}
                   aria-label="Jump to Runway player"
                 >
-                  <img src={V4_ICON_3} alt="" />
-                  <img src={V4_BADGE} alt="Go!" className={styles.v4GoBadge} />
+                  <img loading="lazy" decoding="async" src={V4_ICON_3} alt="" />
+                  <img loading="lazy" decoding="async" src={V4_BADGE} alt="Go!" className={styles.v4GoBadge} />
                 </a>
               </div>
 
               {/* Authentic grey footer with NewJeans.kr white button (app-bottom.png) */}
-              <img src={V4_APP_BOTTOM} alt="" className={styles.v4AppBottom} />
+              <img loading="lazy" decoding="async" src={V4_APP_BOTTOM} alt="" className={styles.v4AppBottom} />
             </div>
 
-            <img src={V4_MOCKUP} alt="" aria-hidden="true" className={styles.v4PhoneShell} />
+            <img loading="lazy" decoding="async" src={V4_MOCKUP} alt="" aria-hidden="true" className={styles.v4PhoneShell} />
           </div>
         </div>
       </section>
 
       {/* SCENE 4.2 — SPRING 2024 "365" YELLOW SEASON'S GREETINGS + MIIGO */}
       <section className={styles.springSec} aria-label="Spring 2024 365 Season's Greetings and Miigo">
+        <Wallpaper src={WP_SPRING} scrim={0.1} tone="#f6d448" tint="#fff1a6" pos="center 40%" />
         <div className="container">
           <div className={`${styles.springHead} sd-reveal`}>
             <span className={styles.markerTag}>SPRING 2024 · “365”</span>
@@ -298,37 +308,20 @@ export const Era4HowSweet: React.FC = () => {
             </p>
           </div>
 
-          <div className={styles.sgGrid}>
-            {SG24_PHOTOS.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.sgCard}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `2024 Season's Greetings “365” #${i + 1}`,
-                    source: 'o-r-k-r.kr / Stephen Kim',
-                  })
-                }
-              >
-                <img src={src} alt={`2024 Season's Greetings photo ${i + 1}`} loading="lazy" />
-              </button>
-            ))}
-          </div>
+          <Collage
+            label="2024 Season's Greetings prints"
+            frame="poster"
+            tone="light"
+            items={SG24_PHOTOS.map((src, i): CollageItem => ({
+              src,
+              alt: `2024 Season's Greetings photo ${i + 1}`,
+              onOpen: () => open({ kind: 'image', src, title: `2024 Season's Greetings “365” #${i + 1}`, source: 'o-r-k-r.kr / Stephen Kim' }),
+            }))}
+          />
 
-          <div className={styles.miigoBand}>
-            {MIIGO_STICKERS.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`Miigo illustration ${i + 1}`}
-                className={styles.miigoSticker}
-                loading="lazy"
-              />
-            ))}
-          </div>
+        </div>
+        <Conveyor pieces={[...SET_BUNNY, ...SET_ADOR]} variant="bright" tilt={-1.4} dur={44} size={78} />
+        <div className="container">
 
           <div className={styles.miigoScrapRow} aria-label="Miigo Spring 2024 pasted clippings">
             <ScrapbookArtifact
@@ -359,14 +352,15 @@ export const Era4HowSweet: React.FC = () => {
 
       {/* SCENE 4.3 — RUNWAY PHONE (NEWJEANS.KR V4 FULL 6-MOVE CHOREOGRAPHY) */}
       <section id="v4-runway" className={styles.runwaySec} aria-label="NewJeans v4 Runway music player">
+        <Wallpaper src={WP_RUNWAY} scrim={0.74} pos="center 35%" />
         <div className="container">
           <div className={styles.runwayGrid}>
             <div className={`${styles.runwayCopy} sd-reveal`}>
               <span className={styles.monoKickerPink}>NEWJEANS.KR V4 · INTERACTIVE RUNWAY</span>
               <h3 className={styles.runwayHeading}>Walk the runway.</h3>
               <p className={styles.runwayLead}>
-                Every member’s full six-part choreography sequence—In, Walk, Jump, Dance, Pose, and
-                Out—upgraded directly from the original v4 site clips alongside the official
+                Every member’s full six-part choreography sequence, In, Walk, Jump, Dance, Pose, and
+                Out, upgraded directly from the original v4 site clips alongside the official
                 instrumental deck.
               </p>
 
@@ -426,7 +420,7 @@ export const Era4HowSweet: React.FC = () => {
                 </div>
 
                 <div className={styles.playerDeck}>
-                  <img src={currentSong.cover} alt="" className={styles.deckCover} />
+                  <img loading="lazy" decoding="async" src={currentSong.cover} alt="" className={styles.deckCover} />
                   <div className={styles.deckInfo}>
                     <strong>{currentSong.title} (Inst.)</strong>
                     <span>{currentSong.date}</span>
@@ -472,6 +466,7 @@ export const Era4HowSweet: React.FC = () => {
 
       {/* SCENE 4.4 — RECORD SHOP BRICK WALL + VOICE KEY-RINGS */}
       <section className={styles.brickSec} aria-label="Record shop brick wall and voice key-rings">
+        <Wallpaper src={WP_BRICK} scrim={0.55} />
         <div className="container">
           <div className={`${styles.brickHead} sd-reveal`}>
             <span className={styles.markerTagPink}>RECORD SHOP · VOICE KEY-RINGS</span>
@@ -502,7 +497,7 @@ export const Era4HowSweet: React.FC = () => {
                   aria-pressed={active}
                 >
                   <span className={styles.keyringHole} aria-hidden="true" />
-                  <img src={kr.img} alt="" className={styles.keyringImg} />
+                  <img loading="lazy" decoding="async" src={kr.img} alt="" className={styles.keyringImg} />
                   <span className={styles.keyringName}>{kr.member}</span>
                   <span className={styles.keyringStatus}>
                     <Volume2 size={14} /> {active ? 'PLAYING…' : `VOICE ${kr.tag}`}
@@ -518,7 +513,7 @@ export const Era4HowSweet: React.FC = () => {
               <ScrapbookArtifact
                 key={src}
                 src={src}
-                title={`How Sweet Cyber-Doodle Poster 0${idx + 2} — v1c3v1c3v1c3.gmbh`}
+                title={`How Sweet Cyber-Doodle Poster 0${idx + 2}: v1c3v1c3v1c3.gmbh`}
                 source="v1c3v1c3v1c3.gmbh"
                 caption={`doodle study #0${idx + 2}`}
                 date="'24 05"
@@ -530,7 +525,7 @@ export const Era4HowSweet: React.FC = () => {
             ))}
             <ScrapbookArtifact
               src={byName('studiomeet', 'howsweer_logo_sns_03.jpg')}
-              title="How Sweet Custom Wordmark Specimen — studiomeet.kr"
+              title="How Sweet Custom Wordmark Specimen: studiomeet.kr"
               source="studiomeet.kr"
               caption="How Sweet wordmarks"
               date="'24 05"
@@ -549,58 +544,25 @@ export const Era4HowSweet: React.FC = () => {
             />
           </div>
 
-          <div className={styles.brickCollage}>
-            {V1C3_POSTERS.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.brickPoster}
-                style={{ '--rot': `${i % 2 === 0 ? -2.5 : 2.5}deg` } as React.CSSProperties}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `How Sweet poster #${i + 1}`,
-                    source: 'v1c3v1c3v1c3.gmbh',
-                  })
-                }
-              >
-                <img src={src} alt={`How Sweet street poster ${i + 1}`} loading="lazy" />
-              </button>
-            ))}
-
-            {springFeed.slice(3, 11).map((p, i) => (
-              <button
-                key={p.key}
-                type="button"
-                className={styles.markerPrint}
-                style={{ '--rot': `${i % 2 === 0 ? 3 : -3}deg` } as React.CSSProperties}
-                onClick={() => open(springGallery[i + 3], springGallery, i + 3)}
-              >
-                <img src={p.src} alt="" loading="lazy" />
-                <span className={styles.markerDate}>{p.date}</span>
-              </button>
-            ))}
-
-            {JOONOTJO.slice(0, 3).map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={styles.brickPoster}
-                style={{ '--rot': `${i % 2 === 0 ? -3 : 2}deg` } as React.CSSProperties}
-                onClick={() =>
-                  open({
-                    kind: 'image',
-                    src,
-                    title: `Editorial art #${i + 1}`,
-                    source: '@joonotjo',
-                  })
-                }
-              >
-                <img src={src} alt="" loading="lazy" />
-              </button>
-            ))}
-          </div>
+          <Collage
+            label="How Sweet street posters and marker-dated prints"
+            frame="print"
+            tone="dark"
+            items={[
+              ...V1C3_POSTERS.slice(0, 3).map((src, i): CollageItem => ({
+                src, alt: `How Sweet street poster ${i + 1}`,
+                onOpen: () => open({ kind: 'image', src, title: `How Sweet poster #${i + 1}`, source: 'v1c3v1c3v1c3.gmbh' }),
+              })),
+              ...springFeed.slice(3, 8).map((p, i): CollageItem => ({
+                src: p.src, alt: p.date ? `Feed print dated ${p.date}` : 'Spring 2024 feed print', date: p.date,
+                onOpen: () => open(springGallery[i + 3], springGallery, i + 3),
+              })),
+              ...JOONOTJO.slice(0, 3).map((src, i): CollageItem => ({
+                src, alt: `Editorial art ${i + 1} by @joonotjo`,
+                onOpen: () => open({ kind: 'image', src, title: `Editorial art #${i + 1}`, source: '@joonotjo' }),
+              })),
+            ]}
+          />
         </div>
       </section>
 
@@ -636,7 +598,7 @@ export const Era4HowSweet: React.FC = () => {
                 aria-label={`Preview wallpaper pattern ${i + 1}`}
                 aria-pressed={i === activePattern}
               >
-                <img src={src} alt="" loading="lazy" />
+                <img decoding="async" src={src} alt="" loading="lazy" />
               </button>
             ))}
           </div>

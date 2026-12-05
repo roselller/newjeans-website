@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import styles from './Era3GetUp.module.css';
@@ -67,7 +68,7 @@ export const CandyIphone: React.FC = () => {
     }
   };
 
-  const summerFeed = FEED_PICKS.e3;
+  const summerFeed = photosBetween('get-up');
   const summerGallery = useMemo(
     () =>
       summerFeed.map((p) => ({
@@ -124,7 +125,7 @@ export const CandyIphone: React.FC = () => {
               >
                 {/* Authentic glossy New JEANS title over pearlescent sky */}
                 <div className={styles.v3TitleWrap}>
-                  <img src={MAIN_TITLE} alt="New JEANS Get Up" className={styles.v3MainTitle} />
+                  <img loading="lazy" decoding="async" src={MAIN_TITLE} alt="New JEANS Get Up" className={styles.v3MainTitle} />
                 </div>
 
                 {/* Authentic 2x2 naked tilted 3D sticker app buttons */}
@@ -141,7 +142,7 @@ export const CandyIphone: React.FC = () => {
                       onClick={() => setApp(item.id)}
                       aria-label={item.name}
                     >
-                      <img src={item.icon} alt="" className={styles.stickerAppIcon} />
+                      <img loading="lazy" decoding="async" src={item.icon} alt="" className={styles.stickerAppIcon} />
                       <span className="sr-only">{item.name}</span>
                     </motion.button>
                   ))}
@@ -209,7 +210,7 @@ export const CandyIphone: React.FC = () => {
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 20 }}
                   />
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={byName('v3', 'logo-new.png')}
                     alt="New logo overlay"
                     className={styles.newWordLayer}
@@ -227,7 +228,7 @@ export const CandyIphone: React.FC = () => {
                       onClick={() => setHeartIdx(i)}
                       aria-label={`${h.label} heart`}
                     >
-                      <img src={h.src} alt="" />
+                      <img loading="lazy" decoding="async" src={h.src} alt="" />
                     </button>
                   ))}
                 </div>
@@ -287,9 +288,9 @@ export const CandyIphone: React.FC = () => {
                   whileHover={{ scale: 1.04 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                   onClick={() => setRewardIdx((r) => (r + 1) % REWARDS.length)}
-                  aria-label="Next Phoning reward badge"
-                >
-                  <img src={REWARDS[rewardIdx].src} alt={REWARDS[rewardIdx].label} />
+ aria-label={REWARDS[rewardIdx].label}
+>
+                  <img loading="lazy" decoding="async" src={REWARDS[rewardIdx].src} alt={REWARDS[rewardIdx].label} />
                 </motion.button>
                 <p className={styles.rewardLabel}>
                   {REWARDS[rewardIdx].label} ({rewardIdx + 1} / {REWARDS.length})
@@ -326,7 +327,7 @@ export const CandyIphone: React.FC = () => {
                       onClick={() => open(summerGallery[idx], summerGallery, idx)}
                       aria-label={`View summer 2023 photo from ${p.date}`}
                     >
-                      <img src={p.src} alt="" loading="lazy" />
+                      <img decoding="async" src={p.src} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -342,12 +343,12 @@ export const CandyIphone: React.FC = () => {
           onClick={() => setApp('home')}
           aria-label="Return to iPhone Home screen"
         >
-          <img src={BOTTOM_NAV} alt="" className={styles.safariBarImg} />
+          <img loading="lazy" decoding="async" src={BOTTOM_NAV} alt="" className={styles.safariBarImg} />
         </button>
       </div>
 
       {/* Real transparent-center iPhone chassis overlay */}
-      <img src={IPHONE_MOCKUP} alt="" aria-hidden="true" className={styles.v3PhoneBezel} />
+      <img loading="lazy" decoding="async" src={IPHONE_MOCKUP} alt="" aria-hidden="true" className={styles.v3PhoneBezel} />
     </div>
   );
 };

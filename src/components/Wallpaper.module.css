@@ -1,0 +1,60 @@
+.wp {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wp img,
+.tile {
+  position: absolute;
+  left: 0;
+  top: -7%;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+}
+
+.tile {
+  background-repeat: repeat;
+}
+
+/* readability wash, then the section's own colour on top so the photo takes on its mood */
+.wp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(var(--scrim-c) / var(--scrim));
+}
+
+.wp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--tint);
+  mix-blend-mode: multiply;
+}
+
+/* Desktop: the photo is pinned to the viewport and the section scrolls across it like a window, so the whole frame is seen */
+@media (min-width: 900px) and (hover: hover) {
+  .wp { clip-path: inset(0); }
+  .wp img { position: fixed; top: 0; left: 0; width: 100vw; height: 100svh; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  @supports (animation-timeline: view()) {
+    .drift img,
+    .drift .tile {
+      animation: wp-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes wp-drift {
+  from { transform: translateY(5%); }
+  to { transform: translateY(-5%); }
+}

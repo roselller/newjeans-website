@@ -1,0 +1,8 @@
+---
+import ChapterPage from '@/components/ChapterPage.astro';
+import { bySlug } from '@/data/site';
+import { Summer2026Section } from '@/sections/Summer2026Section';
+---
+<ChapterPage chapter={bySlug('summer-2026')}>
+  <Summer2026Section client:visible />
+</ChapterPage>

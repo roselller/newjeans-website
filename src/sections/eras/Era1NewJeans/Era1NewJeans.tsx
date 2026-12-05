@@ -2,11 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, Layers, Play, Volume2, VolumeX } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MIXED } from '@/data/stickerSets';
 import styles from './Era1NewJeans.module.css';
 
 const ID_MEMBERS = [
@@ -98,7 +101,7 @@ type PhoningTab = 'messages' | 'photos' | 'calls' | 'calendar';
 const PHONING_MESSAGES = [
   { sender: 'Minji', time: '22:07', text: 'Bunnies!! Did you see the surprise clip tonight?', sticker: MEMBER_STICKERS[0] },
   { sender: 'Hanni', time: '22:08', text: 'We waited so long to finally say hello properly 🐰💙', sticker: MEMBER_STICKERS[3] },
-  { sender: 'Danielle', time: '22:09', text: 'Four songs, four totally different moods — which one is on repeat?', sticker: MEMBER_STICKERS[7] },
+  { sender: 'Danielle', time: '22:09', text: 'Four songs, four totally different moods: which one is on repeat?', sticker: MEMBER_STICKERS[7] },
   { sender: 'Haerin', time: '22:10', text: 'Check the flip-phone kiosk for all five ID cards.', sticker: MEMBER_STICKERS[10] },
   { sender: 'Hyein', time: '22:11', text: 'Welcome to our very first summer together!', sticker: MEMBER_STICKERS[14] },
 ];
@@ -141,7 +144,7 @@ export const Era1NewJeans: React.FC = () => {
     setPileOffsets((prev) => prev.map((v, i) => (i === pileIndex ? (v + 1) % len : v)));
   };
 
-  const autumnPicks = FEED_PICKS.e1;
+  const autumnPicks = photosBetween('new-jeans');
   const autumnGallery = useMemo(
     () =>
       autumnPicks.map((p) => ({
@@ -166,7 +169,7 @@ export const Era1NewJeans: React.FC = () => {
   return (
     <div id="e1" className={styles.era}>
       {/* SCENE 1.1 — AUTHENTIC NEWJEANS.KR V1 CENTERED CHROME PHONE ON PURE WHITE */}
-      <section className={styles.hero} aria-label="Era 1 — New Jeans chrome phone hero">
+      <section className={styles.hero} aria-label="Era 1: New Jeans chrome phone hero">
         {floatingDeco.map((d, i) => (
           <div
             key={i}
@@ -175,10 +178,10 @@ export const Era1NewJeans: React.FC = () => {
             style={{ '--rot': `${d.rot}deg`, '--dur': `${6 + (i % 3) * 1.4}s` } as React.CSSProperties}
           >
             {d.raw ? (
-              <img src={d.src} alt="" className={styles.decoRaw} />
+              <img loading="lazy" decoding="async" src={d.src} alt="" className={styles.decoRaw} />
             ) : (
               <div className={styles.decoPolaroid}>
-                <img src={d.src} alt="" />
+                <img loading="lazy" decoding="async" src={d.src} alt="" />
               </div>
             )}
           </div>
@@ -186,8 +189,8 @@ export const Era1NewJeans: React.FC = () => {
 
         <div className={`container ${styles.heroCenter}`}>
           <div className={styles.heroTopLabel}>
-            <span className={styles.eraKicker}>ERA 01 · JULY–AUGUST 2022 · NEWJEANS.KR V1</span>
-            <h2 className="sr-only">New Jeans — 2022 Debut</h2>
+            <span className={styles.eraKicker}>ERA 01 · JULY-AUGUST 2022 · NEWJEANS.KR V1</span>
+            <h2 className="sr-only">New Jeans: 2022 Debut</h2>
           </div>
 
           {/* Sculptural official pc-phone.png with live interactive sky-blue screen inside */}
@@ -197,7 +200,7 @@ export const Era1NewJeans: React.FC = () => {
               style={{ backgroundImage: `url(${V1_BG})` }}
             >
               <div className={styles.v1HeaderBlock}>
-                <img
+                <img loading="lazy" decoding="async"
                   src={V1_TITLE}
                   alt="NewJeans.kr"
                   className={styles.v1LogoTitle}
@@ -238,7 +241,7 @@ export const Era1NewJeans: React.FC = () => {
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: 'spring', stiffness: 460, damping: 24 }}
                   >
-                    <img src={svc.icon} alt="" className={styles.v1SvcImg} />
+                    <img loading="lazy" decoding="async" src={svc.icon} alt="" className={styles.v1SvcImg} />
                     <span className={styles.v1GelPill}>{svc.label}</span>
                   </motion.a>
                 ))}
@@ -250,18 +253,18 @@ export const Era1NewJeans: React.FC = () => {
             </div>
 
             {/* Real transparent-center molded silver 3D phone overlay */}
-            <img src={V1_PC_PHONE} alt="" aria-hidden="true" className={styles.v1PhoneShell} />
+            <img loading="lazy" decoding="async" src={V1_PC_PHONE} alt="" aria-hidden="true" className={styles.v1PhoneShell} />
           </div>
 
           <p className={styles.heroFootnote}>
-            Reinterpreting the July 2022 launch site—no countdown, just a silver Y2K phone on white
+            Reinterpreting the July 2022 launch site, no countdown, just a silver Y2K phone on white
             with glossy lime service pills.
           </p>
         </div>
       </section>
 
       {/* SCENE 1.2 — DEBUT DAY: FIVE CLIPS, ONE NIGHT */}
-      <section className={styles.debutSec} aria-label="Debut day — Five clips, one night">
+      <section className={styles.debutSec} aria-label="Debut day: Five clips, one night">
         <div className="container">
           <div className={`${styles.sectionHeaderLight} sd-reveal`}>
             <span className={styles.condLabel}>2022.07.22 · MIDNIGHT DROP</span>
@@ -301,7 +304,6 @@ export const Era1NewJeans: React.FC = () => {
                     i,
                   )
                 }
-                aria-label={`Play ${clip.label} with sound`}
               >
                 <span className={styles.debutBezel}>
                   <AutoVideo src={clip.src} label={clip.label} className={styles.debutVideo} />
@@ -322,10 +324,9 @@ export const Era1NewJeans: React.FC = () => {
                 className={`taped-print ${styles.debutPrint}`}
                 style={{ '--rot': `${idx % 2 === 0 ? -3 : 3}deg` } as React.CSSProperties}
                 onClick={() => open(autumnGallery[idx], autumnGallery, idx)}
-                aria-label={`Inspect photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" className={styles.debutPrintImg} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`Inspect photo from ${p.date}`} className={styles.debutPrintImg} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}
@@ -334,6 +335,7 @@ export const Era1NewJeans: React.FC = () => {
       </section>
 
       {/* SCENE 1.3 — CLUB ID CARD KIOSK */}
+      <Conveyor pieces={[...SET_BUNNY, ...SET_MIXED]} variant="dark" tilt={-1.4} dur={48} size={80} />
       <section id="idcard" className={styles.kioskSec} aria-label="Club ID card printing kiosk">
         <div className="container">
           <div className={styles.kioskLayout}>
@@ -371,7 +373,6 @@ export const Era1NewJeans: React.FC = () => {
                   type="button"
                   className={styles.limeBtnSm}
                   onClick={() => flipCard(-1)}
-                  aria-label="Previous ID card design"
                 >
                   <ChevronLeft size={18} />
                   <span>Prev</span>
@@ -383,7 +384,6 @@ export const Era1NewJeans: React.FC = () => {
                   type="button"
                   className={styles.limeBtnSm}
                   onClick={() => flipCard(1)}
-                  aria-label="Next ID card design"
                 >
                   <span>Next</span>
                   <ChevronRight size={18} />
@@ -405,7 +405,7 @@ export const Era1NewJeans: React.FC = () => {
             <div className={styles.monitorFrame}>
               <div className={styles.monitorTop}>
                 <span>KIOSK MONITOR // ID-PRINT-2022</span>
-                <img src={byName('v1', 'printing-icon.png')} alt="" className={styles.printingBadge} />
+                <img loading="lazy" decoding="async" src={byName('v1', 'printing-icon.png')} alt="" className={styles.printingBadge} />
               </div>
               <div className={styles.monitorViewport}>
                 <AnimatePresence mode="wait">
@@ -421,13 +421,12 @@ export const Era1NewJeans: React.FC = () => {
                       open({
                         kind: 'image',
                         src: currentCardUrl,
-                        title: `${currentMember.label} Club ID Card — Design 0${cardIdx + 1}`,
+                        title: `${currentMember.label} Club ID Card: Design 0${cardIdx + 1}`,
                         source: 'newjeans.kr (v1)',
                       })
                     }
-                    aria-label={`Expand ${currentMember.label} ID card edition ${cardIdx + 1}`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={currentCardUrl}
                       alt={`${currentMember.label} club ID card design ${cardIdx + 1}`}
                       className={styles.idCardImg}
@@ -507,7 +506,7 @@ export const Era1NewJeans: React.FC = () => {
                   <i>●</i>
                   <span>{logo.label}</span>
                 </span>
-                <img src={logo.src} alt={logo.label} className={styles.logoLoopImg} loading="lazy" />
+                <img decoding="async" src={logo.src} alt={logo.label} className={styles.logoLoopImg} loading="lazy" />
               </motion.button>
             ))}
           </div>
@@ -520,7 +519,7 @@ export const Era1NewJeans: React.FC = () => {
               {[...IG_LOGOS, ...MOVING_LOGOS.slice(5).map((m) => m.src), ...IG_LOGOS, ...MOVING_LOGOS.slice(5).map((m) => m.src)].map(
                 (src, i) => (
                   <div key={i} className={styles.neonCell}>
-                    <img src={src} alt="" loading="lazy" />
+                    <img decoding="async" src={src} alt="" loading="lazy" />
                   </div>
                 ),
               )}
@@ -530,7 +529,7 @@ export const Era1NewJeans: React.FC = () => {
       </section>
 
       {/* SCENE 1.5 — "MY ALBUM": DENIM BLUEPRINT GRID */}
-      <section className={styles.blueprintSec} aria-label="My Album — Denim blueprint grid">
+      <section className={styles.blueprintSec} aria-label="My Album: Denim blueprint grid">
         <div className="container">
           <div className={`${styles.sectionHeaderLight} sd-reveal`}>
             <span className={styles.condLabel}>1ST EP · MY ALBUM BLUEPRINT</span>
@@ -538,7 +537,7 @@ export const Era1NewJeans: React.FC = () => {
               Four tracks, <em>piles of fan sleeves.</em>
             </h3>
             <p className={styles.bodyLight}>
-              Click any sleeve stack to deal the top design to the back—paired with the original
+              Click any sleeve stack to deal the top design to the back, paired with the original
               Hurt zine spread and pinned typography posters.
             </p>
           </div>
@@ -560,10 +559,10 @@ export const Era1NewJeans: React.FC = () => {
 
                   <div className={styles.sleeveStack}>
                     {thirdUrl && (
-                      <img src={thirdUrl} alt="" aria-hidden="true" className={styles.sleeveBack2} />
+                      <img loading="lazy" decoding="async" src={thirdUrl} alt="" aria-hidden="true" className={styles.sleeveBack2} />
                     )}
                     {nextUrl && (
-                      <img src={nextUrl} alt="" aria-hidden="true" className={styles.sleeveBack1} />
+                      <img loading="lazy" decoding="async" src={nextUrl} alt="" aria-hidden="true" className={styles.sleeveBack1} />
                     )}
                     <motion.button
                       key={`${pile.id}-${offset}`}
@@ -577,7 +576,7 @@ export const Era1NewJeans: React.FC = () => {
                       onClick={() => cyclePile(pIdx, pile.sleeves.length)}
                       aria-label={`Next fan sleeve for ${pile.title}`}
                     >
-                      <img src={topUrl} alt={`${pile.title} fan sleeve`} className={styles.sleeveTopImg} />
+                      <img loading="lazy" decoding="async" src={topUrl} alt={`${pile.title} fan sleeve`} className={styles.sleeveTopImg} />
                     </motion.button>
                   </div>
 
@@ -643,7 +642,7 @@ export const Era1NewJeans: React.FC = () => {
               }
             >
               <span className={styles.pin} aria-hidden="true" />
-              <img
+              <img decoding="async"
                 src={byName('hooyounghoo', 'hurt_spread.jpg')}
                 alt="Hurt editorial zine spread"
                 className={styles.zineImg}
@@ -670,7 +669,7 @@ export const Era1NewJeans: React.FC = () => {
                   aria-label={`Inspect odd-hyphen poster ${idx + 1}`}
                 >
                   <span className={styles.pin} aria-hidden="true" />
-                  <img src={url} alt="" loading="lazy" />
+                  <img decoding="async" src={url} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -680,7 +679,7 @@ export const Era1NewJeans: React.FC = () => {
           <div className={styles.e1ScrapbookRow} aria-label="Era 1 pasted scrapbook clippings and vinyl stickers">
             <ScrapbookArtifact
               src={RAWBOY_PRINTS[0]}
-              title="Psychedelic Heart NewJeans Poster — @rawboy_0310"
+              title="Psychedelic Heart NewJeans Poster: @rawboy_0310"
               source="Instagram · @rawboy_0310"
               caption="70s groovy hearts"
               date="'22 08"
@@ -691,7 +690,7 @@ export const Era1NewJeans: React.FC = () => {
             />
             <ScrapbookArtifact
               src={SERYOUNG_SHEET}
-              title="NewJeans × Nike Seoul Emblem Sheet — seryoungpark.com"
+              title="NewJeans × Nike Seoul Emblem Sheet: seryoungpark.com"
               source="seryoungpark.com"
               caption="Seoul badge studies"
               variant="clipping"
@@ -734,10 +733,10 @@ export const Era1NewJeans: React.FC = () => {
 
                 {/* Authentic transparent heart-collage member cutouts + orbiting portraits */}
                 <div className={styles.heartCluster}>
-                  <img src={COOKIE_PROFILES[0]} alt="" className={`${styles.cutoutCirc} ${styles.cc1}`} />
-                  <img src={COOKIE_PROFILES[3]} alt="" className={`${styles.cutoutCirc} ${styles.cc3}`} />
-                  <img src={COOKIE_PROFILES[4]} alt="" className={`${styles.cutoutCirc} ${styles.cc5}`} />
-                  <img
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[0]} alt="" className={`${styles.cutoutCirc} ${styles.cc1}`} />
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[3]} alt="" className={`${styles.cutoutCirc} ${styles.cc3}`} />
+                  <img loading="lazy" decoding="async" src={COOKIE_PROFILES[4]} alt="" className={`${styles.cutoutCirc} ${styles.cc5}`} />
+                  <img loading="lazy" decoding="async"
                     src={V1_PHONING_COLLAGE}
                     alt="NewJeans 2022 Phoning heart collage"
                     className={styles.phoningCollageHero}
@@ -809,7 +808,7 @@ export const Era1NewJeans: React.FC = () => {
                 <div className={styles.dockTier}>
                   <div className={styles.dockShelfSub}>
                     <a href="#e1" className={styles.dockLinkTile}>
-                      <img src={byName('v1', 'android-icon-192x192.png')} alt="" />
+                      <img loading="lazy" decoding="async" src={byName('v1', 'android-icon-192x192.png')} alt="" />
                       <span>newjeans.kr</span>
                     </a>
                     <span className={styles.clickSpeech}>Click!</span>
@@ -822,7 +821,7 @@ export const Era1NewJeans: React.FC = () => {
             <div className={styles.chatDevice}>
               <div className={styles.chatHeader}>
                 <div className={styles.chatBrand}>
-                  <img src={PHONING_BADGE_P} alt="" className={styles.chatLogoIcon} />
+                  <img loading="lazy" decoding="async" src={PHONING_BADGE_P} alt="" className={styles.chatLogoIcon} />
                   <span className={styles.chatLogoWord}>PHONING</span>
                 </div>
                 <span className={styles.chatOnline}>
@@ -841,7 +840,7 @@ export const Era1NewJeans: React.FC = () => {
                         </div>
                         <p>{msg.text}</p>
                       </div>
-                      <img src={msg.sticker} alt={`${msg.sender} sticker`} className={styles.chatSticker} loading="lazy" />
+                      <img decoding="async" src={msg.sticker} alt={`${msg.sender} sticker`} className={styles.chatSticker} loading="lazy" />
                     </div>
                   ))}
 
@@ -854,7 +853,7 @@ export const Era1NewJeans: React.FC = () => {
                         className={styles.phoningPhotoBtn}
                         onClick={() => open(autumnGallery[idx], autumnGallery, idx)}
                       >
-                        <img src={p.src} alt="" loading="lazy" />
+                        <img decoding="async" src={p.src} alt="" loading="lazy" />
                       </button>
                     ))}
                   </div>
@@ -865,7 +864,7 @@ export const Era1NewJeans: React.FC = () => {
                     <p className={styles.callsIntro}>Autumn 2022 Live Calls · Phoning Archive</p>
                     <div className={styles.callsAvatars}>
                       {COOKIE_PROFILES.map((src, i) => (
-                        <img key={src} src={src} alt={ID_MEMBERS[i]?.label || ''} className={styles.callAv} />
+                        <img loading="lazy" decoding="async" key={src} src={src} alt={ID_MEMBERS[i]?.label || ''} className={styles.callAv} />
                       ))}
                     </div>
                     <p className={styles.callsSub}>
@@ -876,11 +875,11 @@ export const Era1NewJeans: React.FC = () => {
 
                 {phoningTab === 'calendar' && (
                   <ul className={styles.calList}>
-                    <li><strong>2022.07.22</strong> — “Attention” surprise music video drop</li>
-                    <li><strong>2022.07.23</strong> — “Hype Boy” four-part member music videos</li>
-                    <li><strong>2022.07.25</strong> — “Hurt” music video release</li>
-                    <li><strong>2022.08.01</strong> — 1st EP <em>New Jeans</em> digital release &amp; “Cookie”</li>
-                    <li><strong>2022.08.08</strong> — Physical bag &amp; Bluebook album release</li>
+                    <li><strong>2022.07.22</strong>: “Attention” surprise music video drop</li>
+                    <li><strong>2022.07.23</strong>: “Hype Boy” four-part member music videos</li>
+                    <li><strong>2022.07.25</strong>: “Hurt” music video release</li>
+                    <li><strong>2022.08.01</strong>: 1st EP <em>New Jeans</em> digital release &amp; “Cookie”</li>
+                    <li><strong>2022.08.08</strong>: Physical bag &amp; Bluebook album release</li>
                   </ul>
                 )}
               </div>
@@ -891,7 +890,7 @@ export const Era1NewJeans: React.FC = () => {
         {/* Autumn 2022 camera-roll marquee */}
         <div className={styles.rollWrap}>
           <div className="container">
-            <p className={styles.rollLabel}>CAMERA ROLL · AUTUMN 2022 (@NewJeans_twt) — HOVER TO PAUSE, CLICK TO EXPAND</p>
+            <p className={styles.rollLabel}>CAMERA ROLL · AUTUMN 2022 (@NewJeans_twt): HOVER TO PAUSE, CLICK TO EXPAND</p>
           </div>
           <div className="marquee-shell">
             <div className={`marquee-track ${styles.rollTrack}`} style={{ '--mq-dur': '52s' } as React.CSSProperties}>
@@ -903,9 +902,8 @@ export const Era1NewJeans: React.FC = () => {
                     type="button"
                     className={`taped-print ${styles.rollPrint}`}
                     onClick={() => open(autumnGallery[origIdx], autumnGallery, origIdx)}
-                    aria-label={`View autumn 2022 photo from ${p.date}`}
                   >
-                    <img src={p.src} alt="" className={styles.rollImg} loading="lazy" />
+                    <img decoding="async" src={p.src} alt={`View autumn 2022 photo from ${p.date}`} className={styles.rollImg} loading="lazy" />
                     <span className="camera-date">{p.stamp}</span>
                   </button>
                 );

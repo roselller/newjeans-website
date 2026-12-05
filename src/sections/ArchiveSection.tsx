@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Music, Play } from 'lucide-react';
 import { allUrls } from '@/data/assetIndex';
 import { CREDITS } from '@/data/credits';
 import { useLightbox, type LightboxItem } from '@/context/LightboxContext';
+import { thumb } from '@/data/thumb';
 import styles from './ArchiveSection.module.css';
 
 interface AssetRecord {
@@ -206,7 +207,7 @@ export const ArchiveSection: React.FC = () => {
           <p className={styles.lead}>
             All {assets ? assets.length.toLocaleString() : '1,007'} design pieces and{' '}
             {feedData ? feedData.posts.length.toLocaleString() : '2,668'} official social posts
-            archived across 2022–2026. Click any item to open it in the Lightbox.
+            archived across 2022-2026. Click any item to open it in the Lightbox.
           </p>
         </header>
 
@@ -257,9 +258,9 @@ export const ArchiveSection: React.FC = () => {
                 bannerIdx,
               )
             }
-            aria-label={`Inspect channel banner ${bannerIdx + 1}`}
-          >
-            <img src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
+ aria-label={`NewJeans channel banner ${bannerIdx + 1}`}
+>
+            <img loading="lazy" decoding="async" src={BANNERS[bannerIdx]} alt={`NewJeans channel banner ${bannerIdx + 1}`} />
           </button>
 
           <div className={styles.avatarRow} aria-label="Official profile avatars">
@@ -278,7 +279,7 @@ export const ArchiveSection: React.FC = () => {
                 }
                 aria-label={`Inspect profile avatar ${idx + 1}`}
               >
-                <img src={url} alt="" loading="lazy" />
+                <img decoding="async" src={thumb(url)} alt="" loading="lazy" />
               </button>
             ))}
           </div>
@@ -323,11 +324,11 @@ export const ArchiveSection: React.FC = () => {
                 type="button"
                 className={styles.assetTile}
                 onClick={() => openAssetLightbox(item)}
-                title={`${item.src} — click to inspect`}
-                aria-label={`Inspect ${item.name} from ${item.group}`}
+                title={`${item.src}: click to inspect`}
               >
+                <span className="sr-only">Inspect {item.name} from {item.group}. </span>
                 {item.cell ? (
-                  <img src={item.cell} alt="" loading="lazy" />
+                  <img decoding="async" src={item.cell} alt="" loading="lazy" />
                 ) : item.audio ? (
                   <span className={styles.audioCell}>
                     <Music size={20} />
@@ -438,8 +439,8 @@ export const ArchiveSection: React.FC = () => {
                   type="button"
                   className={styles.feedTile}
                   onClick={() => openFeedLightbox(idx)}
-                  aria-label={`Inspect ${acctIdx === 0 ? '@NewJeans_twt' : '@NewJeans_ADOR'} ${isVideo ? 'video' : 'photo'} from ${date}`}
                 >
+                  <span className="sr-only">Inspect {acctIdx === 0 ? '@NewJeans_twt' : '@NewJeans_ADOR'} {isVideo ? 'video' : 'photo'} from {date}. </span>
                   <span
                     className={styles.feedThumb}
                     style={{

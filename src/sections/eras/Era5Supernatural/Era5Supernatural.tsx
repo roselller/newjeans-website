@@ -2,22 +2,26 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useAudio } from '@/context/AudioContext';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_MEMBERS, SET_ADOR } from '@/data/stickerSets';
 import styles from './Era5Supernatural.module.css';
 
 const CRT_STILLS = [
   { ch: 'CH 01', src: byName('nayeon', 'NJ_S03_SUPERNATURAL_PHOTOSHOOT_CLIP.00_00_05_20.Still007_1440.png'), label: 'Supernatural Still 01' },
   { ch: 'CH 02', src: byName('nayeon', 'NJ_S03_SUPERNATURAL_PHOTOSHOOT_CLIP.00_00_06_23.Still001_1440.png'), label: 'Supernatural Still 02' },
   { ch: 'CH 03', src: byName('nayeon', 'NJ_S03_SUPERNATURAL_PHOTOSHOOT_CLIP.00_00_20_13.Still013_1440.png'), label: 'Supernatural Still 03' },
-  { ch: 'CH 04', src: byName('nayeon', 'dreams_minji_1440.png'), label: 'Dreams — Minji' },
-  { ch: 'CH 05', src: byName('nayeon', 'dreams_hanni_1440.png'), label: 'Dreams — Hanni' },
-  { ch: 'CH 06', src: byName('nayeon', 'dreams_danielle_1440.png'), label: 'Dreams — Danielle' },
-  { ch: 'CH 07', src: byName('nayeon', 'dreams_haerin_1440.png'), label: 'Dreams — Haerin' },
-  { ch: 'CH 08', src: byName('nayeon', 'dreams_hyein_1440.png'), label: 'Dreams — Hyein' },
+  { ch: 'CH 04', src: byName('nayeon', 'dreams_minji_1440.png'), label: 'Dreams: Minji' },
+  { ch: 'CH 05', src: byName('nayeon', 'dreams_hanni_1440.png'), label: 'Dreams: Hanni' },
+  { ch: 'CH 06', src: byName('nayeon', 'dreams_danielle_1440.png'), label: 'Dreams: Danielle' },
+  { ch: 'CH 07', src: byName('nayeon', 'dreams_haerin_1440.png'), label: 'Dreams: Haerin' },
+  { ch: 'CH 08', src: byName('nayeon', 'dreams_hyein_1440.png'), label: 'Dreams: Hyein' },
 ];
 
 const RIGHT_NOW_LOOPS = [1, 2, 3, 4, 5, 6].map((n) => ({
@@ -38,6 +42,7 @@ const JP_PORTRAITS = [
 ];
 
 const BUNINI_TILE = byName('buniniCafe', 'bg_ptn.png');
+const WP_DOME = byName('pivote', 'Murakami NewJeans World Design 3');
 const MURAKAMI_WORLD = byName('pivote', 'Murakami NewJeans World Design 1.jpg');
 const PIVOTE_FACE_SHEET = byName('pivote', 'Model Face Design sheet.png');
 const PIVOTE_POSE_SHEET = byName('pivote', 'Model Pose Design sheet.jpg');
@@ -50,7 +55,7 @@ export const Era5Supernatural: React.FC = () => {
   const { currentId, isPlaying, toggle } = useAudio();
   const { open } = useLightbox();
 
-  const summer24Feed = FEED_PICKS.e5;
+  const summer24Feed = photosBetween('supernatural');
   const summer24Gallery = useMemo(
     () =>
       summer24Feed.map((p) => ({
@@ -66,14 +71,14 @@ export const Era5Supernatural: React.FC = () => {
   return (
     <div id="e5" className={styles.era}>
       {/* SCENE 5.1 — CRT TV WALL HERO + VHS TRACKLIST */}
-      <section id="s-supernatural" className={styles.crtSec} aria-label="Era 5 — Supernatural Tokyo CRT TV wall">
+      <section id="s-supernatural" className={styles.crtSec} aria-label="Era 5: Supernatural Tokyo CRT TV wall">
         <div className={styles.scanlines} aria-hidden="true" />
         <div className={`container ${styles.crtInner}`}>
           <header className={`${styles.crtHeader} sd-reveal`}>
             <span className={styles.dotKicker}>ERA 05 · JUNE 2024 · JAPAN DEBUT · NEWJEANS.JP</span>
             <h2 className={styles.rainbowHeading}>SUPERNATURAL</h2>
             <p className={styles.jpSub}>
-              ニュージーンズ 東京デビュー — Late-night Tokyo CRT monitors, chrome bevels, New Jack
+              ニュージーンズ 東京デビュー: Late-night Tokyo CRT monitors, chrome bevels, New Jack
               Swing grooves, and two nights at Tokyo Dome.
             </p>
           </header>
@@ -99,10 +104,9 @@ export const Era5Supernatural: React.FC = () => {
                       idx,
                     )
                   }
-                  aria-label={`Inspect ${st.label}`}
                 >
                   <span className={styles.crtGlass}>
-                    <img src={st.src} alt={st.label} loading="lazy" />
+                    <img decoding="async" src={st.src} alt={st.label} loading="lazy" />
                     <span className={styles.crtOsd}>{st.ch}</span>
                   </span>
                   <span className={styles.crtChin}>
@@ -174,10 +178,11 @@ export const Era5Supernatural: React.FC = () => {
       </section>
 
       {/* SCENE 5.2 — RIGHT NOW: MURAKAMI FLOWER-TILE SCENE */}
+      <Conveyor pieces={[...SET_ADOR, ...SET_MEMBERS]} variant="pink" tilt={1.6} dur={50} size={80} reverse />
       <section
         className={styles.murakamiSec}
         style={{ backgroundImage: `linear-gradient(rgba(11,16,48,.76), rgba(11,16,48,.82)), url(${MURAKAMI_WORLD})` }}
-        aria-label="Right Now — Murakami flower world"
+        aria-label="Right Now: Murakami flower world"
       >
         <div className="container">
           <div className={`${styles.muraHead} sd-reveal`}>
@@ -208,7 +213,7 @@ export const Era5Supernatural: React.FC = () => {
                   )
                 }
               >
-                <img src={lp.src} alt={lp.label} loading="lazy" />
+                <img decoding="async" src={lp.src} alt={lp.label} loading="lazy" />
                 <span>{lp.label}</span>
               </button>
             ))}
@@ -218,7 +223,7 @@ export const Era5Supernatural: React.FC = () => {
           <div className={styles.pivoteScrapRow} aria-label="Studio Pivote pencil character sheets and Murakami world clippings">
             <ScrapbookArtifact
               src={PIVOTE_FACE_SHEET}
-              title="Right Now Character Expression Model Sheet — Studio Pivote"
+              title="Right Now Character Expression Model Sheet: Studio Pivote"
               source="studiopivote.com"
               caption="HR / MJ / DN / HN / HI expressions"
               date="'24 06"
@@ -229,7 +234,7 @@ export const Era5Supernatural: React.FC = () => {
             />
             <ScrapbookArtifact
               src={PIVOTE_POSE_SHEET}
-              title="Right Now Character Pose Design Sheet — Studio Pivote"
+              title="Right Now Character Pose Design Sheet: Studio Pivote"
               source="studiopivote.com"
               caption="animator pose sheet"
               date="'24 06"
@@ -240,7 +245,7 @@ export const Era5Supernatural: React.FC = () => {
             />
             <ScrapbookArtifact
               src={MURAKAMI_WORLD_2}
-              title="Murakami × NewJeans World Concept 02 — Studio Pivote"
+              title="Murakami × NewJeans World Concept 02: Studio Pivote"
               source="studiopivote.com"
               caption="flower world concept"
               variant="clipping"
@@ -252,7 +257,7 @@ export const Era5Supernatural: React.FC = () => {
 
           <div className={styles.muraStickers}>
             {MURAKAMI_STICKERS.map((src, i) => (
-              <img
+              <img decoding="async"
                 key={src}
                 src={src}
                 alt={`Murakami collab sticker ${i + 1}`}
@@ -267,9 +272,10 @@ export const Era5Supernatural: React.FC = () => {
 
       {/* SCENE 5.3 — TOKYO DOME: BUNNIES CAMP 2024 + VHS FEED STRIP + 2ND ANNIV CLIP */}
       <section className={styles.domeSec} aria-label="Bunnies Camp 2024 Tokyo Dome">
+        <Wallpaper src={WP_DOME} scrim={0.5} />
         <div className="container">
           <div className={`${styles.domeHead} sd-reveal`}>
-            <span className={styles.dotKicker}>2024.06.26 – 2024.06.27 · TOKYO DOME</span>
+            <span className={styles.dotKicker}>2024.06.26 to 2024.06.27 · TOKYO DOME</span>
             <h3 className={styles.rainbowHeadingSm}>BUNNIES CAMP 2024</h3>
             <p className={styles.jpSub}>
               Two sold-out nights at Tokyo Dome just 1 year and 11 months after debut.
@@ -311,8 +317,9 @@ export const Era5Supernatural: React.FC = () => {
                           source: 'o-r-k-r.kr',
                         })
                       }
-                    >
-                      <img src={src} alt={`Bunnies Camp banner ${i + 1}`} loading="lazy" />
+ aria-label={`Bunnies Camp banner ${i + 1}`}
+>
+                      <img decoding="async" src={src} alt={`Bunnies Camp banner ${i + 1}`} loading="lazy" />
                     </button>
                   ))}
                 </div>
@@ -331,19 +338,20 @@ export const Era5Supernatural: React.FC = () => {
                   open({
                     kind: 'image',
                     src,
-                    title: `Bunnies Camp Tokyo Dome — WOWOW Broadcast Still ${i + 1}`,
+                    title: `Bunnies Camp Tokyo Dome: WOWOW Broadcast Still ${i + 1}`,
                     source: 'WOWOW Japan',
                   })
                 }
-              >
-                <img src={src} alt={`Tokyo Dome broadcast still ${i + 1}`} loading="lazy" />
+ aria-label={`Tokyo Dome broadcast still ${i + 1}`}
+>
+                <img decoding="async" src={src} alt={`Tokyo Dome broadcast still ${i + 1}`} loading="lazy" />
               </button>
             ))}
           </div>
 
           {/* Scrolling VHS-framed feed photo strip (Jun–Aug 2024) */}
           <div className={styles.vhsStripWrap}>
-            <p className={styles.vhsStripLabel}>VHS FEED ARCHIVE · JUN–AUG 2024 (HOVER TO PAUSE)</p>
+            <p className={styles.vhsStripLabel}>VHS FEED ARCHIVE · JUN-AUG 2024 (HOVER TO PAUSE)</p>
             <div className="marquee-shell">
               <div className={`marquee-track ${styles.vhsTrack}`} style={{ '--mq-dur': '50s' } as React.CSSProperties}>
                 {[...summer24Feed, ...summer24Feed].map((p, i) => {
@@ -354,10 +362,10 @@ export const Era5Supernatural: React.FC = () => {
                       type="button"
                       className={styles.vhsFrameCard}
                       onClick={() => open(summer24Gallery[origIdx], summer24Gallery, origIdx)}
-                      aria-label={`Inspect photo from ${p.date}`}
                     >
                       <span className={styles.vhsHeadBar}>PLAY ▶ {p.stamp}</span>
-                      <img src={p.src} alt="" loading="lazy" />
+                      <span className="sr-only">Inspect photo from {p.date}</span>
+                      <img decoding="async" src={p.src} alt="" loading="lazy" />
                     </button>
                   );
                 })}
@@ -387,7 +395,6 @@ export const Era5Supernatural: React.FC = () => {
                   source: '@NewJeans_ADOR',
                 })
               }
-              aria-label="Play 2nd Anniversary clip with sound"
             >
               <AutoVideo
                 src="/media/vid/feed/anniv24.mp4"
@@ -406,12 +413,12 @@ export const Era5Supernatural: React.FC = () => {
       <section
         className={styles.jpSec}
         style={{ backgroundImage: `url(${BUNINI_TILE})` }}
-        aria-label="newjeans.jp — Japan official fan club portraits"
+        aria-label="newjeans.jp: Japan official fan club portraits"
       >
         <div className={styles.jpVeil} aria-hidden="true" />
         <div className={`container ${styles.jpInner}`}>
           <div className={styles.jpHeader}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('jp4', 'fclogo.png')}
               alt="NewJeans Japan Official Fanclub"
               className={styles.jpLogo}
@@ -430,18 +437,18 @@ export const Era5Supernatural: React.FC = () => {
                 transition={{ type: 'spring', stiffness: 360, damping: 22 }}
                 onClick={() =>
                   open(
-                    { kind: 'image', src: p.src, title: `${p.name} — newjeans.jp`, source: 'newjeans.jp' },
+                    { kind: 'image', src: p.src, title: `${p.name}: newjeans.jp`, source: 'newjeans.jp' },
                     JP_PORTRAITS.map((x) => ({
                       kind: 'image' as const,
                       src: x.src,
-                      title: `${x.name} — newjeans.jp`,
+                      title: `${x.name}: newjeans.jp`,
                       source: 'newjeans.jp',
                     })),
                     idx,
                   )
                 }
               >
-                <img src={p.src} alt={`${p.name} newjeans.jp portrait`} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`${p.name} newjeans.jp portrait`} loading="lazy" />
                 <span>{p.name}</span>
               </motion.button>
             ))}

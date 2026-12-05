@@ -1,0 +1,8 @@
+---
+import ChapterPage from '@/components/ChapterPage.astro';
+import { bySlug } from '@/data/site';
+import { EraPauseSection } from '@/sections/EraPauseSection';
+---
+<ChapterPage chapter={bySlug('pause')}>
+  <EraPauseSection client:visible />
+</ChapterPage>

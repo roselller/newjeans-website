@@ -1,0 +1,96 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  padding: 1rem 0 3rem;
+}
+
+.frame {
+  grid-column: span var(--span, 4);
+  margin: var(--mt, 0) 0 0 var(--ml, 0);
+  rotate: var(--rot, 0deg);
+  z-index: var(--z, 1);
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: rotate 0.35s cubic-bezier(0.16, 1, 0.3, 1), scale 0.35s cubic-bezier(0.16, 1, 0.3, 1), translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.frame:hover,
+.frame:focus-visible {
+  rotate: 0deg;
+  scale: 1.05;
+  translate: 0 -0.4rem;
+  z-index: 20;
+}
+
+.print .frame {
+  background: #fff;
+  padding: 0.5rem 0.5rem 1.5rem;
+  border-radius: 2px;
+}
+
+.print .cap {
+  position: absolute;
+  inset: auto 0 0.2rem 0;
+  text-align: center;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 0.95rem;
+  color: #0b0b0e;
+  line-height: 1.2;
+}
+
+.poster .frame {
+  border: 3px solid #16120b;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 6px 6px 0 #16120b;
+}
+
+.poster .cap {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  background: #fff37a;
+  border: 2px solid #16120b;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 0.9rem;
+  color: #16120b;
+}
+
+.dark .frame { filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.55)); }
+.light .frame { filter: drop-shadow(0 14px 22px rgb(20 12 40 / 0.28)); }
+
+@media (max-width: 899px) {
+  .board {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1.2rem 1rem 2rem;
+    margin-inline: calc(var(--gutter, 1rem) * -1);
+    scrollbar-width: none;
+  }
+  .frame {
+    flex: 0 0 min(72vw, 320px);
+    margin: 0;
+    scroll-snap-align: center;
+  }
+  .frame:nth-child(odd) { margin-top: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame { transition: none; }
+}

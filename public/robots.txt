@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://newjeans-down-memory-lane.example/sitemap-index.xml

@@ -87,7 +87,7 @@
 .tbNote {
   font-size: 10.5px;
   font-weight: 700;
-  opacity: 0.84;
+  opacity: 0.95;
   text-transform: uppercase;
 }
 
@@ -523,6 +523,8 @@
   border-top: 4px solid #1b1433;
   border-bottom: 4px solid #1b1433;
   overflow: hidden;
+  position: relative;
+  isolation: isolate;
 }
 
 .comicMasthead {
@@ -530,6 +532,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: min(100%, 800px);
+  padding: 18px 24px 20px;
+  background: #fff8fc;
+  border: 3px solid #1b1433;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #1b1433;
 }
 
 .comicBadge {
@@ -905,6 +913,9 @@
 .asapSec {
   background: linear-gradient(180deg, #f6f1ff 0%, #eaf1ff 55%, #f9efff 100%);
   padding: clamp(72px, 8vw, 118px) 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .asapHead {

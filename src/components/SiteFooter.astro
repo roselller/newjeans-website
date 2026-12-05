@@ -1,0 +1,46 @@
+---
+import { CREDITS } from '@/data/credits';
+import { SITE, CHAPTERS } from '@/data/site';
+interface Props { wear?: number }
+const { wear } = Astro.props;
+---
+<footer class="site-footer" data-layer="content" data-wear={wear}>
+  <div class="site-footer__top">
+    <p class="site-footer__line">Four years, one pair.</p>
+    <nav aria-label="Chapters" class="site-footer__nav">
+      {CHAPTERS.map((c) => <a href={c.href}>{c.title}</a>)}
+    </nav>
+  </div>
+  <details class="site-footer__credits">
+    <summary>Sources and credits</summary>
+    <ul>
+      {CREDITS.map((c) => (
+        <li><strong>{c.source}</strong><span>{c.role}</span></li>
+      ))}
+    </ul>
+  </details>
+  <p class="site-footer__fine">{SITE.disclaimer} Images and audio belong to their original owners and are shown here as an archive tribute.</p>
+</footer>
+
+<style is:global>
+  .site-footer {
+    position: relative; z-index: var(--z-content);
+    padding: clamp(4rem, 8vw, 9rem) var(--gutter) calc(var(--gutter) * 3.2);
+    display: grid; gap: calc(var(--u) * 3);
+    border-top: 1px dashed var(--c-line);
+  }
+  .site-footer__top { display: grid; gap: calc(var(--u) * 2); }
+  .site-footer__line { font-family: var(--f-label); font-weight: 600; font-size: var(--t-xl); line-height: 0.92; text-transform: uppercase; letter-spacing: 0.005em; }
+  .site-footer__nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+  .site-footer__nav a, .site-footer__credits summary {
+    font-family: var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; font-size: var(--t-s);
+    min-height: 44px; display: inline-flex; align-items: center; cursor: pointer;
+    text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.35em; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px;
+    transition: text-decoration-style 0.2s, translate 0.5s var(--ease-out);
+  }
+  .site-footer__nav a:hover { text-decoration-style: solid; translate: 0 -2px; }
+  .site-footer__credits ul { list-style: none; padding: 0; margin-top: var(--u); display: grid; gap: 0.7rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .site-footer__credits li { display: grid; gap: 0.1rem; font-size: var(--t-s); color: var(--c-muted); }
+  .site-footer__credits strong { color: var(--c-fg); font-weight: 600; }
+  .site-footer__fine { font-size: var(--t-s); color: var(--c-muted); max-width: 64ch; }
+</style>

@@ -304,6 +304,9 @@
   background: #f6d448;
   color: #16120b;
   padding: clamp(68px, 8vw, 114px) 0;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
 }
 
 .springHead {
@@ -312,6 +315,11 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 20px 26px 24px;
+  background: #f6d448;
+  border: 3px solid #16120b;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #16120b;
 }
 
 .markerTag {
@@ -384,6 +392,9 @@
 
 /* 4.3 Runway Phone */
 .runwaySec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: #0b0b0f;
   padding: clamp(72px, 8vw, 120px) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -452,7 +463,7 @@
 .ctrlPillHot {
   background: #ff4fa3;
   border-color: #ff4fa3;
-  color: #ffffff;
+  color: #1a0a20;
 }
 
 .ctrlPillYellow {
@@ -562,6 +573,9 @@
 
 /* 4.4 Record Shop Brick Wall */
 .brickSec {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
   background-color: #161113;
   background-image:
     linear-gradient(335deg, rgba(255, 255, 255, 0.04) 23px, transparent 23px),

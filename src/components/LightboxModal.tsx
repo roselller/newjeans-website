@@ -17,7 +17,28 @@ export const LightboxModal: React.FC = () => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const dialog = () => document.querySelector<HTMLElement>('[data-lightbox-dialog]');
+    // Move focus into the dialog, then trap Tab inside it.
+    requestAnimationFrame(() => dialog()?.querySelector<HTMLElement>('button')?.focus());
+
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const focusables = dialog()?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables && focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const active = document.activeElement;
+          if (e.shiftKey && (active === first || !dialog()?.contains(active))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (active === last || !dialog()?.contains(active))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowRight' && hasMultiple) next();
       if (e.key === 'ArrowLeft' && hasMultiple) prev();
@@ -42,6 +63,7 @@ export const LightboxModal: React.FC = () => {
           key="lightbox-backdrop"
           className={styles.backdrop}
           role="dialog"
+          data-lightbox-dialog
           aria-modal="true"
           aria-label={item.title || item.caption || 'Media viewer'}
           initial={{ opacity: 0 }}
@@ -92,7 +114,7 @@ export const LightboxModal: React.FC = () => {
               )}
 
               {item.kind === 'image' && (
-                <img
+                <img loading="lazy" decoding="async"
                   src={item.src}
                   alt={item.title || item.caption || 'Archive image'}
                   className={styles.mediaImg}

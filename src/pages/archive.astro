@@ -1,0 +1,13 @@
+---
+import ChapterPage from '@/components/ChapterPage.astro';
+import { bySlug } from '@/data/site';
+import { ArchiveSection } from '@/sections/ArchiveSection';
+---
+<ChapterPage chapter={bySlug('archive')}>
+  <p class="archive-note">Looking for more? The fan-run <a href="https://sites.google.com/view/newjeans-photo-archive/" target="_blank" rel="noopener">NewJeans Photo Archive<span class="sr-only"> (opens in a new tab)</span></a> keeps its own collection, and its keepers share updates at <a href="https://linktr.ee/newjeansarchive" target="_blank" rel="noopener">linktr.ee/newjeansarchive<span class="sr-only"> (opens in a new tab)</span></a>. Nothing from it is copied here.</p>
+  <ArchiveSection client:visible />
+</ChapterPage>
+<style is:global>
+  .archive-note { position: relative; z-index: var(--z-content); max-width: 52rem; padding: var(--u) var(--gutter) 0; font-size: var(--t-s); color: var(--c-muted); }
+  .archive-note a { color: var(--c-fg); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.3em; padding-block: 0.5rem; display: inline-block; }
+</style>

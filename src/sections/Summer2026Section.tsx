@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, Play } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import styles from './Summer2026Section.module.css';
@@ -22,13 +23,13 @@ const SUMMER_FILMS = Array.from({ length: 10 }, (_, idx) => ({
 const MILESTONE_STATS = [
   { value: '4', label: 'Years since “Attention” debuted on July 22, 2022' },
   { value: '16', label: 'Discography tracks spanning five distinct visual eras' },
-  { value: '2,668', label: 'Official feed photos & clips preserved across 2022–2026' },
+  { value: '2,668', label: 'Official feed photos & clips preserved across 2022-2026' },
   { value: '1,007', label: 'Archived site assets, stickers, loops & studies in this tribute' },
 ];
 
 export const Summer2026Section: React.FC = () => {
   const { open } = useLightbox();
-  const picks2026 = FEED_PICKS.y2026;
+  const picks2026 = photosBetween('summer-2026');
 
   // Separate July 2026 photos (tucked into the 10-film collage) from the rest of 2026
   const julyPhotos = useMemo(
@@ -69,17 +70,17 @@ export const Summer2026Section: React.FC = () => {
       id="y2026"
       className={styles.section}
       style={{ backgroundImage: `url(${PINK_CLOUD_BG})` }}
-      aria-label="Summer of NewJeans — 2026"
+      aria-label="Summer of NewJeans: 2026"
     >
       <div className={styles.cloudWash} aria-hidden="true" />
-      <img
+      <img loading="lazy" decoding="async"
         src={PINK_CLOUD_GIF}
         alt=""
         aria-hidden="true"
         className={`${styles.floatCloud} ${styles.cloudTR} float-gentle`}
         style={{ '--dur': '7.4s', '--rot': '5deg' } as React.CSSProperties}
       />
-      <img
+      <img loading="lazy" decoding="async"
         src={BLUE_CLOUD_GIF}
         alt=""
         aria-hidden="true"
@@ -112,7 +113,6 @@ export const Summer2026Section: React.FC = () => {
                   whileHover={{ y: -8, rotate: 0, scale: 1.02 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                   onClick={() => open(filmGallery[idx], filmGallery, idx)}
-                  aria-label={`Play ${film.title} with sound`}
                 >
                   <span className={styles.filmFrame}>
                     <AutoVideo src={film.src} label={film.title} className={styles.filmVid} />
@@ -140,10 +140,9 @@ export const Summer2026Section: React.FC = () => {
                         source: tuckedPhoto.acct,
                       })
                     }
-                    aria-label={`Inspect July 2026 photo from ${tuckedPhoto.date}`}
                   >
                     <span className="taped-print-tape" aria-hidden="true" />
-                    <img src={tuckedPhoto.src} alt="" loading="lazy" />
+                    <img decoding="async" src={tuckedPhoto.src} alt={`Inspect July 2026 photo from ${tuckedPhoto.date}`} loading="lazy" />
                     <span className="camera-date">{tuckedPhoto.stamp}</span>
                   </button>
                 )}
@@ -163,10 +162,9 @@ export const Summer2026Section: React.FC = () => {
                 className={`taped-print ${styles.restPrint}`}
                 style={{ transform: `rotate(${idx % 2 === 0 ? -2.2 : 2.2}deg)` }}
                 onClick={() => open(otherGallery[idx], otherGallery, idx)}
-                aria-label={`Inspect 2026 feed photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt={`Inspect 2026 feed photo from ${p.date}`} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}
@@ -184,7 +182,6 @@ export const Summer2026Section: React.FC = () => {
                   source: '@NewJeans_ADOR',
                 })
               }
-              aria-label="Play October 28, 2026 official clip with sound"
             >
               <span className={styles.filmFrame}>
                 <AutoVideo
@@ -218,9 +215,9 @@ export const Summer2026Section: React.FC = () => {
         <div className={styles.signOff}>
           <p className={styles.signOffEn}>See you next summer, Bunnies.</p>
           <p className={styles.signOffKr}>다음 여름에 또 만나요</p>
-          <a href="#archive" className={styles.archiveBtn}>
-            <span>Open the archive</span>
-            <ArrowDown size={16} />
+          <a href="/archive/" className="btn btn--primary">
+            <span className="btn__roll"><span>Open the archive</span><span aria-hidden="true">Open the archive</span></span>
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

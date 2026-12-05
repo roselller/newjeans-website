@@ -1,0 +1,279 @@
+---
+import Base from '@/layouts/Base.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { CHAPTERS, MEMBERS, WORDMARK } from '@/data/site';
+import Stickers from '@/components/Stickers.astro';
+
+// Solid one-colour logos from My Album (the white-fill, outline and hairline marks lose detail when tinted, so they stay out of the roll).
+const ROLL = ['new-jeans-11','new-jeans-14','new-jeans-4','new-jeans-3','new-jeans-6','new-jeans-1','new-jeans-9','new-jeans-8','new-jeans-13','new-jeans-7','new-jeans-12','new-jeans-15','new-jeans-2'];
+const ROLL_COLORS = ['#FF94B9', '#F7EC55', '#8ED1F0', '#6CE38A', '#FF4FA3', '#F2C9A0', '#A9B7FF'];
+---
+<Base description="A fan-made tribute that follows NewJeans from July 2022 to 2026, one world per release, as a pair of jeans that fades with every year.">
+  {['dm-serif-display-400-normal','pinyon-script-400-normal','im-fell-english-sc-400-normal','leckerli-one-400-normal','fredoka-400_700-normal','rubik-bubbles-400-normal','rubik-mono-one-400-normal','bungee-400-normal'].map((f) => (
+    <link slot="head" rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />
+  ))}
+  <section class="hero" data-wear="0" aria-labelledby="home-title">
+    <Stickers names={['22-sticker', 'nwjns-flower-crown-sticker', 'ador-chocolate-sticker', 'flower-sticker']} />
+    <p class="hero__kicker" data-reveal="fade" data-intro>A fan-made tribute · July 2022 to July 2026</p>
+    <h1 id="home-title" class="wordmark" aria-label="NewJeans">
+      {WORDMARK.map((l, i) => (
+        <>
+        {i === 3 && <span class="wordmark__break" aria-hidden="true"></span>}
+        <span class="wordmark__mask" aria-hidden="true">
+          <span class="wordmark__ch" data-letter style={`font-family:${l.font};color:${l.color};--s:${l.scale};--dy:${l.dy}`}>{l.ch}</span>
+        </span>
+        </>
+      ))}
+      <span class="wordmark__roll" aria-hidden="true" data-logo-roll data-logos={ROLL.join(',')} data-colors={ROLL_COLORS.join(',')}><i></i><i></i></span>
+    </h1>
+    <div class="hero__thread" aria-hidden="true"><span data-thread></span></div>
+    <div class="hero__row">
+      <p class="hero__sub" data-reveal="up" data-intro><span lang="ko">뉴진스</span> · down memory lane</p>
+      <p class="hero__lead" data-reveal="up" data-intro data-delay="0.1">
+        Five worlds and five smaller pockets, one pair of jeans. Denim fades the way memory does, so this page does too: raw indigo in July 2022, washed out by July 2026.
+      </p>
+      <div class="hero__cta" data-reveal="up" data-intro data-delay="0.2">
+        <a class="btn btn--primary" href="/era/new-jeans/" data-magnetic="0.25"><span class="btn__roll"><span>Start at 2022.07</span><span aria-hidden="true">Start at 2022.07</span></span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        <button class="btn btn--ghost" type="button" data-chiptune aria-pressed="false"><span class="btn__tick" aria-hidden="true"></span><span data-chiptune-label>Play the v1 chiptune</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wardrobe-sec" id="wardrobe-list" data-wear="0.26" aria-labelledby="wardrobe-title">
+    <div class="wardrobe-sec__head">
+      <h2 id="wardrobe-title" data-split="lines">The wardrobe</h2>
+      <p data-reveal="up">{CHAPTERS.length} chapters: the main eras, with the smaller side pockets (Zero, A Time Called You, Gods, My Demon, NJWMX) sewn in where they happened. Each keeps the type and palette of its time.</p>
+    </div>
+    <ol class="rows">
+      {CHAPTERS.map((c, i) => (
+        <li>
+          <a class={`row${c.kind === 'side' ? ' row--side' : ''}`} href={c.href} data-preview={c.key} style={`--era:${c.kind === 'page' || c.wear > 0.6 ? c.color : c.theme.ink}`}>
+            <span class="row__no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row__title" style={`font-family:${c.theme.face}`}>{c.releases[0] && <img class="row__cover" src={`/media/covers/${c.releases[0]}.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" />}<span class="row__roll"><span>{c.title}</span><span aria-hidden="true">{c.title}</span></span></span>
+            <span class="row__date">{c.date}</span>
+            <span class="row__tracks">{c.tracks}</span>
+            <span class="row__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <img class="preview" alt="" aria-hidden="true" width="260" height="340" decoding="async" />
+  </section>
+
+  <section class="members" data-wear="0.5" aria-labelledby="members-title">
+    <h2 id="members-title" data-split="lines">Five names on one label</h2>
+    <ul class="patches">
+      {MEMBERS.map((m, i) => (
+        <li class="patch-card" style={`--i:${i}`}>
+          <figure>
+            <img src={m.src} alt={`${m.name}, 2022 profile photo from the official Cookie release`} width="320" height="400" loading="lazy" decoding="async" />
+            <figcaption>{m.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <SiteFooter slot="footer" wear={1} />
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { onPage, isTouch, prefersReducedMotion } from '@/engine';
+  import { audioState, toggle } from '@/stores/audio';
+
+  onPage(({ intro }) => {
+    const letters = document.querySelectorAll<HTMLElement>('[data-letter]');
+    if (letters.length && !prefersReducedMotion()) {
+      intro.add(
+        gsap.from(letters, { yPercent: 115, rotate: 6, duration: 1.3, ease: 'expo.out', stagger: 0.07 }),
+        0,
+      );
+      const thread = document.querySelector('[data-thread]');
+      if (thread) intro.add(gsap.from(thread, { scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'expo.inOut' }), 0.25);
+    }
+
+    // Logo roll: the letters lift away and the NewJeans marks from My Album wipe through, tinted per era colour.
+    const roll = document.querySelector<HTMLElement>('[data-logo-roll]');
+    let rollTl: gsap.core.Timeline | undefined;
+    let rollIO: IntersectionObserver | undefined;
+    if (roll && letters.length && !prefersReducedMotion()) {
+      const names = (roll.dataset.logos || '').split(',').filter(Boolean);
+      const colors = (roll.dataset.colors || '').split(',').filter(Boolean);
+      const layers = Array.from(roll.querySelectorAll<HTMLElement>('i'));
+      const url = (n: string) => `url(/media/album/l/${n}.webp)`;
+      const HOLD = 2.6;
+      rollTl = gsap.timeline({ repeat: -1, delay: 4.2, paused: true });
+      rollTl.to(letters, { yPercent: -260, duration: 0.8, stagger: 0.04, ease: 'expo.in' }, 0);
+      rollTl.set(letters, { autoAlpha: 0 }, 1.3);
+      names.forEach((n, k) => {
+        const at = 0.55 + k * HOLD;
+        const layer = layers[k % 2];
+        const prev = layers[(k + 1) % 2];
+        rollTl!.call(() => { layer.style.setProperty('--roll-img', url(n)); layer.style.setProperty('--roll-c', colors[k % colors.length]); new Image().src = `/media/album/l/${names[(k + 1) % names.length]}.webp`; }, undefined, at - 0.02);
+        rollTl!.fromTo(layer, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'expo.out' }, at);
+        if (k > 0) rollTl!.to(prev, { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' }, at);
+      });
+      const end = 0.55 + names.length * HOLD;
+      rollTl.to(layers[(names.length - 1) % 2], { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' }, end);
+      rollTl.fromTo(letters, { yPercent: 130, autoAlpha: 1 }, { yPercent: 0, duration: 1, stagger: 0.07, ease: 'expo.out' }, end + 0.2);
+      rollTl.to({}, { duration: 3 }, end + 1.4);
+      rollIO = new IntersectionObserver(([e]) => rollTl?.paused(!e.isIntersecting), { threshold: 0.2 });
+      rollIO.observe(roll);
+    }
+
+    // chiptune button: opt-in, shared audio store
+    const chip = document.querySelector<HTMLButtonElement>('[data-chiptune]');
+    const chipLabel = document.querySelector<HTMLElement>('[data-chiptune-label]');
+    let unsub = () => {};
+    if (chip) {
+      const onClick = () => toggle('intro-chiptune', '/media/audio/newjeans-kr-1-chiptune.mp3', { loop: true, label: 'v1 chiptune' });
+      chip.addEventListener('click', onClick);
+      unsub = audioState.subscribe((s) => {
+        const on = s.currentId === 'intro-chiptune' && s.isPlaying;
+        chip.setAttribute('aria-pressed', String(on));
+        if (chipLabel) chipLabel.textContent = on ? 'Stop the v1 chiptune' : 'Play the v1 chiptune';
+      });
+    }
+
+    // wardrobe rows: a key image follows the pointer (fine pointers only)
+    const preview = document.querySelector<HTMLImageElement>('.preview');
+    const rows = document.querySelectorAll<HTMLElement>('.row');
+    const cleanups: Array<() => void> = [];
+    if (preview && rows.length && !isTouch() && !prefersReducedMotion()) {
+      const x = gsap.quickTo(preview, 'x', { duration: 0.6, ease: 'power3.out' });
+      const y = gsap.quickTo(preview, 'y', { duration: 0.6, ease: 'power3.out' });
+      const r = gsap.quickTo(preview, 'rotation', { duration: 0.8, ease: 'power3.out' });
+      let last = 0;
+      rows.forEach((row) => {
+        const move = (e: PointerEvent) => {
+          x(e.clientX + 28);
+          y(e.clientY - 150);
+          r(Math.max(-8, Math.min(8, (e.clientX - last) * 0.25)));
+          last = e.clientX;
+        };
+        const enter = (e?: Event) => {
+          const pe = e as PointerEvent | undefined;
+          if (pe && 'clientX' in pe) { gsap.set(preview, { x: pe.clientX + 28, y: pe.clientY - 150 }); }
+          preview.src = row.dataset.preview || '';
+          gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out' });
+        };
+        const leave = () => gsap.to(preview, { autoAlpha: 0, scale: 0.92, duration: 0.35, ease: 'power3.out' });
+        row.addEventListener('pointermove', move);
+        row.addEventListener('pointerenter', enter);
+        row.addEventListener('pointerleave', leave);
+        row.addEventListener('focus', enter);
+        row.addEventListener('blur', leave);
+        cleanups.push(() => {
+          row.removeEventListener('pointermove', move);
+          row.removeEventListener('pointerenter', enter);
+          row.removeEventListener('pointerleave', leave);
+          row.removeEventListener('focus', enter);
+          row.removeEventListener('blur', leave);
+        });
+      });
+      gsap.set(preview, { autoAlpha: 0, scale: 0.92 });
+    }
+    return () => { unsub(); rollTl?.kill(); rollIO?.disconnect(); cleanups.forEach((c) => c()); };
+  });
+</script>
+
+<style is:global>
+  /* ---------- Hero: the wordmark is the poster ---------- */
+  .hero { position: relative; isolation: isolate;
+    min-height: 100svh; padding: calc(var(--gutter) * 5) var(--gutter) calc(var(--gutter) * 4.6);
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: calc(var(--u) * 1.6);
+  }
+  .hero__kicker { font-family: var(--f-label); letter-spacing: 0.18em; text-transform: uppercase; font-size: var(--t-s); margin-bottom: auto; padding-top: 3rem; color: var(--c-muted); }
+  .wordmark { position: relative; }
+  .wordmark__roll { position: absolute; inset: -8% 0; pointer-events: none; }
+  .wordmark__roll i { position: absolute; inset: 0; background: var(--roll-c, #FF94B9); -webkit-mask: var(--roll-img) center / contain no-repeat; mask: var(--roll-img) center / contain no-repeat; clip-path: inset(0 0 100% 0); }
+  .wordmark {
+    --wm: calc((100vw - 2 * var(--gutter)) / 5.12);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 0;
+    font-size: var(--wm); line-height: 0.9; letter-spacing: -0.02em; font-weight: 400;
+    text-shadow: 0 2px 0 rgb(5 10 24 / 0.35);
+  }
+  .wordmark__break { display: none; }
+  @media (max-width: 767px) {
+    .wordmark { --wm: calc((100vw - 2 * var(--gutter)) / 3.15); flex-wrap: wrap; justify-content: flex-start; row-gap: 0.04em; }
+    .wordmark__break { display: block; flex-basis: 100%; height: 0; }
+    .wordmark__mask:nth-child(-n+3) { margin-right: 0.04em; }
+  }
+  .wordmark__mask { display: block; overflow: clip; padding: 0.25em 0.2em 1em; margin: -0.25em -0.2em -1em; }
+  .wordmark__ch { display: block; font-size: calc(1em * var(--s, 1)); translate: 0 calc(var(--dy, 0) * 1em); transition: translate 0.6s var(--ease-out); }
+  /* idle: the letters hang and sway like a garment on a hook, each on its own slow phase */
+  .motion .wordmark__mask { animation: sway 7s ease-in-out infinite; transform-origin: 50% 0; }
+  .motion .wordmark__mask:nth-of-type(2n) { animation-duration: 8.5s; animation-delay: -2s; }
+  .motion .wordmark__mask:nth-of-type(3n) { animation-duration: 9.5s; animation-delay: -4s; }
+  @keyframes sway { 0%, 100% { rotate: -0.7deg; } 50% { rotate: 0.9deg; } }
+  .wordmark__mask:hover .wordmark__ch { translate: 0 calc(var(--dy, 0) * 1em - 0.06em); }
+  .hero__thread { height: 0; margin: calc(var(--u) * 0.4) 0 calc(var(--u) * 0.6); border-top: 4px dashed var(--c-accent); position: relative; }
+  .hero__thread span { position: absolute; inset: -4px 0 auto; height: 4px; }
+  .hero__row { display: grid; gap: var(--u) calc(var(--gutter) * 2); grid-template-columns: 1fr; align-items: end; }
+  .hero__sub { font-size: var(--t-m); font-weight: 600; letter-spacing: -0.01em; }
+  .hero__lead { color: var(--c-muted); max-width: 44ch; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  @media (min-width: 900px) {
+    .hero__row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto; }
+  }
+
+
+  /* ---------- Wardrobe index ---------- */
+  .wardrobe-sec { position: relative; padding: clamp(5rem, 9vw, 10rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 4); }
+  .wardrobe-sec__head { display: grid; gap: var(--u); grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .wardrobe-sec__head h2 { font-family: var(--f-label); font-weight: 600; font-size: var(--t-mega); line-height: 0.82; letter-spacing: -0.005em; text-transform: uppercase; }
+  .wardrobe-sec__head p { color: var(--c-muted); max-width: 40ch; }
+  @media (min-width: 900px) { .wardrobe-sec__head { grid-template-columns: 1fr minmax(0, 24rem); } }
+  .rows { list-style: none; padding: 0; border-bottom: 1px solid var(--c-line); }
+  .rows li { border-top: 1px solid var(--c-line); }
+  .row {
+    position: relative; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: baseline; gap: 0.2rem 1rem;
+    padding: clamp(0.8rem, 1.8vw, 1.6rem) 0; text-decoration: none; overflow: hidden;
+  }
+  .row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 0; border-top: 3px dashed var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out); }
+  .row:hover::after, .row:focus-visible::after { transform: scaleX(1); }
+  .row__title { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+  .row__cover { width: clamp(2rem, 4vw, 3.4rem); height: auto; aspect-ratio: 1; object-fit: cover; flex: none; border: 2px solid var(--c-tag); box-shadow: 0 6px 14px rgb(5 10 24 / 0.35); rotate: -3deg; }
+  .row--side .row__title { font-size: clamp(1.1rem, 0.3rem + 3.2vw, 3.6rem); padding-left: clamp(1rem, 3vw, 3.5rem); }
+  .row--side .row__cover { width: clamp(1.6rem, 3vw, 2.6rem); }
+  .row__no, .row__date { font-family: var(--f-label); letter-spacing: 0.14em; font-size: var(--t-s); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .row__title { font-size: clamp(1.2rem, 0.3rem + 4.4vw, 5.6rem); line-height: 1.02; color: var(--era); }
+  .row__roll { display: block; height: 1.08em; overflow: clip; }
+  .row__roll span { display: block; line-height: 1.08; transition: transform 0.65s var(--ease-out); }
+  .row:hover .row__roll span, .row:focus-visible .row__roll span { transform: translateY(-100%); }
+  .row__date { grid-column: 2; }
+  .row__tracks { grid-column: 2; color: var(--c-muted); font-size: var(--t-s); }
+  .row__arrow { grid-column: 3; grid-row: 1; font-size: var(--t-l); transition: translate 0.6s var(--ease-out); }
+  .row:hover .row__arrow { translate: 0.5rem 0; }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 3rem minmax(0, 2.1fr) 6.5rem minmax(0, 1fr) 3rem; align-items: center; }
+    .row__date, .row__tracks { grid-column: auto; }
+    .row__arrow { grid-column: auto; grid-row: auto; justify-self: end; }
+  }
+  .preview {
+    position: fixed; left: 0; top: 0; z-index: 30; width: 260px; height: 340px; object-fit: cover; pointer-events: none;
+    border: 8px solid var(--c-tag); border-bottom-width: 28px; box-shadow: 0 24px 60px rgb(5 10 24 / 0.5); opacity: 0; visibility: hidden;
+  }
+  @media (hover: none) { .preview { display: none; } }
+
+  /* ---------- Members: five patches sewn on at different heights ---------- */
+  .members { padding: clamp(5rem, 9vw, 10rem) var(--gutter) clamp(6rem, 10vw, 12rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 4); }
+  .members h2 { font-family: var(--f-label); font-weight: 600; font-size: var(--t-xl); line-height: 0.9; text-transform: uppercase; max-width: 14ch; }
+  .patches { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .patch-card figure { position: relative; padding: 8px; background: var(--c-tag); color: var(--c-tag-ink); border-radius: var(--radius); box-shadow: 0 18px 40px rgb(5 10 24 / 0.35); transition: transform 0.7s var(--ease-out); }
+  .patch-card figure::before { content: ''; position: absolute; inset: 4px; border: 1.5px dashed rgb(20 26 44 / 0.45); pointer-events: none; z-index: 1; }
+  .patch-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.85) contrast(1.02); transition: filter 0.6s; }
+  .patch-card figcaption { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; padding: 0.6rem 0 0.2rem; font-size: 1.1rem; }
+  .patch-card:hover figure { transform: translateY(-8px) rotate(calc((var(--i) - 2) * 0.6deg)); }
+  .patch-card:hover img { filter: none; }
+  @media (max-width: 899px) { .patch-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); } }
+  @media (min-width: 900px) {
+    .patches { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+    .patch-card:nth-child(1) { margin-top: 0; }
+    .patch-card:nth-child(2) { margin-top: 6rem; }
+    .patch-card:nth-child(3) { margin-top: 2.2rem; }
+    .patch-card:nth-child(4) { margin-top: 8rem; }
+    .patch-card:nth-child(5) { margin-top: 3.4rem; }
+  }
+</style>

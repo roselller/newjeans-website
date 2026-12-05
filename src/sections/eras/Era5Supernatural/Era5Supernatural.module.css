@@ -32,7 +32,7 @@
 }
 
 .crtHeader {
-  max-width: 780px;
+  max-width: none;
   margin-bottom: 36px;
   display: flex;
   flex-direction: column;
@@ -66,8 +66,11 @@
 .rainbowHeading {
   margin: 0;
   font-family: 'Bungee', sans-serif;
-  font-size: clamp(46px, 8vw, 112px);
+  font-size: clamp(34px, 6.4vw, 96px);
+  width: fit-content;
+  max-width: 100%;
   line-height: 0.96;
+  padding-bottom: 0.06em;
   background: linear-gradient(90deg, #ff7dbe 0%, #ffd25a 26%, #6ce38a 52%, #6ec8ff 76%, #b594ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -259,8 +262,9 @@
 
 /* 5.2 Murakami World */
 .murakamiSec {
-  background-size: 380px auto;
-  background-repeat: repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   padding: clamp(72px, 8vw, 118px) 0;
   border-top: 2px solid rgba(201, 211, 230, 0.25);
   border-bottom: 2px solid rgba(201, 211, 230, 0.25);
@@ -321,6 +325,9 @@
 
 /* 5.3 Tokyo Dome */
 .domeSec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: radial-gradient(ellipse at 50% 10%, #1d2870 0%, #0b1030 60%, #070a20 100%);
   padding: clamp(72px, 8vw, 122px) 0;
 }

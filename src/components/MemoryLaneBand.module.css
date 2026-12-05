@@ -1,6 +1,6 @@
 .band {
   position: relative;
-  height: 1700px;
+  height: 1250px;
   background: #09090f;
 }
 
@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   height: min(880px, 100svh);
+  container-type: inline-size;
   overflow: hidden;
   background: #09090f;
 }
@@ -197,4 +198,19 @@
     position: relative;
     height: 540px;
   }
+}
+
+.stickerLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.laneSticker {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  opacity: 0.96;
 }

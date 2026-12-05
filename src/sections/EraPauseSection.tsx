@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { Play } from 'lucide-react';
 import { byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { PAUSE_TIMELINE } from '@/data/timeline';
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
@@ -22,15 +23,15 @@ const CLIPS_2025 = [
 ];
 
 const ADOR_LOOPS = [
-  { src: '/media/vid/ador-intro.mp4', label: 'ador.world — Intro Loop' },
-  { src: '/media/vid/ador-0701.mp4', label: 'ador.world — 0701 Loop' },
-  { src: '/media/vid/ador-0722.mp4', label: 'ador.world — 0722 Loop' },
-  { src: '/media/vid/ador-jelly.mp4', label: 'ador.world — Jelly Loop' },
+  { src: '/media/vid/ador-intro.mp4', label: 'ador.world: Intro Loop' },
+  { src: '/media/vid/ador-0701.mp4', label: 'ador.world: 0701 Loop' },
+  { src: '/media/vid/ador-0722.mp4', label: 'ador.world: 0722 Loop' },
+  { src: '/media/vid/ador-jelly.mp4', label: 'ador.world: Jelly Loop' },
 ];
 
 export const EraPauseSection: React.FC = () => {
   const { open } = useLightbox();
-  const pauseFeed = FEED_PICKS.pause;
+  const pauseFeed = photosBetween('pause');
 
   const pauseGallery = useMemo(
     () =>
@@ -45,7 +46,7 @@ export const EraPauseSection: React.FC = () => {
   );
 
   return (
-    <section id="pause" className={styles.section} aria-label="The pause — November 2024 to December 2025">
+    <section id="pause" className={styles.section} aria-label="The pause: November 2024 to December 2025">
       <div className="container">
         {/* Sticky Intro + Plain Chronological Timeline */}
         <div className={styles.timelineGrid}>
@@ -59,7 +60,7 @@ export const EraPauseSection: React.FC = () => {
 
             <div className={styles.monoRow} aria-label="Monochrome portraits from newjeans.jp v1">
               {MONO_PORTRAITS.map((m) => (
-                <img
+                <img decoding="async"
                   key={m.name}
                   src={m.src}
                   alt={m.name}
@@ -83,7 +84,7 @@ export const EraPauseSection: React.FC = () => {
 
         {/* Softened, greyed contact sheet + 3 vertical 2025 clips */}
         <div className={styles.block}>
-          <h3 className={styles.subHeading}>Official feed, November 2024 – December 2025</h3>
+          <h3 className={styles.subHeading}>Official feed, November 2024 to December 2025</h3>
           <p className={styles.subCopy}>
             A quiet contact sheet from @NewJeans_ADOR and @NewJeans_twt across the hiatus period.
             Select any frame to inspect in full color.
@@ -98,7 +99,7 @@ export const EraPauseSection: React.FC = () => {
                 onClick={() => open(pauseGallery[idx], pauseGallery, idx)}
                 aria-label={`Inspect archived feed photo from ${p.date}`}
               >
-                <img src={p.src} alt="" loading="lazy" />
+                <img decoding="async" src={p.src} alt="" loading="lazy" />
                 <span>{p.date.replace(/-/g, '.')}</span>
               </button>
             ))}
@@ -129,7 +130,6 @@ export const EraPauseSection: React.FC = () => {
                     i,
                   )
                 }
-                aria-label={`Play ${clip.label} with audio`}
               >
                 <AutoVideo src={clip.src} label={clip.label} className={styles.clipVid} />
                 <span className={styles.clipBar}>

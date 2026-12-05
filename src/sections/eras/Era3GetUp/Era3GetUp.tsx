@@ -1,17 +1,21 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { allUrls, byName } from '@/data/assetIndex';
-import { FEED_PICKS } from '@/data/feedPicks';
+import { photosBetween } from '@/data/feed';
+
 import { useLightbox } from '@/context/LightboxContext';
 import { AutoVideo } from '@/components/AutoVideo';
 import { ScrapbookArtifact } from '@/components/ScrapbookArtifact';
+import { Wallpaper } from '@/components/Wallpaper';
+import { Conveyor } from '@/components/Conveyor';
+import { SET_BUNNY, SET_MEMBERS, SET_MIXED } from '@/data/stickerSets';
 import { CandyIphone } from './CandyIphone';
 import styles from './Era3GetUp.module.css';
 
 const TRACK_BUBBLES_LEFT = [
   { id: 's-newjeans', title: 'New Jeans', note: '01 · Prologue', bg: '#5DB8F0', fg: '#1A1340', rot: -4 },
   { id: 's-supershy', title: 'Super Shy', note: '02 · Pre-Release', bg: '#FF7DBE', fg: '#2A1845', rot: 3 },
-  { id: 's-eta', title: 'ETA', note: '03 · Title', bg: '#9577FF', fg: '#FFFFFF', rot: -3 },
+  { id: 's-eta', title: 'ETA', note: '03 · Title', bg: '#6D4FE0', fg: '#FFFFFF', rot: -3 },
 ];
 
 const TRACK_BUBBLES_RIGHT = [
@@ -20,6 +24,8 @@ const TRACK_BUBBLES_RIGHT = [
   { id: 's-asap', title: 'ASAP', note: '06 · Outro', bg: '#C8B6FF', fg: '#241B4B', rot: 3 },
 ];
 
+const WP_COMIC = byName('shop1', 'NJ-PWR_BKG_DESK_r1.png');
+const WP_ASAP = byName('nayeon', 'asap2_1440');
 const BG_MAIN = byName('v3', 'bg-main.png');
 const JELLIES = [1, 2, 3, 4, 5, 6].map((n) => byName('lfGetUp', `jelly_0${n}.png`));
 const STARS = [1, 2, 3, 4].map((n) => byName('lfGetUp', `raffle_star_0${n}.png`));
@@ -87,7 +93,7 @@ export const Era3GetUp: React.FC = () => {
 
   const allFlipped = flipped.every(Boolean);
 
-  const summerPrints = FEED_PICKS.e3.slice(0, 8);
+  const summerPrints = photosBetween('get-up').slice(0, 8);
   const summerGallery = useMemo(
     () =>
       summerPrints.map((p) => ({
@@ -106,20 +112,20 @@ export const Era3GetUp: React.FC = () => {
       <section
         className={styles.hero}
         style={{ backgroundImage: `url(${BG_MAIN})` }}
-        aria-label="Era 3 — Get Up candy iPhone hero"
+        aria-label="Era 3: Get Up candy iPhone hero"
       >
         {/* Ambient jellies, stars, hearts floating around hero */}
-        <img src={JELLIES[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd1} float-gentle`} />
-        <img src={STARS[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd2} float-gentle`} />
-        <img src={HEARTS_BG[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd3} float-gentle`} />
-        <img src={JELLIES[2]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd4} float-gentle`} />
-        <img src={STARS[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd5} float-gentle`} />
-        <img src={HEARTS_BG[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd6} float-gentle`} />
+        <img loading="lazy" decoding="async" src={JELLIES[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd1} float-gentle`} />
+        <img loading="lazy" decoding="async" src={STARS[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd2} float-gentle`} />
+        <img loading="lazy" decoding="async" src={HEARTS_BG[0]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd3} float-gentle`} />
+        <img loading="lazy" decoding="async" src={JELLIES[2]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd4} float-gentle`} />
+        <img loading="lazy" decoding="async" src={STARS[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd5} float-gentle`} />
+        <img loading="lazy" decoding="async" src={HEARTS_BG[1]} alt="" aria-hidden="true" className={`${styles.floatDeco} ${styles.fd6} float-gentle`} />
 
         <div className={`container ${styles.heroStage}`}>
           <div className={styles.heroTopHeader}>
             <span className={styles.pillKicker}>ERA 03 · JULY 2023 · 2ND EP · NEWJEANS.KR V3</span>
-            <h2 className="sr-only">Get Up — July 2023</h2>
+            <h2 className="sr-only">Get Up: July 2023</h2>
           </div>
 
           <div className={styles.centeredTriad}>
@@ -164,14 +170,15 @@ export const Era3GetUp: React.FC = () => {
           </div>
 
           <p className={styles.heroFootnote}>
-            Tap any tilted sticker inside the phone—Logo Maker, Get Rhythm, Phoning Rewards, or
-            Summer 2023 Photos—or play the capsule bar right on the home screen.
+            Tap any tilted sticker inside the phone, Logo Maker, Get Rhythm, Phoning Rewards, or
+            Summer 2023 Photos, or play the capsule bar right on the home screen.
           </p>
         </div>
       </section>
 
       {/* SCENE 3.2 — HALFTONE PINK POWERPUFF GIRLS COMIC */}
       <section className={styles.comicSec} aria-label="Powerpuff Girls official collaboration comic">
+        <Wallpaper src={WP_COMIC} scrim={0.1} tone="light" tint="#ff9fd0" />
         <div className="container">
           <div className={`${styles.comicMasthead} sd-reveal`}>
             <span className={styles.comicBadge}>OFFICIAL COLLAB · CARTOON NETWORK × ADOR</span>
@@ -187,13 +194,12 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'story_banner_'),
-                  title: 'The Powerpuff Girls × NewJeans — Official Story Banner',
+                  title: 'The Powerpuff Girls × NewJeans: Official Story Banner',
                   source: 'Cartoon Network × ADOR × LINE FRIENDS',
                 })
               }
-              aria-label="Inspect Powerpuff Girls × NewJeans official story banner"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'story_banner_')}
                 alt="Official Powerpuff Girls × NewJeans five-member group artwork with bunny"
                 className={styles.panelCover}
@@ -210,13 +216,12 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'F8m29S4a8AE-UsL.jpg'),
-                  title: 'Powerpuff Girls × NewJeans — LINE FRIENDS Pop-up Visual',
+                  title: 'Powerpuff Girls × NewJeans: LINE FRIENDS Pop-up Visual',
                   source: 'LINE FRIENDS Collection',
                 })
               }
-              aria-label="Inspect Powerpuff Girls LINE FRIENDS pop-up artwork"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'F8m29S4a8AE-UsL.jpg')}
                 alt="Powerpuff Girls × NewJeans rainbow heart visual"
                 className={styles.panelContain}
@@ -234,13 +239,12 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('lfPpg', 'window_01_img.png'),
-                  title: 'The Powerpuff Girls × NewJeans — Official Heart Cutout',
+                  title: 'The Powerpuff Girls × NewJeans: Official Heart Cutout',
                   source: 'LINE FRIENDS Collection',
                 })
               }
-              aria-label="Inspect Powerpuff Girls × NewJeans official collab lockup"
             >
-              <img
+              <img decoding="async"
                 src={byName('lfPpg', 'collabo_02.png')}
                 alt="The Powerpuff Girls × NewJeans official collab logo"
                 className={styles.collabLockup}
@@ -248,7 +252,7 @@ export const Era3GetUp: React.FC = () => {
               />
               <div className={styles.collabStickers} aria-hidden="true">
                 {PPG_STICKERS_V1.slice(0, 4).map((src, i) => (
-                  <img
+                  <img decoding="async"
                     key={src}
                     src={src}
                     alt=""
@@ -270,19 +274,18 @@ export const Era3GetUp: React.FC = () => {
                 open({
                   kind: 'image',
                   src: byName('shop1', 'NJ_D2C_Design_Draft-06.png'),
-                  title: 'Get Up 2nd EP — Official Powerpuff Girls Hero Artwork',
+                  title: 'Get Up 2nd EP: Official Powerpuff Girls Hero Artwork',
                   source: 'shop.newjeans-official.us',
                 })
               }
-              aria-label="Inspect Get Up 2nd EP Powerpuff Girls hero artwork"
             >
-              <img
+              <img decoding="async"
                 src={byName('shop1', 'NJ_D2C_Design_Draft-06.png')}
                 alt="Official Powerpuff Girls characters and stars framing Get Up"
                 className={styles.shopCharsLayer}
                 loading="lazy"
               />
-              <img
+              <img decoding="async"
                 src={byName('shop1', 'NJ_D2C_Design_Draft-04')}
                 alt="New JEANS Get Up heart cutout logo"
                 className={styles.shopLogoLayer}
@@ -292,18 +295,7 @@ export const Era3GetUp: React.FC = () => {
             </button>
           </div>
 
-          {/* Rotated sticker ribbon */}
-          <div className={styles.stickerRibbon}>
-            <div className="marquee-shell">
-              <div className={`marquee-track ${styles.ribbonTrack}`} style={{ '--mq-dur': '36s' } as React.CSSProperties}>
-                {[...PPG_STICKERS_V1, ...PPG_CLOTH, ...PPG_STICKERS_V2, ...PPG_STICKERS_V1].map(
-                  (src, idx) => (
-                    <img key={idx} src={src} alt="" className={styles.ribbonSticker} loading="lazy" />
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
+          <Conveyor pieces={[...SET_MIXED, ...SET_MEMBERS]} variant="dark" tilt={-1.8} dur={52} size={86} />
 
           {/* Official 5-member PPG Doll Row */}
           <div className={styles.dollRow} aria-label="Official Powerpuff Girls plush dolls">
@@ -318,12 +310,12 @@ export const Era3GetUp: React.FC = () => {
                   open({
                     kind: 'image',
                     src: doll.src,
-                    title: `${doll.name} — Official Powerpuff Girls Doll`,
+                    title: `${doll.name}: Official Powerpuff Girls Doll`,
                     source: 'LINE FRIENDS × Powerpuff Girls',
                   })
                 }
               >
-                <img src={doll.src} alt={`${doll.name} official PPG doll`} loading="lazy" />
+                <img decoding="async" src={doll.src} alt={`${doll.name} official PPG doll`} loading="lazy" />
                 <span>{doll.name}</span>
               </motion.button>
             ))}
@@ -350,7 +342,7 @@ export const Era3GetUp: React.FC = () => {
             className={styles.arcadeMascot}
           />
           <div className={styles.arcadeTop}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('spotify', 'bunnyland-4097793d.png')}
               alt="Bunnyland logo"
               className={styles.bunnylandLogo}
@@ -380,7 +372,6 @@ export const Era3GetUp: React.FC = () => {
                   style={{ '--fan-rot': `${card.rot}deg` } as React.CSSProperties}
                   onClick={() => toggleCard(idx)}
                   aria-pressed={isFaceUp}
-                  aria-label={`${card.name} Bunnyland card (${isFaceUp ? 'face up' : 'face down'})`}
                 >
                   <motion.span
                     className={styles.flipInner}
@@ -388,14 +379,14 @@ export const Era3GetUp: React.FC = () => {
                     transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                   >
                     <span className={styles.flipFront}>
-                      <img src={CARD_BACK} alt="Bunnyland card back" className={styles.cardBackBg} />
+                      <img loading="lazy" decoding="async" src={CARD_BACK} alt="Bunnyland card back" className={styles.cardBackBg} />
                       <span className={styles.cardBackArt} aria-hidden="true">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={byName('spotify', 'bunny-2dab377f.png')}
                           alt=""
                           className={styles.cardBackBunny}
                         />
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={byName('spotify', 'pixel-heart-e0bbbcdf.png')}
                           alt=""
                           className={styles.cardBackHeart}
@@ -404,7 +395,7 @@ export const Era3GetUp: React.FC = () => {
                       </span>
                     </span>
                     <span className={styles.flipBack}>
-                      <img src={card.src} alt={`${card.name} Bunnyland card`} />
+                      <img loading="lazy" decoding="async" src={card.src} alt={`${card.name} Bunnyland card`} />
                       <span className={styles.flipName}>{card.name.toUpperCase()}</span>
                     </span>
                   </motion.span>
@@ -417,9 +408,10 @@ export const Era3GetUp: React.FC = () => {
 
       {/* SCENE 3.4 — ASAP / BUNINI PASTEL STAGE */}
       <section className={styles.asapSec} aria-label="ASAP and bunini summer 2023 gallery">
+        <Wallpaper src={WP_ASAP} scrim={0.62} tone="light" pos="center 30%" />
         <div className="container">
           <div className={`${styles.asapHead} sd-reveal`}>
-            <img
+            <img loading="lazy" decoding="async"
               src={byName('lfBunini', 'ip_bunini_name.d6e861e3afdf2fa82b75.png')}
               alt="bunini"
               className={styles.buniniTitle}
@@ -435,7 +427,7 @@ export const Era3GetUp: React.FC = () => {
           <div className={styles.asapScrapbook} aria-label="Get Up era pasted anime cutouts and scrapbook artifacts">
             <ScrapbookArtifact
               src={MIIGO_ANIME_CUTOUT}
-              title="NewJeans Cyber-Pastel 5-Member Anime Cutout — Miigo × LINE FRIENDS"
+              title="NewJeans Cyber-Pastel 5-Member Anime Cutout: Miigo × LINE FRIENDS"
               source="LINE FRIENDS Collection · Miigo"
               variant="cutout"
               rotate={-2}
@@ -487,7 +479,7 @@ export const Era3GetUp: React.FC = () => {
                 }
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={plush.src} alt={plush.name} loading="lazy" />
+                <img decoding="async" src={plush.src} alt={plush.name} loading="lazy" />
                 <span className={styles.plushCap}>{plush.name}</span>
               </button>
             ))}
@@ -513,7 +505,7 @@ export const Era3GetUp: React.FC = () => {
                     }
                     aria-label={`Inspect ASAP film still ${(i % FILM_STILLS.length) + 1}`}
                   >
-                    <img src={src} alt="" loading="lazy" />
+                    <img decoding="async" src={src} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
@@ -540,10 +532,9 @@ export const Era3GetUp: React.FC = () => {
                 className={`taped-print ${styles.summerPrint}`}
                 style={{ transform: `rotate(${idx % 2 === 0 ? -2.5 : 2.5}deg)` }}
                 onClick={() => open(summerGallery[idx], summerGallery, idx)}
-                aria-label={`View summer 2023 photo from ${p.date}`}
               >
                 <span className="taped-print-tape" aria-hidden="true" />
-                <img src={p.src} alt="" className={styles.summerPrintImg} loading="lazy" />
+                <img decoding="async" src={p.src} alt={`View summer 2023 photo from ${p.date}`} className={styles.summerPrintImg} loading="lazy" />
                 <span className="camera-date">{p.stamp}</span>
               </button>
             ))}

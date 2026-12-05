@@ -1,0 +1,24 @@
+---
+import ChapterPage from '@/components/ChapterPage.astro';
+import SideWorld from '@/components/SideWorld.astro';
+import { CHAPTERS, bySlug } from '@/data/site';
+import { Era1NewJeans } from '@/sections/eras/Era1NewJeans/Era1NewJeans';
+import { Era2DittoOmg } from '@/sections/eras/Era2DittoOmg/Era2DittoOmg';
+import { Era3GetUp } from '@/sections/eras/Era3GetUp/Era3GetUp';
+import { Era4HowSweet } from '@/sections/eras/Era4HowSweet/Era4HowSweet';
+import { Era5Supernatural } from '@/sections/eras/Era5Supernatural/Era5Supernatural';
+
+export function getStaticPaths() {
+  return CHAPTERS.filter((c) => c.kind === 'era' || c.kind === 'side').map((c) => ({ params: { slug: c.slug } }));
+}
+const { slug } = Astro.params;
+const chapter = bySlug(slug!);
+---
+<ChapterPage chapter={chapter}>
+  {chapter.kind === 'side' && <SideWorld chapter={chapter} />}
+  {slug === 'new-jeans' && <Era1NewJeans client:visible />}
+  {slug === 'ditto-omg' && <Era2DittoOmg client:visible />}
+  {slug === 'get-up' && <Era3GetUp client:visible />}
+  {slug === 'how-sweet' && <Era4HowSweet client:visible />}
+  {slug === 'supernatural' && <Era5Supernatural client:visible />}
+</ChapterPage>
